@@ -174,7 +174,7 @@ function renderGradeLessons(){
  heading.textContent='CHỌN BÀI ÔN TẬP KTTX • LỚP '+selectedGrade;
  subtitle.textContent=selectedGrade===6
   ?'Chọn bài học để bước vào thử thách DIGITAL QUEST.'
-  :selectedGrade===7?'Luyện thao tác cơ bản với bảng tính hoặc ôn tập Chương 4. Ứng dụng tin học.'
+  :selectedGrade===7?'Thực hành máy tính, luyện thao tác bảng tính hoặc ôn tập Chương 4. Ứng dụng tin học.'
   :'Danh sách bài ôn tập sẽ được hiển thị riêng theo chương trình Tin học lớp '+selectedGrade+'.';
  if(selectedGrade===6){
   lessons.innerHTML=`
@@ -183,8 +183,9 @@ function renderGradeLessons(){
  }else if(selectedGrade===7){
   lessons.innerHTML=`
    <button class="lesson" data-page="chuong4"><span class="lesson-icon">📊</span><span><strong>I- Chương 4.<br>Ứng dụng tin học</strong><small>Bài ôn tập tương tác DIGITAL QUEST</small></span><span class="arrow">›</span></button>
-   <button class="lesson" data-page="bangtinh"><span class="lesson-icon">🧮</span><span><strong>II- Mô phỏng làm quen<br>phần mềm bảng tính</strong><small>Phòng thực hành bảng tính</small></span><span class="arrow">›</span></button>
-   <button class="lesson" data-page="thaotac"><span class="lesson-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 6.5v4"/></svg></span><span><strong>III- Thực hành làm quen máy tính</strong><small>Bấm chọn ô, gõ chữ, kẻ bảng và thu phóng theo từng bước</small></span><span class="arrow">›</span></button>`;
+   <button class="lesson" data-page="bangtinh"><span class="lesson-icon">🧮</span><span><strong>II- Mô phỏng làm quen<br>phần mềm bảng tính (1)</strong><small>Nhập dữ liệu, công thức, hàm và định dạng cơ bản</small></span><span class="arrow">›</span></button>
+   <button class="lesson" data-page="thaotac"><span class="lesson-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 6.5v4"/></svg></span><span><strong>III- Thực hành làm quen máy tính</strong><small>Bấm chọn ô, gõ chữ, kẻ bảng và thu phóng theo từng bước</small></span><span class="arrow">›</span></button>
+   <button class="lesson" data-page="bangtinh2"><span class="lesson-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11m6-11v11"/></svg></span><span><strong>IV- Làm quen<br>phần mềm bảng tính (2)</strong><small>Gộp ô, chỉnh hàng/cột, sao chép, lưu tệp và in</small></span><span class="arrow">›</span></button>`;
  }else{
   lessons.innerHTML=`
    <div class="lesson"><span class="lesson-icon">📘</span><span><strong>Ôn tập KTTX – Tin học ${selectedGrade}</strong><small>Nội dung các bài học của khối ${selectedGrade} sẽ được cập nhật tại đây.</small></span></div>`;
@@ -195,6 +196,7 @@ function renderGradeLessons(){
 const pages={
  chuong4:{src:'assets/tin-hoc-7-chuong-4.html',title:'DIGITAL QUEST • TIN HỌC 7 • CHƯƠNG 4. ỨNG DỤNG TIN HỌC'},
  bangtinh:{src:'assets/tin-hoc-7-bang-tinh.html',title:'TIN HỌC 7 • MÔ PHỎNG PHẦN MỀM BẢNG TÍNH'},
+ bangtinh2:{src:'assets/tin-hoc-7-bang-tinh-2.html',title:'TIN HỌC 7 • LÀM QUEN PHẦN MỀM BẢNG TÍNH (2)'},
  thaotac:{src:'assets/tin-hoc-7-thao-tac.html',title:'TIN HỌC 7 • THỰC HÀNH LÀM QUEN MÁY TÍNH'}
 };
 function openPage(key){

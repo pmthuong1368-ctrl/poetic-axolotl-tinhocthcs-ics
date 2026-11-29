@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm quen phần mềm bảng tính (2) – Tin học 7</title>
+<style>
+:root{color-scheme:light;--ink:#192d25;--green:#17583f;--deep:#103d2c;--mint:#ddf0e5;--paper:#f5f6ef;--line:#d4e1d8;--muted:#52675b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Segoe UI',sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #237653;outline-offset:-3px}
+.lab{max-width:1220px;margin:auto;padding:clamp(10px,2.5vw,28px)}.intro{border-radius:18px;background:var(--deep);color:#fff;padding:clamp(16px,3.5vw,34px);display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}.eyebrow{margin:0;color:#b7e1cb;font-size:.76rem;font-weight:800;letter-spacing:.12em}.intro h1{font:700 clamp(1.65rem,4vw,2.75rem)/1.12 Georgia,serif;margin:8px 0}.intro p:last-child{margin:0;color:#e0f1e6}.stamp{border:1px solid #81aa95;border-radius:8px;padding:8px 12px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(248px,300px);gap:16px;margin-top:16px;align-items:start}.workbook,.mission{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.btn{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--deep);padding:5px 9px;min-height:38px;font-weight:650}.btn:hover{background:var(--mint)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:var(--deep)}
+.workbook{--excel:#217346;--ribbon:#f3f3f3;--ribbon-line:#d4d4d4;--ribbon-ink:#252525;border-color:#b9c3bd;border-radius:8px;color:var(--ribbon-ink);box-shadow:0 8px 20px #16342914}.icon-library{position:absolute;width:0;height:0;overflow:hidden}.tool-icon{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.excel-title{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;background:var(--excel);color:#fff;padding:4px 8px}.book-title{margin:0;text-align:center;font-size:.85rem;font-weight:500}.quick-save{display:grid;place-items:center;justify-self:start;width:36px;height:32px;border:0;border-radius:3px;background:none;color:#fff}.quick-save:hover,.excel-tabs button:hover{background:#ffffff25}.excel-title button:focus-visible,.excel-tabs button:focus-visible,.file-rail button:focus-visible{outline-color:#fff}
+.excel-tabs{display:flex;align-items:stretch;gap:4px;background:var(--excel);color:#fff;padding:0 8px}.excel-tabs button,.home-tab{padding:6px 15px;font-size:.87rem;border:0;border-radius:3px 3px 0 0}.excel-tabs button{background:transparent;color:inherit}.home-tab{background:var(--ribbon);color:#205a39;font-weight:700}
+.ribbon{position:relative;z-index:4;display:flex;align-items:stretch;background:var(--ribbon);border-bottom:1px solid var(--ribbon-line);padding:6px 4px 4px}.ribbon-group{min-width:0;display:grid;grid-template-rows:1fr auto;gap:4px;border-right:1px solid var(--ribbon-line);padding:0 8px}.ribbon-items{display:flex;align-items:flex-start;gap:5px}.clipboard .ribbon-items{align-items:stretch}.ribbon-label{color:#555;text-align:center;margin:0;font-size:.74rem;white-space:nowrap}.ribbon-button,.ribbon-menu summary,.ribbon-options button{display:flex;align-items:center;gap:5px;min-height:34px;padding:3px 6px;border:1px solid transparent;border-radius:2px;background:none;color:inherit;white-space:nowrap;font-size:.83rem}.ribbon-button.stack,.ribbon-menu summary{flex-direction:column;justify-content:center;gap:2px;min-height:72px;padding:5px 7px}.ribbon-button.stack .tool-icon,.ribbon-menu summary .tool-icon{width:22px;height:22px}.ribbon-button:hover,.ribbon-menu summary:hover,.ribbon-menu[open] summary,.ribbon-options button:hover{border-color:#b8d7c4;background:#e0eee5}.ribbon-button .tool-icon,.ribbon-menu .tool-icon{color:#216841}.ribbon-menu{position:relative}.ribbon-menu summary{cursor:pointer;list-style:none}.ribbon-menu summary::-webkit-details-marker{display:none}.ribbon-menu summary::after{content:'';border:4px solid transparent;border-top-color:currentColor;border-bottom:0;margin-top:2px}.ribbon-options{position:absolute;top:100%;left:0;min-width:max-content;padding:3px;background:#fff;border:1px solid #bababa;box-shadow:0 4px 12px #15251c24}.ribbon-options button{display:block;width:100%;text-align:left}.editing .ribbon-options{left:auto;right:0}
+.file-view:not([hidden]){display:grid;grid-template-columns:minmax(105px,24%) minmax(0,1fr);min-height:345px;background:#fff}.file-rail{padding:9px 5px;background:var(--excel);color:#fff}.file-rail button{display:flex;width:100%;align-items:center;gap:7px;min-height:42px;padding:6px 8px;border:0;background:none;color:inherit;text-align:left}.file-rail button:hover{background:#ffffff25}.file-rail .file-back{margin-bottom:10px;border-bottom:1px solid #ffffff50}.file-rail .file-caption{display:block;padding:6px 8px 0;font-size:.73rem;color:#ebf7ef}.file-content{padding:clamp(14px,4vw,42px);overflow-wrap:anywhere}.file-content h3{margin:0 0 8px;font-size:1.65rem;font-weight:500}.file-content p{margin:0;color:#526259}
+.formula-bar{display:flex;align-items:center;gap:3px;padding:5px 7px;border-bottom:1px solid var(--ribbon-line);background:#eaeaea}.formula-bar input{border:1px solid #c7c7c7;border-radius:2px;padding:4px 6px;min-height:33px;font-size:16px}.formula-bar label{padding:0 4px;font:italic 700 16px Georgia,serif;color:#444}.formula-command{display:grid;place-items:center;background:none;border:1px solid transparent;color:#434343;border-radius:2px;width:32px;height:33px;padding:0}.formula-command:hover{background:#f5f5f5;border-color:#c7c7c7}#address{width:86px;text-align:center;text-transform:uppercase;margin-right:4px}#value{flex:1;min-width:0}
+.viewport{overflow:auto;max-height:440px;background:#f8faf8;outline-offset:-3px}.sheet{table-layout:fixed;border-collapse:separate;border-spacing:0;user-select:none}.sheet td,.sheet th{padding:0 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet td{background:#fff;cursor:cell}.sheet td.selected{background:var(--mint)}.sheet td.active{outline:2px solid var(--green);outline-offset:-2px}.sheet td.merged{text-align:center;font-weight:750}.sheet th{position:relative;background:#edf3ee;color:var(--muted);font-size:13px;padding:0;text-align:center}.sheet th button{border:0;background:none;color:inherit;font-weight:700;width:100%;min-height:28px;padding:0 6px}.sheet th button:hover,.sheet th.highlight{background:var(--mint);color:var(--deep)}.sheet thead th{position:sticky;top:0;z-index:2}.sheet tbody th,.sheet .corner{position:sticky;left:0;z-index:1}.sheet .corner{z-index:3}.resize{position:absolute;touch-action:none;z-index:1}.col-resize{top:0;right:0;width:12px;height:100%;cursor:col-resize}.row-resize{bottom:0;left:0;height:10px;width:100%;cursor:row-resize}.resize:hover,.resize:focus-visible{background:#78af90}.resizing{user-select:none}
+.sheet-tabs{padding:0 8px;background:#eaeaea;border-top:1px solid #d4d4d4}.sheet-tabs span{display:inline-block;padding:4px 15px;border:1px solid #d4d4d4;border-top:0;border-bottom:2px solid var(--excel);background:#fff;color:#205a39;font-size:.83rem;font-weight:700}.book-foot{padding:3px 10px;background:#f3f3f3;border-top:1px solid #d4d4d4}#status{min-height:1.5em;margin:0;color:#4c5751;font-size:.8rem}
+.mission{padding:15px}.mission h2{font:700 1.4rem Georgia,serif;margin:0 0 6px}.progress-line{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.84rem}.progress-line progress{min-width:0;flex:1;accent-color:var(--green)}.current{margin:12px 0;padding:12px;background:var(--mint);border-left:3px solid var(--green);border-radius:4px 9px 9px 4px}.current p{margin:4px 0 0}.mission details{margin:12px 0}.mission summary{cursor:pointer;font-weight:700;color:var(--green)}.mission ol{margin:6px 0;padding-left:26px;font-size:.9rem}.mission li{padding:2px 0}.mission li.done{color:var(--green);text-decoration:line-through}.mission li[aria-current]{font-weight:800}.hint{margin:12px 0 0;color:var(--muted);font-size:.875rem}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;max-width:min(94vw,850px);color:var(--ink)}dialog::backdrop{background:#142c2188}.dialog-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.dialog-bar h2{margin:0 auto 0 0;font:700 1.35rem Georgia,serif}.dialog-note{color:var(--muted)}#print-table{overflow:auto}.print-sheet{border-collapse:collapse;width:100%;table-layout:fixed}.print-sheet td{border:1px solid #83968a;padding:4px 6px;overflow-wrap:anywhere}.print-sheet .merged{text-align:center;font-weight:750}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.mission{grid-row:1}.mission details{margin:6px 0}.current{margin:8px 0}}
+.ribbon-options{z-index:1}
+@media(max-width:540px){.ribbon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.ribbon-group{position:relative;padding:4px 5px;border-bottom:1px solid var(--ribbon-line)}.ribbon-group:nth-child(even){border-right:0}.ribbon-items{justify-content:center;gap:2px}.ribbon-button,.ribbon-menu summary{padding-inline:4px}.ribbon-button.stack,.ribbon-menu summary{min-height:58px}.ribbon-options button,.ribbon-button{min-height:40px}.ribbon-menu{position:static}.ribbon-group:nth-child(even) .ribbon-options{left:auto;right:0}}
+@media print{body{background:#fff}.lab{display:none}dialog[open]{position:static;margin:0;border:0;padding:0;width:100%;max-width:none;max-height:none;overflow:visible}dialog::backdrop,.dialog-bar,.dialog-note{display:none}#print-table{overflow:visible}.print-sheet tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="icon-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-8h8v8"/></symbol>
+ <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7zM6 11h1"/></symbol>
+ <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M5 17H3V3h12v2"/></symbol>
+ <symbol id="icon-paste" viewBox="0 0 24 24"><path d="M8 5H4v16h16V5h-4M8 3h8v5H8zM8 12h8m-8 4h8"/></symbol>
+ <symbol id="icon-merge" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M5 12h5m-2-2 2 2-2 2m11-2h-5m2-2-2 2 2 2"/></symbol>
+ <symbol id="icon-insert" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 4v16m4-6h6m-3-3v6"/></symbol>
+ <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M8 4v16m5-8 4 4m0-4-4 4"/></symbol>
+ <symbol id="icon-clear" viewBox="0 0 24 24"><path d="m3 15 10-11 8 7-8 9H8zM8 10l9 7m-4 3h8"/></symbol>
+ <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+ <symbol id="icon-cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<main class="lab">
+ <header class="intro">
+  <div><p class="eyebrow">TIN HỌC 7 · ÔN TẬP KTTX</p><h1>Làm quen phần mềm bảng tính (2)</h1><p>Chỉnh sửa bảng theo dõi sách của lớp rồi lưu và xem trước khi in.</p></div>
+  <span class="stamp">BÀI THỰC HÀNH 02</span>
+ </header>
+ <div class="layout">
+  <section class="workbook" id="workbook" aria-label="Bảng tính thực hành">
+   <header class="excel-title">
+    <button class="quick-save" data-action="save" aria-label="Lưu nhanh" title="Save · Lưu nhanh (Ctrl+S)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-save"/></svg></button>
+    <h2 class="book-title">Sổ theo dõi sách – Mô phỏng Excel</h2>
+   </header>
+   <div id="edit-view">
+    <div class="excel-tabs" aria-label="Thẻ công cụ">
+     <button id="file-tab" type="button" aria-controls="file-view" aria-expanded="false" title="File · Tệp">File</button>
+     <span class="home-tab" title="Home · Trang đầu">Home</span>
+    </div>
+    <div class="ribbon" id="ribbon" aria-label="Công cụ thẻ Home">
+     <div class="ribbon-group clipboard" role="group" aria-labelledby="clipboard-label">
+      <div class="ribbon-items">
+       <button class="ribbon-button stack" data-action="paste" title="Dán (Ctrl+V)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-paste"/></svg>Paste</button>
+       <button class="ribbon-button" data-action="copy" title="Sao chép (Ctrl+C)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-copy"/></svg>Copy</button>
+      </div>
+      <p class="ribbon-label" id="clipboard-label">Clipboard</p>
+     </div>
+     <div class="ribbon-group alignment" role="group" aria-labelledby="alignment-label">
+      <div class="ribbon-items">
+       <details class="ribbon-menu">
+        <summary title="Gộp và căn giữa"><svg class="tool-icon" aria-hidden="true"><use href="#icon-merge"/></svg>Merge &amp; Center</summary>
+        <div class="ribbon-options"><button data-action="merge">Merge &amp; Center · Gộp ô</button><button data-action="unmerge">Unmerge Cells · Bỏ gộp</button></div>
+       </details>
+      </div>
+      <p class="ribbon-label" id="alignment-label">Alignment</p>
+     </div>
+     <div class="ribbon-group cells" role="group" aria-labelledby="cells-label">
+      <div class="ribbon-items">
+       <details class="ribbon-menu">
+        <summary title="Chèn hàng hoặc cột"><svg class="tool-icon" aria-hidden="true"><use href="#icon-insert"/></svg>Insert</summary>
+        <div class="ribbon-options"><button data-action="insert-row">Insert Sheet Rows · Chèn hàng</button><button data-action="insert-col">Insert Sheet Columns · Chèn cột</button></div>
+       </details>
+       <details class="ribbon-menu">
+        <summary title="Xóa hàng hoặc cột"><svg class="tool-icon" aria-hidden="true"><use href="#icon-delete"/></svg>Delete</summary>
+        <div class="ribbon-options"><button data-action="delete-row">Delete Sheet Rows · Xóa hàng</button><button data-action="delete-col">Delete Sheet Columns · Xóa cột</button></div>
+       </details>
+      </div>
+      <p class="ribbon-label" id="cells-label">Cells</p>
+     </div>
+     <div class="ribbon-group editing" role="group" aria-labelledby="editing-label">
+      <div class="ribbon-items">
+       <details class="ribbon-menu">
+        <summary title="Xóa nội dung ô"><svg class="tool-icon" aria-hidden="true"><use href="#icon-clear"/></svg>Clear</summary>
+        <div class="ribbon-options"><button data-action="clear">Clear Contents · Xóa nội dung</button></div>
+       </details>
+      </div>
+      <p class="ribbon-label" id="editing-label">Editing</p>
+     </div>
+    </div>
+    <form class="formula-bar" id="formula-bar">
+     <input id="address" aria-label="Địa chỉ ô hoặc vùng, ví dụ A1:D1" value="A1" autocomplete="off" spellcheck="false">
+     <button class="formula-command" id="cancel-entry" type="button" aria-label="Hủy nhập" title="Hủy nhập"><svg class="tool-icon" aria-hidden="true"><use href="#icon-cross"/></svg></button>
+     <button class="formula-command" type="submit" aria-label="Nhập" title="Xác nhận nhập"><svg class="tool-icon" aria-hidden="true"><use href="#icon-check"/></svg></button>
+     <label for="value" title="Nội dung ô">fx</label><input id="value" aria-label="Nội dung ô" placeholder="Nhập nội dung rồi nhấn Enter" autocomplete="off">
+    </form>
+    <div class="viewport" id="viewport" tabindex="0" aria-label="Trang tính. Dùng phím mũi tên để chọn ô."><table class="sheet" id="sheet" aria-label="Sổ theo dõi sách"></table></div>
+    <div class="sheet-tabs"><span>Trang tính 1</span></div>
+    <div class="book-foot"><p id="status" role="status">Sẵn sàng. Chọn một ô hoặc nhập địa chỉ vùng để bắt đầu.</p></div>
+   </div>
+   <div class="file-view" id="file-view" hidden>
+    <nav class="file-rail" aria-label="Lệnh trong File">
+     <button class="file-back" id="file-back" type="button"><svg class="tool-icon" aria-hidden="true"><use href="#icon-back"/></svg>Quay lại</button>
+     <span class="file-caption">FILE · TỆP</span>
+     <button data-action="save" title="Lưu tệp (Ctrl+S)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-save"/></svg>Save</button>
+     <button data-action="print" title="In (Ctrl+P)"><svg class="tool-icon" aria-hidden="true"><use href="#icon-print"/></svg>Print</button>
+    </nav>
+    <div class="file-content"><h3>Sổ theo dõi sách</h3><p>Chọn <b>Save</b> để tải tệp Excel XML xuống, hoặc <b>Print</b> để xem trước bản in.</p></div>
+   </div>
+  </section>
+  <aside class="mission" aria-label="Nhiệm vụ thực hành">
+   <h2>Nhiệm vụ thực hành</h2>
+   <div class="progress-line"><progress id="progress" aria-label="Tiến độ bài thực hành" value="0"></progress><strong id="count"></strong></div>
+   <div class="current" role="status"><strong id="step-title"></strong><p id="step-hint"></p></div>
+   <details><summary>Xem toàn bộ các bước</summary><ol id="steps"></ol></details>
+   <button class="btn" id="reset" type="button">Làm lại bài</button>
+   <p class="hint">Chọn nhanh vùng bằng ô địa chỉ bên trái <b>fx</b> (ví dụ <b>A1:D1</b>), hoặc giữ Shift và bấm ô cuối. Sao chép và dán dùng bộ nhớ riêng của bài tập.</p>
+  </aside>
+ </div>
+</main>
+<dialog id="preview" aria-labelledby="preview-title">
+ <div class="dialog-bar"><h2 id="preview-title">Xem trước khi in</h2><button class="btn primary" id="print-now">In bảng tính</button><form method="dialog"><button class="btn" autofocus>Đóng</button></form></div>
+ <p class="dialog-note">Bản in chỉ gồm vùng có dữ liệu, không in thanh công cụ và tiêu đề hàng/cột.</p>
+ <div id="print-table"></div>
+</dialog>
+<script src="tin-hoc-7-bang-tinh-2.js" defer></script>
+</body>
+</html>

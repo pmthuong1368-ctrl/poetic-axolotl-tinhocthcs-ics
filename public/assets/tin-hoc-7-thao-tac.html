@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành làm quen máy tính • Tin học 7</title>
+<style>
+:root{color-scheme:light;--ink:#17312c;--muted:#4e655d;--green:#196447;--line:#c8d8d0;--paper:#f3f7f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 'Trebuchet MS',Verdana,sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(14px,3vw,32px)}
+header{padding:0 0 20px}
+.eyebrow,.step-label{margin:0;color:var(--green);font:700 .8rem/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:4px 0;font:700 clamp(1.75rem,4vw,2.6rem)/1.16 Georgia,serif}
+header p:last-child{margin:8px 0 0;color:var(--muted)}
+.workbench{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.45fr);gap:16px;align-items:start}
+.guide,.workbook{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px}
+.guide{padding:18px;border-top:4px solid var(--green)}
+.step-progress{display:flex;gap:5px;margin:10px 0 17px;padding:0;list-style:none}
+.step-progress li{flex:1;height:6px;border-radius:10px;background:#dee8e2}
+.step-progress .current{background:#85b9a0}.step-progress .done{background:var(--green)}
+h2{margin:0;font-size:1.15rem;line-height:1.3}
+.guide p:not(.step-label){margin:8px 0;font-size:.92rem}
+#step-hint,.shortcut,.sheet-note{color:var(--muted)}
+#step-status{min-height:1.5em;color:var(--green);font-weight:700}
+.guide-actions,.toolbar,.sheet-footer,.zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button,input{font:inherit;color:inherit}
+button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;line-height:1.25;min-height:38px}
+button:hover:not(:disabled),button[aria-pressed="true"]{background:#e3f1e8;border-color:#86ad99}
+button:disabled{cursor:default;opacity:.57}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+button.primary:hover:not(:disabled){background:#104b35}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sheet-title{padding:12px 14px;background:#174936;color:#fff;border-radius:13px 13px 0 0;font-size:.9rem;letter-spacing:.025em}
+.toolbar,.entry,.sheet-footer{padding:9px 12px;background:#f8faf8;font-size:.87rem}
+.toolbar{border-bottom:1px solid var(--line)}
+.tool-icon{display:inline-block;min-width:16px;margin-right:4px;font:700 1rem Georgia,serif}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+#address{min-width:6ch;font:700 .82rem ui-monospace,monospace;text-align:center}
+#cell-input{width:100%;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:1rem}
+.sheet-scroll{overflow:auto;max-height:340px;background:#eff4ef;overscroll-behavior:contain}
+#sheet{--scale:1;table-layout:fixed;width:calc(34px + 450px * var(--scale));border-spacing:0;background:#fff}
+#sheet col:first-child{width:34px}
+#sheet th,#sheet td{border-right:1px solid #d5dfd9;border-bottom:1px solid #d5dfd9}
+#sheet th{height:29px;background:#eaf0eb;color:#435a50;font:600 .82rem ui-monospace,monospace;text-align:center}
+#sheet td{position:relative;height:calc(36px * var(--scale));padding:0 7px;font-size:calc(1rem * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell;user-select:none}
+#sheet td[aria-selected="true"]{background:#dcefe3}
+#sheet td.anchor{outline:2px solid var(--green);outline-offset:-2px}
+#sheet td:focus-visible{outline:2px dashed #123f30;outline-offset:-4px}
+#sheet td.bold{font-weight:750}
+#sheet td.bordered{box-shadow:inset 0 0 0 1px #39705b}
+.sheet-footer{justify-content:space-between;border-radius:0 0 13px 13px;border-top:1px solid var(--line)}
+.sheet-note{margin:0}.zoom button{min-width:38px;font-size:1rem}.zoom output{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+.shortcut{margin:10px 2px 0;font-size:.82rem}
+@media(max-width:700px){.workbench{grid-template-columns:minmax(0,1fr)}.guide{padding:13px}.step-progress{margin:8px 0 10px}}
+@media(pointer:coarse){button,#cell-input{min-height:44px}#sheet td{height:calc(44px * var(--scale))}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Tin học 7 / Ôn tập KTTX</p>
+    <h1>Thực hành làm quen máy tính</h1>
+    <p>Tự tay hoàn thiện bảng đồ dùng học tập. Đây là bài luyện thử, không tính điểm.</p>
+  </header>
+  <div class="workbench">
+    <section class="guide" aria-labelledby="step-title">
+      <p class="step-label" id="step-label"></p>
+      <ol class="step-progress" id="step-progress" aria-hidden="true"></ol>
+      <h2 id="step-title" tabindex="-1"></h2>
+      <p id="step-instruction"></p>
+      <p id="step-hint"></p>
+      <p id="step-status" role="status"></p>
+      <div class="guide-actions">
+        <button class="primary" id="next" type="button" disabled>Bước tiếp theo</button>
+        <button id="reset" type="button">Làm lại</button>
+      </div>
+    </section>
+    <section class="workbook" aria-labelledby="sheet-title">
+      <h2 class="sheet-title" id="sheet-title">Bảng thực hành · Đồ dùng học tập</h2>
+      <div class="toolbar" role="group" aria-label="Công cụ bảng tính">
+        <button type="button" id="range" aria-pressed="false">Chọn vùng</button>
+        <button type="button" id="bold" aria-pressed="false"><span class="tool-icon" aria-hidden="true">B</span>In đậm</button>
+        <button type="button" id="border" aria-pressed="false"><span class="tool-icon" aria-hidden="true">▦</span>Kẻ bảng</button>
+      </div>
+      <form class="entry" id="entry">
+        <output id="address" aria-label="Địa chỉ vùng chọn" aria-live="off"></output>
+        <input id="cell-input" type="text" aria-label="Nội dung ô đang chọn" placeholder="Gõ nội dung ô ở đây" autocomplete="off" maxlength="80">
+        <button type="submit">Nhập ô</button>
+      </form>
+      <div class="sheet-scroll">
+        <table id="sheet" role="grid" aria-labelledby="sheet-title" aria-multiselectable="true" aria-describedby="sheet-help">
+          <colgroup><col><col span="4"></colgroup>
+          <thead><tr><th aria-label="Số hàng"></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="sheet-footer">
+        <p id="selection-note" class="sheet-note" role="status"></p>
+        <div class="zoom" role="group" aria-label="Thu phóng bảng tính">
+          <span>Thu phóng</span>
+          <button id="zoom-out" type="button" aria-label="Thu nhỏ bảng tính">−</button>
+          <output id="zoom-level" aria-label="Mức thu phóng"></output>
+          <button id="zoom-in" type="button" aria-label="Phóng to bảng tính">+</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="shortcut" id="sheet-help">Bàn phím: phím mũi tên để đổi ô, Shift + mũi tên để mở rộng vùng, Enter để mở ô nhập, Delete để xóa nội dung.</p>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const sheet = byId('sheet');
+const input = byId('cell-input');
+const next = byId('next');
+const rows = 6;
+const columns = 4;
+const cells = [];
+const initialValues = ['STT', 'Đồ dùng', 'Số lượng', '', '1', '', '', '', '2', 'Thước kẻ', '1', ''];
+let anchor, active, step, zoom, extend, drag, mouseSelection;
+
+function address(index) {
+  return 'ABCD'[index % columns] + (Math.floor(index / columns) + 1);
+}
+
+for (let row = 0; row < rows; row++) {
+  const line = sheet.tBodies[0].insertRow();
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = row + 1;
+  line.append(heading);
+  for (let column = 0; column < columns; column++) {
+    const element = line.insertCell();
+    element.dataset.index = cells.length;
+    element.setAttribute('role', 'gridcell');
+    cells.push({ element });
+  }
+}
+
+function bounds() {
+  const firstRow = Math.floor(anchor / columns), lastRow = Math.floor(active / columns);
+  const firstColumn = anchor % columns, lastColumn = active % columns;
+  return [Math.min(firstRow, lastRow) * columns + Math.min(firstColumn, lastColumn),
+    Math.max(firstRow, lastRow) * columns + Math.max(firstColumn, lastColumn)];
+}
+
+function selected(index, start, end) {
+  return index >= start && index <= end && index % columns >= start % columns && index % columns <= end % columns;
+}
+
+function hasRange(first, last) {
+  const [start, end] = bounds();
+  return start === first && end === last;
+}
+
+const steps = [
+  ['Chọn một ô', 'Bấm vào ô B2.', 'Tìm cột B và hàng 2. Ô được chọn có viền xanh.', () => hasRange(5, 5)],
+  ['Gõ chữ vào ô', 'Nhập “Bút chì” vào ô B2.', 'Gõ trong thanh nhập phía trên bảng rồi nhấn Enter hoặc bấm Nhập ô. Em cũng có thể bấm đúp vào ô để mở thanh nhập.', () => cells[5].value.trim().normalize('NFC').toLocaleLowerCase('vi') === 'bút chì'],
+  ['Nhập số lượng', 'Chọn ô C2 rồi nhập số 2.', 'Sau khi nhập, nhấn Enter hoặc bấm Nhập ô để ghi số vào bảng.', () => cells[6].value.trim() === '2'],
+  ['Bôi đen hàng tiêu đề', 'Chọn vùng A1:C1 gồm ba ô tiêu đề.', 'Giữ chuột tại A1 rồi kéo tới C1. Trên màn hình cảm ứng, chạm A1 → Chọn vùng → C1.', () => hasRange(0, 2)],
+  ['In đậm hàng tiêu đề', 'Giữ vùng A1:C1 đã chọn và bấm In đậm.', 'Nếu mất vùng chọn, hãy chọn lại ba ô A1:C1 trước khi bấm nút B.', () => [0, 1, 2].every(index => cells[index].bold)],
+  ['Kẻ bảng', 'Chọn vùng A1:C3 rồi bấm Kẻ bảng.', 'Kéo từ A1 tới C3, hoặc chạm A1 → Chọn vùng → C3. Mỗi ô trong bảng sẽ có đường viền.', () => cells.every((cell, index) => !selected(index, 0, 10) || cell.bordered)],
+  ['Thu phóng bảng tính', 'Dùng nút + để phóng bảng tính lên 125%.', 'Các ô lớn hơn nhưng nội dung không đổi. Nút − thu nhỏ bảng tính.', () => zoom === 125]
+];
+
+function renderGuide(moveFocus = false) {
+  const task = steps[step];
+  byId('step-label').textContent = task ? `Bước ${step + 1} / ${steps.length}` : `Hoàn thành ${steps.length} / ${steps.length} bước`;
+  const title = byId('step-title');
+  title.textContent = task ? task[0] : 'Em đã hoàn thành bài thực hành!';
+  byId('step-instruction').textContent = task ? task[1] : 'Em có thể tiếp tục thử các công cụ trên bảng hoặc bấm Làm lại để luyện từ đầu.';
+  byId('step-hint').textContent = task ? task[2] : '';
+  byId('step-progress').replaceChildren(...steps.map((_, index) => {
+    const segment = document.createElement('li');
+    segment.className = index < step ? 'done' : index === step ? 'current' : '';
+    return segment;
+  }));
+  next.hidden = !task;
+  next.textContent = step === steps.length - 1 ? 'Hoàn thành' : 'Bước tiếp theo';
+  if (moveFocus) title.focus({ preventScroll: true });
+}
+
+function render(syncInput = true) {
+  const [start, end] = bounds();
+  cells.forEach(({ element, value, bold, bordered }, index) => {
+    element.textContent = value;
+    element.setAttribute('aria-label', value ? `${address(index)}: ${value}` : address(index));
+    element.setAttribute('aria-selected', selected(index, start, end));
+    element.tabIndex = index === active ? 0 : -1;
+    element.classList.toggle('anchor', index === anchor);
+    element.classList.toggle('bold', bold);
+    element.classList.toggle('bordered', bordered);
+  });
+  const rangeAddress = start === end ? address(start) : `${address(start)}:${address(end)}`;
+  byId('address').textContent = rangeAddress;
+  const selectionNote = extend ? 'Chọn ô cuối của vùng.' : `Vùng chọn: ${rangeAddress}`;
+  if (byId('selection-note').textContent !== selectionNote) byId('selection-note').textContent = selectionNote;
+  if (syncInput) input.value = cells[anchor].value;
+  byId('range').setAttribute('aria-pressed', extend);
+  for (const [id, property] of [['bold', 'bold'], ['border', 'bordered']]) {
+    byId(id).setAttribute('aria-pressed', cells.every((cell, index) => !selected(index, start, end) || cell[property]));
+  }
+  const ready = Boolean(steps[step]?.[3]());
+  next.disabled = !ready;
+  const status = ready ? 'Đúng rồi! Em có thể tiếp tục.' : '';
+  if (byId('step-status').textContent !== status) byId('step-status').textContent = status;
+}
+
+function selectCell(index, expand = false, scroll = false) {
+  if (!expand) anchor = index;
+  active = index;
+  extend = false;
+  render();
+  cells[active].element.focus({ preventScroll: !scroll });
+}
+
+function indexAt(element) {
+  const cell = element?.closest('td[data-index]');
+  return cell ? Number(cell.dataset.index) : null;
+}
+
+sheet.addEventListener('pointerdown', event => {
+  const index = indexAt(event.target);
+  mouseSelection = event.pointerType === 'mouse' && event.button === 0 && index !== null;
+  if (!mouseSelection) return;
+  event.preventDefault();
+  selectCell(index, extend || event.shiftKey);
+  drag = event.pointerId;
+});
+
+window.addEventListener('pointermove', event => {
+  if (drag !== event.pointerId) return;
+  if (!(event.buttons & 1)) {
+    drag = null;
+    return;
+  }
+  const index = indexAt(document.elementFromPoint(event.clientX, event.clientY));
+  if (index !== null && index !== active) selectCell(index, true);
+});
+
+for (const type of ['pointerup', 'pointercancel']) {
+  window.addEventListener(type, event => { if (event.pointerId === drag) drag = null; });
+}
+
+sheet.addEventListener('click', event => {
+  const index = indexAt(event.target);
+  if (index !== null && (!mouseSelection || event.detail === 0)) selectCell(index, extend || event.shiftKey);
+});
+
+function editCell() {
+  input.focus();
+  input.select();
+}
+
+sheet.addEventListener('dblclick', event => {
+  if (indexAt(event.target) !== null) editCell();
+});
+
+sheet.addEventListener('keydown', event => {
+  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+  const moves = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  if (Object.hasOwn(moves, event.key)) {
+    event.preventDefault();
+    const [rowDelta, columnDelta] = moves[event.key];
+    const row = Math.max(0, Math.min(rows - 1, Math.floor(active / columns) + rowDelta));
+    const column = Math.max(0, Math.min(columns - 1, active % columns + columnDelta));
+    selectCell(row * columns + column, event.shiftKey || extend, true);
+  } else if (event.key === 'Enter' || event.key === 'F2') {
+    event.preventDefault();
+    editCell();
+  } else if (event.key === 'Delete' || event.key === 'Backspace') {
+    event.preventDefault();
+    const [start, end] = bounds();
+    cells.forEach((cell, index) => { if (selected(index, start, end)) cell.value = ''; });
+    render();
+  } else if (event.key.length === 1) {
+    event.preventDefault();
+    editCell();
+    input.value = event.key;
+  }
+});
+
+byId('entry').addEventListener('submit', event => {
+  event.preventDefault();
+  cells[anchor].value = input.value;
+  selectCell(anchor);
+});
+
+input.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.isComposing) {
+    input.value = cells[anchor].value;
+    cells[active].element.focus({ preventScroll: true });
+  }
+});
+
+byId('range').addEventListener('click', () => {
+  extend = !extend;
+  if (extend) active = anchor;
+  render(false);
+});
+
+function toggleFormat(property) {
+  const [start, end] = bounds();
+  const group = cells.filter((_, index) => selected(index, start, end));
+  const enable = !group.every(cell => cell[property]);
+  group.forEach(cell => { cell[property] = enable; });
+  render(false);
+}
+
+byId('bold').addEventListener('click', () => toggleFormat('bold'));
+byId('border').addEventListener('click', () => toggleFormat('bordered'));
+
+function setZoom(level) {
+  zoom = Math.min(150, Math.max(75, level));
+  sheet.style.setProperty('--scale', zoom / 100);
+  byId('zoom-level').textContent = `${zoom}%`;
+  byId('zoom-in').disabled = zoom === 150;
+  byId('zoom-out').disabled = zoom === 75;
+  render(false);
+}
+
+byId('zoom-in').addEventListener('click', () => setZoom(zoom + 25));
+byId('zoom-out').addEventListener('click', () => setZoom(zoom - 25));
+
+next.addEventListener('click', () => {
+  if (!steps[step]?.[3]()) return;
+  step++;
+  renderGuide(true);
+  render(false);
+});
+
+function reset(moveFocus = false) {
+  cells.forEach((cell, index) => Object.assign(cell, { value: initialValues[index] || '', bold: false, bordered: false }));
+  step = anchor = active = 0;
+  extend = mouseSelection = false;
+  drag = null;
+  renderGuide(moveFocus);
+  setZoom(100);
+  render();
+  sheet.parentElement.scrollTo(0, 0);
+}
+
+byId('reset').addEventListener('click', () => reset(true));
+reset();
+</script>
+</body>
+</html>

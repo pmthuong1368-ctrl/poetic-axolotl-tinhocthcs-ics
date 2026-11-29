@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 <footer class="footer"><span>© TIN HỌC – KHỐI THCS</span><span>Thiết kế dạng cổng truy cập • Hỗ trợ offline và online</span></footer>
 </div>
 
-<section class="viewer" id="viewer" aria-label="DIGITAL QUEST">
+<section class="viewer" id="viewer" aria-labelledby="viewerTitle">
  <div class="viewer-bar"><strong id="viewerTitle">DIGITAL QUEST</strong><button id="viewerClose">✕ Quay lại cổng Tin học</button></div>
  <iframe id="questFrame" title="Nội dung DIGITAL QUEST"></iframe>
 </section>
@@ -73,6 +73,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 let selectedGrade=6;
 const detail=document.getElementById('detail'),modal=document.getElementById('modal');
 const lessonPanel=document.getElementById('lessonPanel');
+const questFrame=document.getElementById('questFrame');
 document.querySelectorAll('.grade').forEach(btn=>btn.addEventListener('click',()=>{
  selectedGrade=Number(btn.dataset.grade);
  document.querySelectorAll('.grade').forEach(x=>x.classList.toggle('active',x===btn));
@@ -121,6 +122,9 @@ document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',(
    detail.classList.add('choosing-lessons');
    document.getElementById('notice').style.display='none';
    lessonPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }else if(selectedGrade===6){
+   questFrame.src='assets/tin-hoc-6-cuoi-ki-1.html';
+   showQuestViewer('TIN HỌC 6 • ÔN TẬP CUỐI KÌ 1');
  }else{
    showModal('TIN HỌC LỚP '+selectedGrade+' • '+label,'Khu vực ôn tập Cuối kì 1 của lớp '+selectedGrade+' sẽ hiển thị nội dung riêng khi được tích hợp.',null);
  }
@@ -137,14 +141,19 @@ const embeddedPages={
 function openEmbeddedQuest(lesson){
  const bytes=Uint8Array.from(atob(embeddedPages[lesson]),c=>c.charCodeAt(0));
  const page=new TextDecoder('utf-8').decode(bytes);
- document.getElementById('viewerTitle').textContent=lesson==='3'?'DIGITAL QUEST • BÀI 3. THÔNG TIN TRONG MÁY TÍNH':'DIGITAL QUEST • BÀI 4. MẠNG MÁY TÍNH';
- document.getElementById('questFrame').srcdoc=page;
+ questFrame.srcdoc=page;
+ showQuestViewer(lesson==='3'?'DIGITAL QUEST • BÀI 3. THÔNG TIN TRONG MÁY TÍNH':'DIGITAL QUEST • BÀI 4. MẠNG MÁY TÍNH');
+}
+function showQuestViewer(title){
+ document.getElementById('viewerTitle').textContent=title;
+ questFrame.title=title;
  document.getElementById('viewer').classList.add('show');
  document.body.style.overflow='hidden';
 }
 function closeEmbeddedQuest(){
  document.getElementById('viewer').classList.remove('show');
- document.getElementById('questFrame').srcdoc='';
+ questFrame.removeAttribute('src');
+ questFrame.removeAttribute('srcdoc');
  document.body.style.overflow='';
 }
 document.querySelectorAll('.lesson').forEach(btn=>btn.addEventListener('click',()=>openEmbeddedQuest(btn.dataset.lesson)));

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tin học – Luyện tập tổng hợp</title>
+<style>
+:root{--navy:#173b63;--blue:#2f75bd;--pale:#eaf3fc;--green:#16845d;--amber:#a86612;--ink:#1f2937;--muted:#64748b;--line:#dbe3ec;--bg:#f4f7fb;--white:#fff;--red:#c2413b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#173b63,#245c8c);color:#fff;padding:28px 20px 24px}
+.wrap{max-width:1100px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:2px;color:#c9def2;font-weight:700}h1{font-size:clamp(24px,4vw,34px);margin:7px 0 4px}header p{margin:0;color:#dbeafe}
+main{max-width:1100px;margin:22px auto;padding:0 16px 50px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;text-align:left;cursor:pointer;transition:.15s;min-height:115px}
+.mode:hover,.mode.active{border-color:var(--blue);box-shadow:0 5px 18px #183b6312;transform:translateY(-1px)}
+.mode.active{background:#f0f7ff}.mode .ico{font-size:25px}.mode strong{display:block;font-size:17px;margin:5px 0}.mode small{color:var(--muted)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #183b6308}.panel.active{display:block}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:650;color:#334155}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lesson{display:none}.lesson.active{display:block}
+h2{font-size:22px;margin:0 0 5px;color:var(--navy)}h3{font-size:17px;margin:20px 0 8px}.desc{color:var(--muted);margin:0 0 16px}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fff}
+.task-title{font-weight:750;color:#25364a;margin-bottom:8px}
+label{font-weight:650;font-size:14px}.inline-line{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;vertical-align:middle}
+.inline-input{width:100px;max-width:32vw;border:0;border-bottom:2px solid #7aa5cf;border-radius:5px 5px 0 0;background:#f2f7fc;padding:4px 7px;font:inherit;text-align:center;outline:none}
+.inline-input:focus{border-color:var(--blue);background:#eaf3fc}
+.hint{color:#2873b8;font-weight:700;font-size:.92em;white-space:nowrap}.calc-result{display:inline-block;min-width:66px;padding:2px 8px;border-bottom:2px solid #2f75bd;background:#eaf3fc;color:#174f82;text-align:center;border-radius:5px;font-variant-numeric:tabular-nums}.bit-picture{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;overflow-x:auto;padding:10px 0}.picture-cell{width:36px;height:36px;flex:0 0 36px;border:1px solid #888;border-radius:6px;background:#fff;cursor:pointer}.picture-cell.gray{background:#777}.picture-cell:focus{outline:3px solid #9bc8f0;outline-offset:2px}.picture-answer-cell{width:36px;height:36px;flex:0 0 36px;text-align:center;border:1px solid #9eb5cb;border-radius:6px;font-weight:800;font-size:17px;padding:0;background:#f8fbff}
+input,textarea,select{font:inherit}input[type=text],input[type=number],textarea{border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:88px;resize:vertical}
+.word-bank{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.word{background:#eaf3fc;border:1px solid #b8d3ec;color:#245b91;border-radius:9px;padding:7px 12px;cursor:grab;font-weight:700;user-select:none}
+.word.used{opacity:.38;text-decoration:line-through;cursor:default}
+.drop{display:inline-flex;min-width:100px;min-height:34px;align-items:center;justify-content:center;border:1.5px dashed #8ba9c5;border-radius:7px;background:#f7fbff;padding:3px 8px;vertical-align:middle;cursor:pointer}
+.drop.filled{border-style:solid;background:#edf6ff;color:#174f82;font-weight:700}
+.sentence{margin:12px 0;line-height:2.1}
+button{font:inherit}.btn{border:0;background:var(--navy);color:#fff;padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:700}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#e9eef5;color:#26384c}.btn.outline{background:#fff;color:var(--navy);border:1px solid #9db5ce}.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:9px;display:none;font-weight:650}.feedback.show{display:block}.ok{background:#e9f7f0;color:#126341}.bad{background:#fff0ef;color:#a52c27}.note{background:#fff8e8;border:1px solid #f2d8a5;color:#80520d;padding:11px 13px;border-radius:10px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:12px 0}.code-table{max-width:560px}.code-table td,.code-table th{padding:7px}th,td{border:1px solid var(--line);padding:10px;text-align:center}th{background:#f0f5fa;color:#29445e}
+.order-list{display:grid;gap:8px}.order-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:8px 10px;border-radius:9px;background:#fbfdff;cursor:grab}.order-row.dragging{opacity:.45;border:2px dashed var(--blue)}.order-row.over{border-color:var(--blue);background:#eff6ff}.drag-handle{font-size:22px;color:#6b8299;cursor:grab;touch-action:none}.order-row .num{background:#eaf3fc;color:#245b91;border-radius:7px;padding:3px 8px;font-weight:800}.order-row .txt{flex:1}.mini-btn{border:1px solid var(--line);background:white;border-radius:7px;padding:4px 8px;cursor:pointer}
+.bit-groups{display:flex;gap:5px;align-items:center;justify-content:flex-start;flex-wrap:nowrap;margin:14px 0;overflow-x:auto;padding:4px 1px}
+.bit-group{display:flex;gap:4px;flex:0 0 auto;padding:0;background:transparent;border:0}
+.bit-group b{display:none}
+.bit-cells{display:flex;gap:5px;justify-content:center}
+.bit{width:38px;height:42px;text-align:center;border:1px solid #a9bfd4;border-radius:7px;background:#fff;font-weight:800;font-size:18px;padding:0}
+.bit:focus{outline:2px solid #78a9d7}
+.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.device-box{border:1px dashed #9eb5cb;border-radius:10px;padding:12px;min-height:110px;background:#f8fbfe;transition:.15s}.device-box.drag-over{background:#e4f2ff;border:2px dashed #2f75bd;box-shadow:inset 0 0 0 2px #c5e1fa}.device-chip.dragging{background:#cfe7ff;border-color:#2f75bd;opacity:.65;transform:scale(1.04)}
+.device-chip{display:inline-block;margin:5px 5px 0 0;background:#eaf3fc;border:1px solid #bfd5e9;border-radius:8px;padding:6px 9px;cursor:pointer}
+.quiz-q{padding:15px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:9px;margin:7px 0;cursor:pointer}
+.option:has(input:checked){background:#eff6ff;border-color:#79a9d7}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--amber);background:#fff6e6;padding:7px 11px;border-radius:9px}
+.progress{height:8px;background:#e8eef5;border-radius:99px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:#3984d6;width:0}
+.footer-note{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:680px){.mode-grid{grid-template-columns:1fr}.mode{min-height:unset;display:flex;align-items:center;gap:12px}.mode .meta{flex:1}.panel{padding:14px}.bit-groups{gap:5px}.bit{width:30px;height:38px}.device-grid{grid-template-columns:1fr}.inline-input{width:84px}.order-row{font-size:14px}}
+
+/* Giao diện tương tác trắc nghiệm từng câu */
+.mcq-progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.mcq-counter{font-weight:800;letter-spacing:.06em;color:#2459a6;background:#eaf2ff;border-radius:999px;padding:7px 13px;font-size:13px}
+.mcq-streak{font-weight:700;color:#a45b12;background:#fff5df;border-radius:999px;padding:7px 12px;font-size:13px}
+.mcq-progress{height:9px;border-radius:20px;overflow:hidden;background:#e9eef5;margin-bottom:14px}
+.mcq-progress span{display:block;height:100%;background:linear-gradient(90deg,#4b8de8,#35b98a);border-radius:20px;transition:width .35s}
+.mcq-step{border:1px solid #dce6f2;box-shadow:0 8px 24px rgba(34,67,110,.07)}
+.mcq-step-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mcq-bubble{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2459a6;color:white;font-size:18px;font-weight:800}
+.mcq-tag{font-size:12px;font-weight:800;color:#51729a;text-transform:uppercase;letter-spacing:.08em}
+.mcq-step h3{line-height:1.5;margin:8px 0 18px}
+.mcq-choice{display:flex!important;align-items:flex-start;gap:10px!important;padding:12px 14px!important;border:1px solid #dce4ef;border-radius:12px;margin:9px 0!important;cursor:pointer;transition:background .15s,border-color .15s}
+.mcq-choice:has(input:checked){background:#edf5ff;border-color:#6c9fe0}
+.mcq-choice input{margin-top:4px;flex:0 0 auto}
+.choice-letter{display:inline-grid;place-items:center;min-width:27px;height:27px;border-radius:8px;background:#edf1f7;font-weight:800;color:#36577e;font-size:13px}
+.mcq-choice.wrong-choice{border-color:#e2a2a2;background:#fff2f2}
+.mcq-choice.correct-choice{border-color:#b9dfca;background:#edf7f1}
+.mcq-encourage{font-size:13px;color:#6c7d91;margin:10px 0 0}
+
+
+.mcq-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.mcq-sidebar{position:sticky;top:14px;border:1px solid #dce5ef;border-radius:15px;background:#f8fafc;padding:15px;max-height:75vh;overflow:auto}
+.mcq-side-title{font-size:12px;font-weight:900;letter-spacing:.1em;color:#506783;margin-bottom:12px}
+.mcq-side-list{display:grid;grid-template-columns:repeat(4,minmax(34px,1fr));gap:8px}
+.mcq-side-item{min-height:36px;border:1px solid #d7e0ea;border-radius:9px;background:#fff;color:#526579;font-size:13px;font-weight:700;cursor:pointer}
+.mcq-side-item:hover{border-color:#6c9bc9;background:#f0f6fc}
+.mcq-side-item.is-current{border-color:#2459a6;background:#2459a6;color:#fff;box-shadow:0 0 0 2px #d8e8fa}
+.mcq-side-item.is-done{border-color:#e1e6eb;background:#edf0f2;color:#a0aab5;box-shadow:none}
+.mcq-side-wrong{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dce5ef;margin-top:13px;padding-top:12px;font-size:12px;color:#a34d4d}
+.mcq-side-wrong b{font-size:19px;color:#b34343}
+.mcq-main{min-width:0}
+.mcq-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.mcq-result-stats div{display:grid;gap:4px;text-align:center;padding:13px 8px;background:#f2f6fb;border-radius:12px}
+.mcq-result-stats b{font-size:24px;color:#2459a6}.mcq-result-stats span{font-size:12px;color:#65778c}
+@media(max-width:680px){.mcq-layout{grid-template-columns:1fr}.mcq-sidebar{position:static;max-height:none}.mcq-side-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.mcq-side-item{grid-template-columns:23px 1fr}.mcq-side-item small{display:none}}
+
+
+.exam-tabs{margin:14px 0}
+.exam-start{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.exam-start p{margin:0;flex:1;color:#64748b}
+.exam-work{display:grid;gap:14px}
+.exam-topbar{position:sticky;top:0;z-index:5;background:#f4f7fb;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exam-clock{font-size:22px;font-weight:900;color:#173b63;background:#fff;border:1px solid #dbe3ec;border-radius:12px;padding:8px 14px;font-variant-numeric:tabular-nums}
+.exam-clock.warning{color:#b42318;border-color:#f2b8b5}
+.exam-section{padding:18px}
+.exam-section h3{margin:0 0 5px;color:#173b63}
+.exam-section .points{font-size:13px;color:#64748b;margin:0 0 14px}
+.exam-mcq-item,.exam-tf-item,.exam-essay-item{padding:13px 0;border-top:1px solid #e5eaf0}
+.exam-mcq-item:first-of-type,.exam-tf-item:first-of-type,.exam-essay-item:first-of-type{border-top:0}
+.exam-mcq-item b,.exam-tf-item b,.exam-essay-item b{display:block;margin-bottom:8px}
+.exam-option{display:flex;gap:8px;align-items:flex-start;padding:6px 9px;border-radius:8px;cursor:pointer}
+.exam-option:hover{background:#f2f6fb}
+.exam-option input{margin-top:4px}
+.exam-tf-grid{display:grid;gap:7px}
+.exam-tf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;background:#f8fafc;border-radius:8px}
+.exam-tf-row select{min-width:118px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.exam-answer{width:100%;max-width:680px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+.exam-submit{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.exam-result .card{padding:20px}
+.exam-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.exam-score-grid>div{background:#f3f6fa;padding:12px;border-radius:10px;text-align:center}
+.exam-score-grid b{display:block;font-size:22px;color:#173b63}
+.exam-review{font-size:14px;line-height:1.65}
+.exam-review li{margin:5px 0}
+@media(max-width:650px){.exam-tf-row{grid-template-columns:1fr}.exam-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-start{align-items:flex-start;flex-direction:column}}
+
+
+.exam-tf-choices{display:flex;gap:18px;align-items:center;white-space:nowrap}
+.exam-tf-choices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:4px 7px;border-radius:8px}
+.exam-tf-choices input{width:17px;height:17px;accent-color:#2459a6;cursor:pointer}
+.exam-tf-choices label:has(input:checked){background:#eaf2fb;color:#174b82;font-weight:700}
+.exam-essay-host{display:grid;gap:12px}
+.exam-essay-host>.card{box-shadow:none;border:1px solid #e2e8f0}
+
+
+/* Color refresh for the mock-exam workspace */
+#test .exam-tabs{background:linear-gradient(120deg,#e8f3ff,#f3edff);padding:10px;border-radius:16px}
+#test .exam-tabs button{border:1px solid #d5def2;background:#fff;color:#344b72;border-radius:12px;padding:10px 16px;font-weight:750}
+#test .exam-tabs button.active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 5px 14px #5267b833}
+#test .exam-panel{background:linear-gradient(180deg,#f7faff 0%,#fbf8ff 100%);border:1px solid #e2e8f7;border-radius:18px;padding:14px}
+#test .exam-start{background:linear-gradient(120deg,#e9f4ff,#f0ebff);border:1px solid #d7e4ff;border-radius:16px;padding:18px}
+#test .exam-start b{color:#244a83;font-size:18px}
+#test .exam-start .btn,#test .exam-submit .btn{background:linear-gradient(110deg,#2563eb,#7c3aed);border:0;color:#fff;box-shadow:0 4px 12px #5368b52b}
+#test .exam-topbar{background:linear-gradient(100deg,#eaf3ff,#f2edff);border:1px solid #dce6fa;border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px #23395b0c}
+#test .exam-topbar b{color:#284a7b;letter-spacing:.3px}
+#test .exam-clock{color:#2856a2;border-color:#cbdafa;background:#fff}
+#test .exam-section{border:1px solid #e2e8f5;border-radius:16px;background:#fff;box-shadow:0 5px 18px #263d650b}
+#test .exam-section h3{color:#3456a0;border-left:4px solid #8b5cf6;padding:5px 0 5px 10px}
+#test .exam-option{border:1px solid #edf0f8;border-radius:10px;margin:5px 0;transition:background .15s,border-color .15s}
+#test .exam-option:hover{background:#f0f6ff;border-color:#b9cdfa}
+#test .exam-tf-row{background:#f8faff;border:1px solid #e8edfa;border-radius:12px;padding:10px;margin:7px 0}
+#test .exam-tf-choices label{background:#fff;border:1px solid #dce4f5;border-radius:999px;padding:5px 12px}
+#test .exam-tf-choices label:has(input:checked){background:#e9efff;border-color:#718ce0;color:#304c9b}
+#test .exam-submit{background:linear-gradient(120deg,#f1f7ff,#f7f0ff);border:1px solid #dfe5f7;border-radius:16px;padding:16px}
+#test .exam-score-grid>div{background:linear-gradient(145deg,#edf5ff,#f3efff);border:1px solid #e0e7f7}
+#test .exam-score-grid>div:last-child{background:linear-gradient(135deg,#dff8ee,#e8f1ff);border-color:#bde8d6}
+#test .exam-review summary{color:#3456a0;font-weight:750;cursor:pointer}
+
+
+
+/* VISUAL REFRESH – TIN HỌC 6 CUỐI KÌ 1 */
+:root{--navy:#152b55;--blue:#3678e8;--pale:#edf4ff;--green:#16a078;--amber:#f3a72f;--purple:#8057dc;--ink:#17233d;--muted:#65738b;--line:#e1e8f4;--bg:#f5f7ff}
+body{background:radial-gradient(circle at 8% 18%,#e3edff 0,transparent 24%),radial-gradient(circle at 95% 40%,#f0e9ff 0,transparent 23%),#f6f8fd}
+.final-hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#142b55 0%,#2454a0 58%,#7250c9 100%);padding:30px 20px 22px;isolation:isolate}
+.final-hero:before,.final-hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;z-index:-1}
+.final-hero:before{width:440px;height:440px;right:-95px;top:-260px}
+.final-hero:after{width:310px;height:310px;right:130px;bottom:-250px}
+.hero-inner{position:relative}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:2px;color:#d7e6ff;font-weight:850}
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#6ee7c0;box-shadow:0 0 0 5px #6ee7c022}
+.hero-tag{margin-left:5px;background:#ffffff20;border:1px solid #ffffff35;border-radius:99px;padding:5px 10px;letter-spacing:.8px}
+.hero-copy{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:235px}
+.hero-copy h1{font-size:clamp(36px,6vw,64px);line-height:.98;letter-spacing:-1.8px;margin:25px 0 13px;font-weight:950}
+.hero-copy h1 em{font-style:normal;color:#ffdb83}
+.hero-copy p{font-size:15px;color:#e0eaff;margin:0}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero-chips span{border:1px solid #ffffff35;background:#ffffff16;border-radius:99px;padding:7px 11px;font-size:12px;color:#f4f7ff;font-weight:700}
+.hero-art{width:290px;height:210px;position:relative;display:grid;place-items:center;flex:none}
+.hero-screen{width:132px;height:112px;border-radius:22px;background:linear-gradient(145deg,#fff,#dceaff);display:grid;place-items:center;font-size:57px;box-shadow:0 18px 45px #081b493d;position:relative;transform:rotate(-7deg);border:5px solid #ffffffb8}
+.hero-screen span{position:absolute;right:-13px;top:-15px;background:#ffca68;color:#56370a;font-size:12px;font-weight:950;padding:8px 10px;border-radius:12px;transform:rotate(8deg)}
+.orbit{position:absolute;border:1px dashed #ffffff70;border-radius:50%;width:205px;height:125px;transform:rotate(-22deg)}
+.orbit-two{width:250px;height:155px;transform:rotate(35deg);border-color:#c4b5fd88}
+.float-icon{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#ffffffed;box-shadow:0 8px 22px #071c4830;font-size:24px}
+.float-a{top:14px;left:27px}.float-b{right:7px;top:60px}.float-c{bottom:9px;left:65px}
+.hero-bottomline{border-top:1px solid #ffffff2e;padding-top:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#dce8ff;font-size:12px}
+main{margin-top:25px}
+.mode-grid{gap:14px;margin-bottom:20px}
+.mode{position:relative;overflow:hidden;min-height:130px;border:1px solid #e1e7f3;border-radius:19px;padding:17px;box-shadow:0 7px 22px #253d6810;background:linear-gradient(145deg,#fff,#f8fbff)}
+.mode:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-35px;bottom:-45px;background:#dceaff80}
+.mode:nth-child(2){background:linear-gradient(145deg,#fff,#f3f0ff)}.mode:nth-child(2):after{background:#e6dcff}
+.mode:nth-child(3){background:linear-gradient(145deg,#fff,#edfbf6)}.mode:nth-child(3):after{background:#d1f5e7}
+.mode .ico{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e8f1ff;font-size:26px;flex:none}
+.mode:nth-child(2) .ico{background:#eee8ff}.mode:nth-child(3) .ico{background:#ddf7ec}
+.mode strong{font-size:16px;letter-spacing:.3px}.mode small{display:block;font-size:12px;line-height:1.45;margin-top:4px}
+.mode.active{border:2px solid #5b8fea;background:linear-gradient(145deg,#eff6ff,#fff);box-shadow:0 9px 25px #3b82f626}
+.mode.active:before{content:"ĐANG CHỌN";position:absolute;right:12px;top:11px;font-size:9px;font-weight:900;letter-spacing:.8px;color:#2e65bd;background:#dceaff;border-radius:99px;padding:5px 8px;z-index:1}
+.panel{border-radius:21px;padding:clamp(16px,3vw,25px);box-shadow:0 12px 34px #253d6810;border-color:#e4eaf5}
+.subnav{background:#f1f5fc;padding:7px;border-radius:14px;width:max-content;max-width:100%}
+.tab{border:0;border-radius:10px;padding:10px 17px}.tab.active{background:linear-gradient(110deg,#245fc4,#7551ce);box-shadow:0 4px 12px #365caa33}
+h2{font-size:24px;letter-spacing:-.4px;color:#1c3d76}
+.desc{line-height:1.6}
+.card{border-radius:16px;border-color:#e4eaf3;box-shadow:0 5px 16px #23395b08;transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 9px 22px #23395b10}
+.task-title{display:flex;align-items:center;gap:9px;color:#1d3d72;font-size:16px}
+.task-title:before{content:"✦";display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:8px;background:#eaf1ff;color:#4d70c7}
+.essay-submit-card{background:linear-gradient(130deg,#eef5ff,#f6f0ff);border-color:#dfe5fa}
+.essay-submit-card h3{color:#294c91;margin-top:0}
+.btn{border-radius:11px;background:linear-gradient(110deg,#2869d8,#7651ce);box-shadow:0 4px 12px #315cae25}
+.btn.secondary{background:#edf3fc;color:#2b548d;box-shadow:none}
+.quiz-q{border-radius:15px;box-shadow:0 5px 16px #23395b08}
+.exam-section{border-radius:17px}
+.exam-tabs{border-radius:14px}
+.feedback{border-radius:12px}
+@media(max-width:680px){.hero-copy{min-height:unset}.hero-art{width:120px;height:145px;transform:scale(.78);transform-origin:center right;margin-left:-20px}.hero-copy h1{font-size:clamp(34px,9vw,48px)}.hero-chips{gap:6px}.hero-chips span{font-size:10px;padding:6px 8px}.hero-bottomline{font-size:11px}.mode{min-height:85px}.mode.active:before{top:7px;right:7px;font-size:8px}}
+@media(max-width:420px){.hero-art{display:none}.hero-copy{min-height:unset}.hero-copy h1{margin-top:22px}.hero-bottomline{margin-top:12px}}
+
+</style>
+</head>
+<body>
+<header class="final-hero"><div class="wrap hero-inner">
+ <div class="eyebrow"><span class="eyebrow-dot"></span> ICS DIGITAL LEARNING <span class="hero-tag">TIN HỌC 6</span></div>
+ <div class="hero-copy"><div><h1>CHINH PHỤC<br><em>CUỐI KÌ 1</em></h1><p>Ôn tập thông minh · Luyện tập tương tác · Tự tin bứt phá</p>
+ <div class="hero-chips"><span>✦ Tự luận</span><span>✦ Trắc nghiệm</span><span>✦ Thi thử 35 phút</span></div></div>
+ <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-screen">💻<span>01</span></div><b class="float-icon float-a">⌨️</b><b class="float-icon float-b">🧠</b><b class="float-icon float-c">🏆</b></div></div>
+ <div class="hero-bottomline"><span>🚀 Sẵn sàng khám phá?</span><span>Chọn một chế độ bên dưới để bắt đầu hành trình</span></div>
+ </div></header>
+<main>
+  <div class="mode-grid">
+    <button class="mode active" data-panel="essay"><span class="ico">✍️</span><span class="meta"><strong>TỰ LUẬN</strong></span></button>
+    <button class="mode" data-panel="mcq"><span class="ico">☑️</span><span class="meta"><strong>TRẮC NGHIỆM</strong></span></button>
+    <button class="mode" data-panel="test"><span class="ico">⏱️</span><span class="meta"><strong>THI THỬ · MINITEST</strong></span></button>
+  </div>
+
+  <section id="essay" class="panel active">
+    <div class="subnav"><button class="tab active" data-lesson="e1">Đề 1</button><button class="tab" data-lesson="e2">Đề 2</button></div>
+    <div id="e1" class="lesson active">
+      <h2>Tự luận – Đề 1</h2><p class="desc">Hoàn thành từng hoạt động. Nhấn “Kiểm tra” để nhận phản hồi.</p>
+      <div class="card">
+        <div class="task-title">Bài 1. Tính dung lượng lưu trữ ảnh</div>
+        <p>Một bức ảnh có dung lượng khoảng 12 MB. Một thẻ nhớ 16 GB có thể chứa tối đa bao nhiêu bức ảnh như vậy? Biết 1 GB = 1024 MB.</p>
+        <p class="sentence">1 GB = <input class="inline-input" id="e1b1a" inputmode="numeric" aria-label="Số MB trong 1 GB"> MB.</p>
+        <p class="sentence">Dung lượng thẻ nhớ 16 GB = <input class="inline-input" id="e1b1multa" inputmode="numeric" aria-label="Dung lượng thẻ nhớ"> × <input class="inline-input" id="e1b1multb" inputmode="numeric" aria-label="Số MB trong 1 GB"> = <strong id="e1b1diva" class="calc-result">?</strong> MB.</p>
+        <p class="sentence">Số bức ảnh tối đa = <strong id="e1b1divb" class="calc-result">?</strong> : <input class="inline-input" id="e1b1photo" inputmode="numeric" aria-label="Dung lượng một bức ảnh"> = <strong id="e1b1b" class="calc-result">?</strong> bức ảnh.</p>
+        <div class="actions"><button class="btn secondary" onclick="showHint('e1b1hint')">Gợi ý</button></div>
+        <div id="e1b1hint" class="feedback">Đổi 16 GB sang MB trước, sau đó chia cho dung lượng của một bức ảnh. Lấy phần nguyên vì không thể lưu một phần bức ảnh.</div><div id="e1b1fb" class="feedback"></div>
+      </div>
+      <div class="card">
+        <div class="task-title">Bài 3. Đặc điểm của máy tính và thiết bị số</div>
+        <p>Điền các từ gợi ý vào chỗ trống để hoàn thành 06 đặc điểm.</p>
+        <div class="word-bank" id="bank-e1">
+          <span class="word" draggable="true" data-word="nhanh">nhanh</span><span class="word" draggable="true" data-word="cao">cao</span><span class="word" draggable="true" data-word="lớn">lớn</span><span class="word" draggable="true" data-word="mệt mỏi">mệt mỏi</span><span class="word" draggable="true" data-word="nhiều">nhiều</span><span class="word" draggable="true" data-word="cùng một lúc">cùng một lúc</span>
+        </div>
+        <div class="sentence">1. Khả năng tính toán <span class="drop" data-answer="nhanh" data-bank="bank-e1">Thả từ vào đây</span>.</div>
+        <div class="sentence">2. Tính toán với độ chính xác <span class="drop" data-answer="cao" data-bank="bank-e1">Thả từ vào đây</span>.</div>
+        <div class="sentence">3. Khả năng lưu trữ <span class="drop" data-answer="lớn" data-bank="bank-e1">Thả từ vào đây</span>.</div>
+        <div class="sentence">4. Khả năng làm việc không hề <span class="drop" data-answer="mệt mỏi" data-bank="bank-e1">Thả từ vào đây</span>.</div>
+        <div class="sentence">5. Có thể xử lí <span class="drop" data-answer="nhiều" data-bank="bank-e1">Thả từ vào đây</span> thông tin.</div>
+        <div class="sentence">6. Có thể truyền nhiều thông tin <span class="drop" data-answer="cùng một lúc" data-bank="bank-e1">Thả từ vào đây</span>.</div>
+        <p class="desc">Trên máy tính hoặc điện thoại, có thể chạm chọn một thẻ từ rồi chạm vào ô trống.</p>
+        <div class="actions"><button class="btn secondary" onclick="resetDrops('bank-e1')">Làm lại</button></div><div id="e1b3fb" class="feedback"></div>
+      </div>
+      <div class="card">
+        <div class="task-title">Bài 4. Sắp xếp các bước tìm kiếm thông tin bằng Google</div>
+        <p>Sắp xếp các bước sau theo đúng trình tự. Dùng nút mũi tên để di chuyển từng bước.</p>
+        <div class="order-list" id="google-order">
+          <div class="order-row" draggable="true" data-step="2"><span class="drag-handle" title="Kéo để sắp xếp">⠿</span><span class="num">1</span><span class="txt">Nhập từ khóa tìm kiếm và nhấn phím Enter.</span></div>
+          <div class="order-row" draggable="true" data-step="4"><span class="drag-handle" title="Kéo để sắp xếp">⠿</span><span class="num">2</span><span class="txt">Lựa chọn kết quả tìm kiếm phù hợp.</span></div>
+          <div class="order-row" draggable="true" data-step="1"><span class="drag-handle" title="Kéo để sắp xếp">⠿</span><span class="num">3</span><span class="txt">Mở trình duyệt web Google Chrome.</span></div>
+          <div class="order-row" draggable="true" data-step="3"><span class="drag-handle" title="Kéo để sắp xếp">⠿</span><span class="num">4</span><span class="txt">Truy cập trang tìm kiếm Google.</span></div>
+        </div>
+        <div class="actions"><button class="btn secondary" onclick="resetOrder()">Làm lại</button></div><div id="orderfb" class="feedback"></div>
+      </div>
+      <div class="card essay-submit-card">
+        <h3>NỘP BÀI TỰ LUẬN – ĐỀ 1</h3>
+        <p>Hoàn thành các bài rồi nhấn nộp bài để xem kết quả. Những bài chưa đúng sẽ được yêu cầu làm lại.</p>
+        <button class="btn" onclick="submitEssaySet('e1')">Nộp bài và xem kết quả</button>
+        <div id="essay-result-e1" class="feedback" aria-live="polite"></div>
+      </div>
+      <div class="card progression-card" id="e1-progression" style="display:none">
+        <p><b>Hoàn thành Đề 1!</b> Em đã trả lời chính xác tất cả câu hỏi.</p>
+        <button class="btn" onclick="goToEssay2()">Chuyển qua Đề 2 →</button>
+      </div>
+    </div>
+
+    <div id="e2" class="lesson">
+      <h2>Tự luận – Đề 2</h2><p class="desc">Các hoạt động điền bảng, chọn bit và trả lời ngắn.</p>
+      <div class="card">
+        <div class="task-title">Bài tính dung lượng ảnh</div>
+        <p>Một bức ảnh chụp bằng điện thoại có dung lượng khoảng 5 MB. Điền số bức ảnh tối đa theo dung lượng điện thoại. Biết 1 GB = 1024 MB.</p>
+        <table><thead><tr><th>Dung lượng điện thoại</th><th>Phép tính</th><th>Số bức ảnh tối đa</th></tr></thead><tbody id="capacity-rows"></tbody></table>
+        <div class="actions"><button class="btn secondary" onclick="showHint('capacityhint')">Gợi ý</button></div>
+        <div id="capacityhint" class="feedback">Số ảnh = Dung lượng (GB) × 1024 ÷ 5 MB.</div><div id="capacityfb" class="feedback"></div>
+      </div>
+      <div class="card">
+        <div class="task-title">Bài 1. Biểu diễn thông tin bằng dãy bit</div>
+        <p>Quy ước ô màu xám là bit 1, ô màu trắng là bit 0. Hãy điền dãy bit tương ứng với dãy ô màu trong đề.</p>
+        <div class="bit-picture" id="bit-picture" aria-label="Dãy gồm 8 ô màu"></div>
+        <div class="bit-picture bit-answer" id="picture-answer" aria-label="Ô nhập dãy bit"></div>
+        <div class="actions"><button class="btn secondary" onclick="resetPictureBits()">Làm lại</button></div>
+        <div id="picturebitsfb" class="feedback"></div>
+      </div>
+      <div class="card">
+        <div class="task-title">Bài 2. Mạng máy tính</div>
+        <p>Gia đình bạn Minh có một máy tính để bàn, một máy tính bảng và hai điện thoại thông minh đang cùng kết nối Internet thông qua một bộ định tuyến Wi-Fi tại nhà.</p>
+        <p><b>a)</b> Các thiết bị trên có đang được kết nối thành một mạng máy tính không? Hoàn thành câu trả lời.</p>
+        <p class="sentence">Các thiết bị <input class="inline-input" id="network-yes" placeholder="có/không"> tạo thành một mạng máy tính vì chúng được kết nối với nhau thông qua <input class="inline-input" id="network-why" placeholder="gợi ý">.</p>
+        <p><b>b)</b> Phân loại thiết bị vào đúng nhóm. Chạm vào thiết bị để chuyển nhóm.</p>
+        <div class="device-grid">
+          <div class="device-box" data-zone="end"><b>Thiết bị đầu cuối</b><div id="endpoints"></div></div>
+          <div class="device-box" data-zone="router"><b>Thiết bị kết nối</b><div id="connectors"></div></div>
+        </div>
+        <div class="word-bank" id="device-bank"><span class="device-chip" data-device="Máy tính để bàn" data-kind="end">Máy tính để bàn</span><span class="device-chip" data-device="Máy tính bảng" data-kind="end">Máy tính bảng</span><span class="device-chip" data-device="Điện thoại thông minh" data-kind="end">Điện thoại thông minh</span><span class="device-chip" data-device="Bộ định tuyến Wi-Fi" data-kind="router">Bộ định tuyến Wi-Fi</span></div>
+        <div class="actions"><button class="btn secondary" onclick="resetDevices()">Làm lại</button></div><div id="devicefb" class="feedback"></div>
+      </div>
+      <div class="card">
+        <div class="task-title">Bài 3. Chuyển đổi số sang dãy bit</div>
+        <p>Dựa vào bảng mã dưới đây, điền dãy bit tương ứng với số <b>3526</b>. Mỗi chữ số được biểu diễn bằng 3 bit. Điền liên tiếp vào hàng ô trống bên dưới.</p>
+        <h3>Bảng mã tham khảo</h3>
+        <table class="code-table"><thead><tr><th>Số</th><th>Dãy bit</th><th>Số</th><th>Dãy bit</th></tr></thead><tbody>
+          <tr><td>0</td><td><b>000</b></td><td>4</td><td><b>100</b></td></tr>
+          <tr><td>1</td><td><b>001</b></td><td>5</td><td><b>101</b></td></tr>
+          <tr><td>2</td><td><b>010</b></td><td>6</td><td><b>110</b></td></tr>
+          <tr><td>3</td><td><b>011</b></td><td>7</td><td><b>111</b></td></tr>
+        </tbody></table>
+        <div class="bit-groups" id="bit-groups"></div>
+        <p class="desc">Nhập các bit liên tiếp từ trái sang phải.</p>
+        <div class="actions"><button class="btn secondary" onclick="clearBits()">Xóa đáp án</button></div><div id="bitsfb" class="feedback"></div>
+        <h3>Giải thích cách thực hiện</h3>
+        <p class="sentence">Mỗi chữ số được đổi thành một nhóm gồm <input class="inline-input" id="bit-count" placeholder="số bit"> bit, sau đó ghép các nhóm theo đúng thứ tự ban đầu.</p>
+      </div>
+      <div class="card essay-submit-card">
+        <h3>NỘP BÀI TỰ LUẬN – ĐỀ 2</h3>
+        <p>Hoàn thành các bài rồi nhấn nộp bài để xem kết quả. Những bài chưa đúng sẽ được yêu cầu làm lại.</p>
+        <button class="btn" onclick="submitEssaySet('e2')">Nộp bài và xem kết quả</button>
+        <div id="essay-result-e2" class="feedback" aria-live="polite"></div>
+      </div>
+      <div class="card progression-card" id="e2-progression" style="display:none">
+        <p><b>Chúc mừng em!</b> Em đã hoàn thành chính xác cả hai đề tự luận.</p>
+        <button class="btn" onclick="returnToOptions()">Hoàn thành – Trở về màn hình chính</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcq" class="panel">
+    <div class="subnav"><button class="tab active" data-mcq="m1">Đề 1</button><button class="tab" data-mcq="m2">Đề 2</button></div>
+    <div id="m1"><h2>Trắc nghiệm – Đề 1</h2><p class="desc">Chọn câu bất kỳ ở bảng số câu bên trái. Câu trả lời đúng sẽ được đánh dấu màu xám.</p><div id="mcq1-questions"></div></div>
+    <div id="m2" style="display:none"><h2>Trắc nghiệm – Đề 2</h2><p class="desc">Chọn câu bất kỳ ở bảng số câu bên trái. Câu trả lời đúng sẽ được đánh dấu màu xám.</p><div id="mcq2-questions"></div></div>
+  </section>
+
+  <section id="test" class="panel">
+  <h2>Thi thử – 2 mã đề</h2>
+  <p class="desc">Mỗi đề có 35 phút làm bài, gồm 3 phần. Thời gian chỉ bắt đầu sau khi nhấn nút “Bắt đầu làm bài”.</p>
+  <div class="subnav exam-tabs">
+    <button class="tab active" data-exam="a">Đề thi 1</button>
+    <button class="tab" data-exam="b">Đề thi 2</button>
+  </div>
+  <div id="exam-a" class="exam-panel">
+    <div class="card exam-start" id="exam-a-start">
+      <b>ĐỀ THI THỬ SỐ 1</b><p>Thời gian: 35 phút · Tổng điểm: 10 điểm</p>
+      <button class="btn" onclick="startExam('a')">Bắt đầu làm bài</button>
+    </div>
+    <div id="exam-a-work" class="exam-work" style="display:none"></div>
+    <div id="exam-a-result" class="exam-result" style="display:none"></div>
+  </div>
+  <div id="exam-b" class="exam-panel" style="display:none">
+    <div class="card exam-start" id="exam-b-start">
+      <b>ĐỀ THI THỬ SỐ 2</b><p>Thời gian: 35 phút · Tổng điểm: 10 điểm</p>
+      <button class="btn" onclick="startExam('b')">Bắt đầu làm bài</button>
+    </div>
+    <div id="exam-b-work" class="exam-work" style="display:none"></div>
+    <div id="exam-b-result" class="exam-result" style="display:none"></div>
+  </div>
+</section>
+  <p class="footer-note">Bản web thử nghiệm tương tác chạy trực tiếp trên trình duyệt. Hai mã đề thi thử gồm trắc nghiệm, đúng – sai và tự luận; thời gian 35 phút mỗi đề.</p>
+</main>
+<script>
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.panel).classList.add('active');}));
+document.querySelectorAll('[data-lesson]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-lesson]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.lesson).classList.add('active')}));
+document.querySelectorAll('[data-mcq]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mcq]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('m1').style.display=b.dataset.mcq==='m1'?'block':'none';document.getElementById('m2').style.display=b.dataset.mcq==='m2'?'block':'none'}));
+function showHint(id){document.getElementById(id).classList.toggle('show')}
+function feedback(id,msg,ok){let e=document.getElementById(id);e.textContent=msg;e.className='feedback show '+(ok?'ok':'bad')}
+function formatVN(n){return Number.isFinite(n)?Math.floor(n).toLocaleString('vi-VN'):''}
+function updateE1Calculation(){
+ const gb=Number(document.getElementById('e1b1multa').value),mb=Number(document.getElementById('e1b1multb').value),photo=Number(document.getElementById('e1b1photo').value);
+ const hasTotal=document.getElementById('e1b1multa').value.trim()!==''&&document.getElementById('e1b1multb').value.trim()!==''&&Number.isFinite(gb*mb);
+ const total=hasTotal?gb*mb:NaN, count=photo>0&&hasTotal?Math.floor(total/photo):NaN;
+ document.getElementById('e1b1diva').textContent=hasTotal?formatVN(total):'?';
+ document.getElementById('e1b1divb').textContent=hasTotal?formatVN(total):'?';
+ document.getElementById('e1b1b').textContent=Number.isFinite(count)?formatVN(count):'?';
+}
+['e1b1multa','e1b1multb','e1b1photo'].forEach(id=>document.getElementById(id).addEventListener('input',updateE1Calculation));
+// Luồng hoàn thành Tự luận: chỉ mở bước tiếp theo khi mọi phần đều đúng.
+const essayProgress={e1:{calc:false,fill:false,order:false},e2:{capacity:false,picture:false,network:false,bits:false}};
+function updateEssayProgress(){
+ const e1Done=Object.values(essayProgress.e1).every(Boolean);
+ const e2Done=Object.values(essayProgress.e2).every(Boolean);
+ document.getElementById('e1-progression').style.display=e1Done?'block':'none';
+ document.getElementById('e2-progression').style.display=e2Done?'block':'none';
+}
+function goToEssay2(){
+ if(!Object.values(essayProgress.e1).every(Boolean))return;
+ document.querySelectorAll('[data-lesson]').forEach(x=>x.classList.toggle('active',x.dataset.lesson==='e2'));
+ document.querySelectorAll('.lesson').forEach(x=>x.classList.toggle('active',x.id==='e2'));
+ document.getElementById('e2').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function returnToOptions(){
+ if(!Object.values(essayProgress.e2).every(Boolean))return;
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));
+ document.querySelector('.mode-grid').style.display='grid';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.mode-grid').style.display='grid'}));
+
+function checkE1B1(){
+ const unit=Number(document.getElementById('e1b1a').value),gb=Number(document.getElementById('e1b1multa').value),mb=Number(document.getElementById('e1b1multb').value),photo=Number(document.getElementById('e1b1photo').value);
+ const factorsCorrect=(gb===16&&mb===1024)||(gb===1024&&mb===16);
+ const ok=unit===1024&&factorsCorrect&&photo===12&&Math.floor(gb*mb/photo)===1365;
+ feedback('e1b1fb',ok?'Chính xác! Phép nhân có tính chất giao hoán nên cả 16 × 1024 và 1024 × 16 đều đúng. Kết quả là 16.384 MB; chia cho 12 MB được tối đa 1.365 ảnh.':'Chưa chính xác. Em hãy kiểm tra lại các bước tính và thử làm lại.',ok);
+ essayProgress.e1.calc=ok;updateEssayProgress();
+}
+
+// Drag/drop and touch selection
+let dragged=null;
+document.querySelectorAll('.word').forEach(w=>{w.addEventListener('dragstart',e=>{dragged=w;e.dataTransfer.setData('text/plain',w.dataset.word)});w.addEventListener('click',()=>{document.querySelectorAll('.word').forEach(x=>x.style.outline='');w.style.outline='2px solid #2f75bd';dragged=w})});
+document.querySelectorAll('.drop').forEach(d=>{d.addEventListener('dragover',e=>e.preventDefault());d.addEventListener('drop',e=>{e.preventDefault();let word=e.dataTransfer.getData('text/plain');if(word){d.textContent=word;d.dataset.value=word;}});d.addEventListener('click',()=>{if(dragged){d.textContent=dragged.dataset.word;d.dataset.value=dragged.dataset.word;}})});
+function checkDrops(bank){let ds=[...document.querySelectorAll('.drop[data-bank="'+bank+'"]')];let n=ds.filter(d=>d.dataset.value===d.dataset.answer).length;let ok=n===ds.length;feedback('e1b3fb',`Em đúng ${n}/${ds.length} ý. ${ok?'Rất tốt!':'Có ô chưa đúng. Em hãy kiểm tra lại và thử làm lại.'}`,ok);if(bank==='bank-e1'){essayProgress.e1.fill=ok;updateEssayProgress()}}
+function resetDrops(bank){document.querySelectorAll('.drop[data-bank="'+bank+'"]').forEach(d=>{d.textContent='Thả từ vào đây';delete d.dataset.value});document.getElementById('e1b3fb').className='feedback';essayProgress.e1.fill=false;updateEssayProgress()}
+function renumberOrder(){[...document.querySelectorAll('#google-order .order-row')].forEach((r,i)=>r.querySelector('.num').textContent=i+1)}
+function enableOrderDrag(){
+ const list=document.getElementById('google-order');let dragging=null;
+ list.querySelectorAll('.order-row').forEach(row=>{
+   row.addEventListener('dragstart',e=>{dragging=row;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',row.dataset.step)});
+   row.addEventListener('dragend',()=>{row.classList.remove('dragging');list.querySelectorAll('.order-row').forEach(x=>x.classList.remove('over'));dragging=null;renumberOrder()});
+   row.addEventListener('dragover',e=>{e.preventDefault();if(dragging&&dragging!==row){row.classList.add('over')}});
+   row.addEventListener('dragleave',()=>row.classList.remove('over'));
+   row.addEventListener('drop',e=>{e.preventDefault();row.classList.remove('over');if(!dragging||dragging===row)return;const rect=row.getBoundingClientRect();const after=e.clientY>rect.top+rect.height/2;list.insertBefore(dragging,after?row.nextSibling:row);renumberOrder();document.getElementById('orderfb').className='feedback';essayProgress.e1.order=false;updateEssayProgress()});
+ });
+}
+function checkOrder(){let vals=[...document.querySelectorAll('#google-order .order-row')].map(x=>Number(x.dataset.step));let ok=vals.join(',')==='1,3,2,4';feedback('orderfb',ok?'Chính xác! Em đã sắp xếp đúng 4 bước.':'Thứ tự chưa chính xác. Em hãy sắp xếp lại các bước rồi kiểm tra lần nữa.',ok);essayProgress.e1.order=ok;updateEssayProgress()}
+function resetOrder(){let p=document.getElementById('google-order');let rows=[...p.children];let order=[2,4,1,3];order.forEach(n=>p.appendChild(rows.find(r=>Number(r.dataset.step)===n)));renumberOrder();document.getElementById('orderfb').className='feedback'}
+enableOrderDrag();
+// Capacity table
+let caps=[8,16,32,64,250],answers=[1638,3276,6553,13107,51200];
+document.getElementById('capacity-rows').innerHTML=caps.map((n,i)=>`<tr><td><b>${n} GB</b></td><td>${n} × <input class="inline-input cap-mb" id="capmb${i}" placeholder="..." inputmode="numeric" style="width:74px"> : <input class="inline-input cap-photo" id="capphoto${i}" placeholder="..." inputmode="numeric" style="width:55px"> =</td><td><strong class="calc-result" id="capresult${i}">?</strong></td></tr>`).join('');
+function updateCapacity(){caps.forEach((n,i)=>{let mbText=document.getElementById('capmb'+i).value.trim(),photoText=document.getElementById('capphoto'+i).value.trim(),mb=Number(mbText),photo=Number(photoText),v=mbText!==''&&photoText!==''&&photo>0?Math.floor(n*mb/photo):NaN;document.getElementById('capresult'+i).textContent=Number.isFinite(v)?formatVN(v):'?'})}
+document.querySelectorAll('.cap-mb,.cap-photo').forEach(el=>el.addEventListener('input',updateCapacity));
+function checkCapacity(){let n=answers.filter((v,i)=>Number(document.getElementById('capmb'+i).value)===1024&&Number(document.getElementById('capphoto'+i).value)===5&&Number(document.getElementById('capresult'+i).textContent.replace(/\./g,''))===v).length;let ok=n===5;feedback('capacityfb',`Em hoàn thành đúng ${n}/5 phép tính. Kết quả được máy tự tính sau dấu bằng.`,ok);essayProgress.e2.capacity=ok;updateEssayProgress()}
+// Bài 1 – fixed nine-square pattern from the supplied image: white=0, gray=1.
+const picturePattern=[0,0,0,1,1,0,1,0];
+document.getElementById('bit-picture').innerHTML=picturePattern.map(v=>`<span class="picture-cell ${v?'gray':''}" aria-hidden="true"></span>`).join('');
+document.getElementById('picture-answer').innerHTML=picturePattern.map((_,i)=>`<input class="picture-answer-cell" maxlength="1" inputmode="numeric" aria-label="Bit ${i+1}" id="picture-answer-${i}" oninput="this.value=this.value.replace(/[^01]/g,'').slice(0,1);if(this.value&&${i}<7)document.getElementById('picture-answer-${i+1}').focus()">`).join('');
+function checkPictureBits(){let chosen=picturePattern.map((_,i)=>document.getElementById('picture-answer-'+i).value).join('');let ok=chosen===picturePattern.join('');feedback('picturebitsfb',ok?'Chính xác! Dãy bit là 00011010.':'Dãy bit chưa chính xác. Em hãy đối chiếu lại màu sắc từng ô rồi thử lại.',ok);essayProgress.e2.picture=ok;updateEssayProgress()}
+function resetPictureBits(){picturePattern.forEach((_,i)=>document.getElementById('picture-answer-'+i).value='');document.getElementById('picturebitsfb').className='feedback';essayProgress.e2.picture=false;updateEssayProgress()}
+// Devices: drag and drop into colored target zones; tap fallback for touch screens.
+let deviceLocations={};
+document.querySelectorAll('.device-chip').forEach(ch=>{
+ ch.draggable=true;
+ ch.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',ch.dataset.device);ch.classList.add('dragging')});
+ ch.addEventListener('dragend',()=>ch.classList.remove('dragging'));
+ ch.addEventListener('click',()=>{let name=ch.dataset.device;deviceLocations[name]=deviceLocations[name]?'':ch.dataset.kind;renderDevices()});
+});
+document.querySelectorAll('.device-box').forEach(box=>{
+ box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drag-over')});
+ box.addEventListener('dragleave',()=>box.classList.remove('drag-over'));
+ box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('drag-over');let name=e.dataTransfer.getData('text/plain');if(name){deviceLocations[name]=box.dataset.zone;renderDevices()}});
+});
+function renderDevices(){document.getElementById('endpoints').innerHTML='';document.getElementById('connectors').innerHTML='';document.querySelectorAll('.device-chip').forEach(ch=>{let loc=deviceLocations[ch.dataset.device];if(loc){let dest=document.getElementById(loc==='end'?'endpoints':'connectors');let span=document.createElement('span');span.className='device-chip';span.textContent=ch.dataset.device+' ×';span.title='Nhấn để bỏ phân loại';span.style.background=loc==='end'?'#e4f2ff':'#e7f7ee';span.style.borderColor=loc==='end'?'#6aa6d9':'#64b58c';span.onclick=()=>{deviceLocations[ch.dataset.device]='';renderDevices()};dest.appendChild(span)}})}
+function checkDevices(){let right=['Máy tính để bàn','Máy tính bảng','Điện thoại thông minh'].every(n=>deviceLocations[n]==='end')&&deviceLocations['Bộ định tuyến Wi-Fi']==='router';const compactAnswer=v=>normalizeAnswerText(v).replace(/[\s\-_.]/g,'');let yes=compactAnswer(document.getElementById('network-yes').value),why=compactAnswer(document.getElementById('network-why').value);let yesOK=['co','có'].includes(yes);let whyOK=why.includes('wifi')||why.includes('bodinhtuyen')||why.includes('router')||why.includes('mang');let ok=right&&yesOK&&whyOK;feedback('devicefb',ok?'Chính xác! Các thiết bị đầu cuối kết nối qua bộ định tuyến Wi-Fi.':'Câu trả lời chưa chính xác. Em hãy kiểm tra lại phần giải thích và cách phân loại thiết bị.',ok);essayProgress.e2.network=ok;updateEssayProgress()}
+function resetDevices(){deviceLocations={};document.getElementById('network-yes').value='';document.getElementById('network-why').value='';renderDevices();document.getElementById('devicefb').className='feedback';essayProgress.e2.network=false;updateEssayProgress()}
+// Bit row groups, contiguous groups of three
+document.getElementById('bit-groups').innerHTML=`<div class="bit-group"><div class="bit-cells">${Array.from({length:12},(_,i)=>`<input class="bit" maxlength="1" inputmode="numeric" aria-label="Bit ${i+1}" id="bit${i}" oninput="this.value=this.value.replace(/[^01]/g,'').slice(0,1);if(this.value&&${i}<11)document.getElementById('bit${i+1}').focus()">`).join('')}</div></div>`;
+function normalizeAnswerText(value){return value.trim().toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ')}
+function checkBits(){let v=Array.from({length:12},(_,i)=>document.getElementById('bit'+i).value).join('');let count=normalizeAnswerText(document.getElementById('bit-count').value);let countOK=['3','ba'].includes(count);let ok=v==='011101010110'&&countOK;feedback('bitsfb',ok?'Chính xác! Dãy bit là 011 101 010 110 và mỗi chữ số được biểu diễn bằng 3 bit.':'Đáp án chưa chính xác. Em hãy kiểm tra lại dãy bit và số bit dùng để biểu diễn mỗi chữ số.',ok);essayProgress.e2.bits=ok;updateEssayProgress()}
+function clearBits(){for(let i=0;i<12;i++)document.getElementById('bit'+i).value='';document.getElementById('bitsfb').className='feedback';essayProgress.e2.bits=false;updateEssayProgress()}
+// Khi học sinh sửa đáp án sau khi đã kiểm tra đúng, cần kiểm tra lại trước khi mở bước tiếp theo.
+['e1b1a','e1b1multa','e1b1multb','e1b1photo'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{essayProgress.e1.calc=false;updateEssayProgress()}));
+document.querySelectorAll('.drop[data-bank="bank-e1"]').forEach(el=>{el.addEventListener('click',()=>{essayProgress.e1.fill=false;updateEssayProgress()});el.addEventListener('drop',()=>{essayProgress.e1.fill=false;updateEssayProgress()})});
+document.querySelectorAll('#google-order .order-row').forEach(el=>el.addEventListener('dragend',()=>{essayProgress.e1.order=false;updateEssayProgress()}));
+document.querySelectorAll('.cap-mb,.cap-photo').forEach(el=>el.addEventListener('input',()=>{essayProgress.e2.capacity=false;updateEssayProgress()}));
+document.querySelectorAll('.picture-answer-cell').forEach(el=>el.addEventListener('input',()=>{essayProgress.e2.picture=false;updateEssayProgress()}));
+document.querySelectorAll('.bit').forEach(el=>el.addEventListener('input',()=>{essayProgress.e2.bits=false;updateEssayProgress()}));
+document.getElementById('bit-count').addEventListener('input',()=>{essayProgress.e2.bits=false;updateEssayProgress()});
+document.getElementById('network-yes').addEventListener('input',()=>{essayProgress.e2.network=false;updateEssayProgress()});
+document.getElementById('network-why').addEventListener('input',()=>{essayProgress.e2.network=false;updateEssayProgress()});
+document.querySelectorAll('.device-chip,.device-box').forEach(el=>el.addEventListener('click',()=>{essayProgress.e2.network=false;updateEssayProgress()}));
+
+
+// Trắc nghiệm theo tiến trình từng câu: chỉ chuyển tiếp khi trả lời đúng.
+const mcq1Data=[
+ {q:'Phát biểu nào sau đây mô tả đúng về siêu liên kết trên trang web?',a:[
+  ['A','Một thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác.'],
+  ['B','Một nội dung được thể hiện trên trình duyệt của người sử dụng khi tìm kiếm thông tin.'],
+  ['C','Địa chỉ của một trang web được trả về khi người sử dụng khi tìm kiếm thông tin.'],
+  ['D','Địa chỉ thư điện tử của một người sử dụng.']],key:'A'},
+ {q:'Phương án nào sau đây nêu đúng khái niệm World Wide Web?',a:[
+  ['A','Một trò chơi máy tính cho phép người chơi có thể chơi một mình hoặc chơi theo nhóm trong cùng một thời điểm.'],
+  ['B','Một phần mềm máy tính có chức năng soạn thảo văn bản, trình chiếu và tính toán trên dữ liệu có sẵn.'],
+  ['C','Một tên gọi khác của mạng thông tin toàn cầu Internet.'],
+  ['D','Một hệ thống các website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.']],key:'D'},
+ {q:'Để tìm kiếm thông tin về trận chiến trên sông Bạch Đằng, em sử dụng từ khóa nào sau đây để thu hẹp phạm vi tìm kiếm?',a:[
+  ['A','Sông Bạch Đằng.'],['B','Trận chiến trên sông.'],['C','Trận chiến trên sông Bạch Đằng.'],['D','“Trận chiến trên sông Bạch Đằng”.']],key:'D'},
+ {q:'Phát biểu nào sau đây mô tả đúng về “từ khóa” khi thực hiện tìm kiếm thông tin trên Internet?',a:[
+  ['A','Một tập hợp các từ mang ý nghĩa và được chọn ngẫu nhiên do người sử dụng cung cấp.'],
+  ['B','Một từ hoặc cụm từ liên quan đến nội dung cần tìm kiếm do người sử dụng cung cấp.'],
+  ['C','Một tập hợp các từ mà máy tìm kiếm quy định trước đối với người sử dụng.'],
+  ['D','Một biểu tượng trong máy tìm kiếm đã được quy định trước.']],key:'B'},
+ {q:'Internet là mạng:',a:[
+  ['A','Kết nối hai máy tính với nhau.'],['B','Kết nối các máy tính trong một nước.'],
+  ['C','Kết nối nhiều mạng máy tính trong phạm vi toàn cầu.'],['D','Kết nối các máy tính trong một thành phố.']],key:'C'},
+ {q:'Muốn gửi thư điện tử máy tính phải được:',a:[
+  ['A','Kết nối mạng Internet.'],['B','Cài đặt phần mềm diệt Virus.'],
+  ['C','Cài đặt phần mềm soạn thảo.'],['D','Cài đặt phần mềm trình duyệt.']],key:'A'},
+ {q:'Thông tin trên Internet được tổ chức như thế nào?',a:[
+  ['A','Tương tự như trong sách.'],['B','Thành từng văn bản rời rạc.'],
+  ['C','Thành siêu văn bản có liên kết.'],['D','Một cách tùy ý.']],key:'C'},
+ {q:'Việc làm nào được khuyến khích khi sử dụng dịch vụ trên Internet?',a:[
+  ['A','Mở thư điện tử do người lạ gửi.'],['B','Vào trang web tìm kiếm để tìm tư liệu làm bài tập về nhà.'],
+  ['C','Tải các phần mềm miễn phí không có kiểm duyệt.'],['D','Liên tục vào các trang mạng xã hội để cập nhật thông tin.']],key:'B'},
+ {q:'Điền vào chỗ chấm: Máy tìm kiếm là công cụ hỗ trợ….. trên Internet theo yêu cầu của người sử dụng',a:[
+  ['A','Tìm kiếm thông tin.'],['B','Liên kết.'],['C','Từ khoá.'],['D','Danh sách liên kết']],key:'A'},
+ {q:'Phát biểu nào sau đây nêu đúng đặc điểm của trang web www.google.com.vn?',a:[
+  ['A','Tìm kiếm được mọi thông tin mà ta cần tìm.'],
+  ['B','Cho danh sách các trang web liên quan tới chủ đề cần tìm kiếm thông qua từ khóa tìm kiếm.'],
+  ['C','Chỉ có khả năng tìm kiếm thông tin dạng văn bản, không tìm được thông tin dạng hình ảnh.'],
+  ['D','Có khả năng tìm kiếm thông tin bằng hình ảnh, không tìm kiếm được thông tin bằng giọng nói.']],key:'B'},
+ {q:'Phương án nào sau đây KHÔNG nêu đúng ví dụ về vật mang tin?',a:[
+  ['A','Sách giáo khoa.'],['B','Xô, chậu.'],['C','Thẻ nhớ.'],['D','Cột đèn giao thông.']],key:'B'},
+ {q:'Phương án nào sau đây chỉ ra đúng các bước trong hoạt động thông tin của con người?',a:[
+  ['A','Xử lý thông tin, thu nhận thông tin, lưu trữ thông tin, truyền thông tin.'],
+  ['B','Thu nhận thông tin, xử lý thông tin, truyền thông tin, lưu trữ thông tin.'],
+  ['C','Thu nhận thông tin, lưu trữ thông tin, xử lý thông tin, truyền thông tin.'],
+  ['D','Thu nhận thông tin, truyền thông tin, lưu trữ thông tin, xử lý thông tin.']],key:'B'},
+ {q:'Nghe bản tin dự báo thời tiết, em biết được “ngày mai có mưa”. Thông tin này giúp em đưa ra quyết định nào dưới đây cho việc đi học vào ngày mai?',a:[
+  ['A','Ăn sáng trước khi đến trường.'],['B','Đi học mang theo áo mưa.'],
+  ['C','Mặc đồng phục.'],['D','Mang đầy đủ đồ dùng học tập.']],key:'B'},
+ {q:'Phương án nào dưới đây nêu đúng các thành phần của mạng máy tính?',a:[
+  ['A','Thiết bị đầu cuối và thiết bị kết nối.'],
+  ['B','Thiết bị đầu cuối, phần mềm mạng và thiết bị kết nối.'],
+  ['C','Máy tính và các thiết bị kết nối.'],
+  ['D','Máy tính và phần mềm mạng.']],key:'B'},
+ {q:'Đơn vị đo thông tin nào là lớn nhất trong các đơn vị đo dưới đây?',a:[
+  ['A','Byte'],['B','Megabyte'],['C','Kilobyte'],['D','Terabyte']],key:'D'},
+ {q:'Một Gigabyte tương đương với khoảng bao nhiêu Byte?',a:[
+  ['A','Một nghìn byte.'],['B','Một triệu byte.'],['C','Một tỉ byte.'],['D','Một nghìn tỉ byte.']],key:'C'}
+];
+const mcq2Data=[
+ {q:'World Wide Web là gì?',a:[
+  ['A','Tên khác của Internet.'],
+  ['B','Một phần mềm máy tính trên Internet cho phép người sử dụng sử dụng và chia sẻ thông tin.'],
+  ['C','Một trò chơi máy tính trên Internet cho phép người sử dụng chơi và chia sẻ thông tin.'],
+  ['D','Một hệ thống các Website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.']],key:'D'},
+ {q:'Internet có những đặc điểm chính là',a:[
+  ['A','Tính toàn cầu, tính tương tác, tính dễ tiếp cận, tính cập nhật.'],
+  ['B','Tính toàn cầu, tính tương tác, tính dễ tiếp cận.'],
+  ['C','Tính toàn cầu, tính tương tác, tính dễ tiếp cận, tính đa dạng.'],
+  ['D','Tính toàn cầu, tính tương tác, tính dễ tiếp cận, tính không chủ sở hữu.']],key:'D'},
+ {q:'Phần mềm được sử dụng để truy cập các trang web và khai thác các tài nguyên trên Internet được gọi là',a:[
+  ['A','Trình lướt web.'],['B','Trình duyệt web.'],['C','Trình thiết kế web.'],['D','Trình soạn thảo web.']],key:'B'},
+ {q:'Tai người bình thường có thể tiếp nhận thông tin nào dưới đây?',a:[
+  ['A','Ăn sáng trước khi đến trường.'],['B','Hẹn bạn Hương cùng đi học.'],['C','Đi học mang theo áo mưa.'],['D','Tiếng chim hót.']],key:'D'},
+ {q:'Để truy cập một trang web cụ thể (ví dụ: vi.wikipedia.org), người dùng cần thực hiện các bước theo thứ tự đúng là:',a:[
+  ['A','Mở trình duyệt → Nhấn phím Enter → Nhập địa chỉ trang web vào ô địa chỉ.'],
+  ['B','Nhập địa chỉ trang web vào ô địa chỉ → Mở trình duyệt → Nhấn phím Enter.'],
+  ['C','Mở trình duyệt → Nhập địa chỉ trang web vào ô địa chỉ → Nhấn phím Enter.'],
+  ['D','Nhấn phím Enter → Mở trình duyệt → Nhập địa chỉ trang web vào ô tìm kiếm.']],key:'C'},
+ {q:'Tại sao việc gõ từ khoá "Trường THCS KIẾN TẠO" (có dấu ngoặc kép) lại cho ra ít kết quả hơn so với khi gõ Trường THCS KIẾN TẠO (không có ngoặc kép)?',a:[
+  ['A','Vì máy tìm kiếm ưu tiên kết quả có ít chữ cái hơn.'],
+  ['B','Vì dấu ngoặc kép yêu cầu máy tìm kiếm chính xác cụm từ đó theo đúng thứ tự.'],
+  ['C','Vì dấu ngoặc kép chỉ tìm kiếm các trang web mới được cập nhật.'],
+  ['D','Vì tìm kiếm không có ngoặc kép là một tính năng nâng cao.']],key:'B'},
+ {q:'Sau khi tìm kiếm thông tin về "tầng ozon" và nháy chuột vào mục "Hình ảnh" để lọc kết quả, nếu muốn lưu một bức ảnh về máy tính, em cần thực hiện thao tác nào theo hướng dẫn?',a:[
+  ['A','Nháy đúp chuột vào hình ảnh.'],['B','Nhấn tổ hợp phím Ctrl + V.'],
+  ['C','Nháy nút phải chuột lên hình ảnh và chọn "Lưu hình ảnh thành...".'],
+  ['D','Nhấn tổ hợp phím Ctrl + C.']],key:'C'},
+ {q:'Trang văn bản đặc biệt, có khả năng tích hợp nhiều dạng dữ liệu khác nhau như văn bản, hình ảnh, âm thanh, video và chứa các liên kết đến trang khác được gọi là gì?',a:[
+  ['A','Trang siêu văn bản.'],['B','Trang bìa.'],['C','Trang tài liệu.'],['D','Trang địa chỉ.']],key:'A'},
+ {q:'Khi thực hành tìm kiếm về "vai trò của tầng ozon", em nhập từ khoá này vào ô tìm kiếm của Google. Hành động này tương ứng với việc xác định yếu tố nào trong quá trình tìm kiếm?',a:[
+  ['A','Xác định từ khoá.'],['B','Xác định trình duyệt.'],['C','Lọc kết quả tìm kiếm.'],['D','Lưu trữ thông tin.']],key:'A'},
+ {q:'Bạn An muốn tìm chính xác các bài viết có cụm từ "lớp vỏ Trái Đất" theo đúng thứ tự. An nên nhập từ khoá nào vào máy tìm kiếm để thu hẹp phạm vi và đạt hiệu quả tốt nhất?',a:[
+  ['A','lớp vỏ Trái Đất.'],['B','Trái Đất lớp vỏ.'],['C','"lớp vỏ Trái Đất".'],['D','lớp vỏ + Trái Đất.']],key:'C'},
+ {q:'Phương án nào sau đây chỉ ra đơn vị nhỏ nhất để biểu diễn và lưu trữ thông tin?',a:[
+  ['A','Bit.'],['B','Byte.'],['C','Kilobyte.'],['D','Megabyte.']],key:'A'},
+ {q:'Phát biểu nào sau đây là KHÔNG nêu đúng đặc điểm của Internet?',a:[
+  ['A','Phạm vi hoạt động toàn cầu.'],['B','Có nhiều dịch vụ đa dạng.'],
+  ['C','Không thuộc sở hữu của ai.'],['D','Thông tin chính xác tuyệt đối.']],key:'D'},
+ {q:'Trong trường hợp nào dưới đây mạng không dây tiện dụng hơn mạng có dây?',a:[
+  ['A','Trao đổi thông tin khi di chuyển.'],['B','Trao đổi thông tin cần tính bảo mật cao.'],
+  ['C','Trao đổi thông tin tốc độ cao.'],['D','Trao đổi thông tin cần tính ổn định.']],key:'A'},
+ {q:'Phương án nào dưới đây nêu đúng tên phần mềm được sử dụng để truy cập các trang web và khai thác tài nguyên trên Internet?',a:[
+  ['A','Trình chỉnh sửa web.'],['B','Trình duyệt web.'],['C','Trình thiết kế web.'],['D','Trình soạn thảo web.']],key:'B'},
+ {q:'Mạng thông tin toàn cầu KHÔNG cung cấp dịch vụ nào sau đây?',a:[
+  ['A','Dịch vụ tra cứu thông tin trên Internet.'],['B','Dịch vụ buôn bán toàn cầu.'],
+  ['C','Dịch vụ chuyển phát nhanh.'],['D','Dịch vụ y tế toàn cầu.']],key:'C'},
+ {q:'Phát biểu nào sau đây nêu SAI đặc điểm của mạng không dây và mạng có dây?',a:[
+  ['A','Mạng có dây kết nối các máy tính bằng cáp.'],
+  ['B','Mạng không dây kết nối các máy tính bằng sóng điện từ (sóng vô tuyến).'],
+  ['C','Mạng không dây không chỉ kết nối các máy tính mà còn cho phép kết nối các điện thoại di động.'],
+  ['D','Mạng có dây có thể đặt cáp đến bất cứ địa điểm và không gian nào.']],key:'D'}
+];
+const mcqState={m1:{index:0,streak:0,wrongClicks:0,done:[],order:[]},m2:{index:0,streak:0,wrongClicks:0,done:[],order:[]}};
+function shuffledAnswers(item){return item.a.slice().sort(()=>Math.random()-0.5)}
+function renderProgressiveMCQ(id,data){
+ const root=document.getElementById(id==='m1'?'mcq1-questions':'mcq2-questions'),state=mcqState[id];
+ if(!data.length){root.innerHTML='<div class="note">Đề này chưa có câu hỏi.</div>';return}
+ const allDone=state.done.length===data.length;
+ const sidebar=`<aside class="mcq-sidebar"><div class="mcq-side-title">CÂU HỎI</div><div class="mcq-side-list">${data.map((q,i)=>`<button type="button" class="mcq-side-item ${state.done.includes(i)?'is-done':i===state.index?'is-current':''}" onclick="goToProgressiveMCQ('${id}',${i})" aria-label="Đi đến câu ${i+1}">${i+1}</button>`).join('')}</div><div class="mcq-side-wrong"><span>✕ Lượt chọn sai</span><b>${state.wrongClicks}</b></div></aside>`;
+ if(allDone){
+  root.innerHTML=`<div class="mcq-layout">${sidebar}<div class="mcq-main"><div class="card progression-card"><div class="task-title">🎉 Hoàn thành ${id==='m1'?'Đề 1':'Đề 2'}!</div><p>Em đã trả lời đúng tất cả ${data.length} câu hỏi.</p><div class="mcq-result-stats"><div><b>${state.done.length}</b><span>Câu đúng</span></div><div><b>${state.wrongClicks}</b><span>Lượt chọn sai</span></div><div><b>${state.streak}</b><span>Chuỗi đúng hiện tại</span></div></div><button class="btn" onclick="restartProgressiveMCQ('${id}')">Luyện lại đề này</button>${id==='m1'?'<button class="btn secondary" style="margin-left:8px" onclick="switchToMCQ2()">Chuyển sang Đề 2 →</button>':'<button class="btn secondary" style="margin-left:8px" onclick="switchToMCQ1()">Quay lại Đề 1</button>'}</div></div></div>`;
+  return;
+ }
+ const item=data[state.index],isDone=state.done.includes(state.index);
+ const order=state.order[state.index]||(state.order[state.index]=shuffledAnswers(item));
+ root.innerHTML=`<div class="mcq-layout">${sidebar}<div class="mcq-main"><div class="mcq-progress-head"><span class="mcq-counter">CÂU ${state.index+1} / ${data.length}</span><span class="mcq-streak">🔥 ${state.streak} câu đúng liên tiếp</span></div><div class="progress mcq-progress"><span style="width:${state.done.length/data.length*100}%"></span></div><div class="card mcq-step"><div class="mcq-step-top"><span class="mcq-bubble">${state.index+1}</span><span class="mcq-tag">${isDone?'Đã hoàn thành':'Câu hỏi'}</span></div><h3>${item.q}</h3><div class="mcq-options">${order.map(([letter,answer],i)=>`<label class="option mcq-choice ${isDone&&letter===item.key?'correct-choice':''}"><input type="radio" name="${id}-answer" value="${letter}" ${isDone?'disabled':''}><span class="choice-letter">${String.fromCharCode(65+i)}</span><span>${answer}</span></label>`).join('')}</div><div id="${id}-feedback" class="feedback ${isDone?'show ok':''}">${isDone?'✓ Em đã trả lời đúng câu này.':''}</div><div class="actions">${isDone?'<button class="btn" onclick="goToNextUnfinished(\''+id+'\')">Đến câu chưa hoàn thành →</button>':`<button class="btn" onclick="submitProgressiveMCQ('${id}')">Kiểm tra đáp án</button>`}</div><p class="mcq-encourage">💡 Em có thể chọn bất kỳ số câu nào ở bảng bên trái.</p></div></div></div>`;
+}
+function goToProgressiveMCQ(id,index){
+ const data=id==='m1'?mcq1Data:mcq2Data,state=mcqState[id];
+ if(index<0||index>=data.length)return;
+ state.index=index;
+ renderProgressiveMCQ(id,data);
+}
+function goToNextUnfinished(id){
+ const data=id==='m1'?mcq1Data:mcq2Data,state=mcqState[id];
+ const next=data.findIndex((q,i)=>!state.done.includes(i));
+ if(next<0){renderProgressiveMCQ(id,data);return}
+ state.index=next;renderProgressiveMCQ(id,data);
+}
+function switchToMCQ2(){document.querySelector('[data-mcq="m2"]').click()}
+function switchToMCQ1(){document.querySelector('[data-mcq="m1"]').click()}
+function submitProgressiveMCQ(id){
+ const data=id==='m1'?mcq1Data:mcq2Data,state=mcqState[id],item=data[state.index];
+ if(state.done.includes(state.index))return;
+ const selected=document.querySelector(`input[name="${id}-answer"]:checked`);
+ const fb=document.getElementById(id+'-feedback');
+ if(!selected){fb.textContent='Em hãy chọn một đáp án trước nhé!';fb.className='feedback show bad';return}
+ if(selected.value===item.key){
+  state.streak++;
+  if(!state.done.includes(state.index))state.done.push(state.index);
+  if(state.done.length===data.length){renderProgressiveMCQ(id,data);return}
+  fb.textContent=['Tuyệt vời! Chính xác rồi! ⭐','Làm tốt lắm! Tiếp tục phát huy nhé! 🎯','Chính xác! Em đang tiến bộ! 🚀'][Math.floor(Math.random()*3)];
+  fb.className='feedback show ok';
+  const btn=document.querySelector(`#${id==='m1'?'mcq1':'mcq2'}-questions .actions button`);
+  btn.textContent='Đến câu chưa hoàn thành →';
+  btn.onclick=()=>goToNextUnfinished(id);
+  document.querySelectorAll(`#${id==='m1'?'mcq1':'mcq2'}-questions input`).forEach(x=>x.disabled=true);
+  // Mark the answered question gray immediately, without requiring sequential completion.
+  document.querySelector(`#${id==='m1'?'mcq1':'mcq2'}-questions .mcq-side-item.is-current`)?.classList.remove('is-current');
+  const nav=document.querySelectorAll(`#${id==='m1'?'mcq1':'mcq2'}-questions .mcq-side-item`)[state.index];
+  if(nav)nav.classList.add('is-done');
+  const progress=document.querySelector(`#${id==='m1'?'mcq1':'mcq2'}-questions .mcq-progress span`);
+  if(progress)progress.style.width=(state.done.length/data.length*100)+'%';
+ }else{
+  state.wrongClicks++;
+  const wrongCounter=document.querySelector(`#${id==='m1'?'mcq1':'mcq2'}-questions .mcq-side-wrong b`);if(wrongCounter)wrongCounter.textContent=state.wrongClicks;
+  state.streak=0;
+  fb.textContent='Chưa đúng rồi! Em thử suy nghĩ lại và chọn phương án khác nhé. 💪';
+  fb.className='feedback show bad';
+  document.querySelectorAll(`#${id==='m1'?'mcq1':'mcq2'}-questions input`).forEach(x=>{if(x.value===selected.value)x.closest('label').classList.add('wrong-choice')});
+ }
+}
+function restartProgressiveMCQ(id){
+ const state=mcqState[id];state.index=0;state.streak=0;state.wrongClicks=0;state.done=[];state.order=[];
+ renderProgressiveMCQ(id,id==='m1'?mcq1Data:mcq2Data);
+}
+function renderMCQ1(){renderProgressiveMCQ('m1',mcq1Data)}
+renderMCQ1();
+renderProgressiveMCQ('m2',mcq2Data);
+
+
+
+const essaySubmitAttempts={e1:0,e2:0};
+const essayRetryTouched={e1:{},e2:{}};
+let essaySubmittingAll=false;
+const essayCheckOriginals={
+ calc:checkE1B1, fill:checkDrops.bind(null,'bank-e1'), order:checkOrder,
+ capacity:checkCapacity, picture:checkPictureBits, network:checkDevices, bits:checkBits
+};
+function trackEssayCheck(key,id){const fn=essayCheckOriginals[key];return function(...args){fn(...args);if(!essaySubmittingAll&&essaySubmitAttempts[id]>0)essayRetryTouched[id][key]=true;};}
+checkE1B1=trackEssayCheck('calc','e1');
+checkDrops=(bank)=>{const fn=essayCheckOriginals.fill;fn();if(!essaySubmittingAll&&essaySubmitAttempts.e1>0)essayRetryTouched.e1.fill=true;};
+checkOrder=trackEssayCheck('order','e1');
+checkCapacity=trackEssayCheck('capacity','e2');
+checkPictureBits=trackEssayCheck('picture','e2');
+checkDevices=trackEssayCheck('network','e2');
+checkBits=trackEssayCheck('bits','e2');
+const essayAnswerKeys={
+ e1:[
+  'Bài 1: 1 GB = 1024 MB; 16 × 1024 = 16.384 MB; 16.384 : 12 = 1.365 ảnh.',
+  'Bài 3: nhanh; cao; lớn; mệt mỏi; nhiều; cùng một lúc.',
+  'Bài sắp xếp: Mở trình duyệt web → truy cập Google → nhập từ khóa và nhấn Enter → chọn kết quả phù hợp.'
+ ],
+ e2:[
+  'Bài tính dung lượng ảnh: Số ảnh = dung lượng điện thoại (GB) × 1024 : 5. Kết quả theo bảng: 1.638; 3.276; 6.553; 13.107; 51.200 ảnh.',
+  'Bài biểu diễn bit: 00011010.',
+  'Bài mạng máy tính: Các thiết bị có tạo thành mạng máy tính; máy tính để bàn, máy tính bảng và điện thoại là thiết bị đầu cuối; bộ định tuyến Wi-Fi là thiết bị kết nối.',
+  'Bài biểu diễn số: 3526 được biểu diễn thành 011 101 010 110; mỗi chữ số dùng 3 bit.'
+ ]
+};
+function submitEssaySet(id){
+ const isOne=id==='e1';
+ essaySubmittingAll=true;
+ if(isOne){checkE1B1();checkDrops('bank-e1');checkOrder();}
+ else{checkCapacity();checkPictureBits();checkDevices();checkBits();}
+ essaySubmittingAll=false;
+ const flags=isOne?Object.values(essayProgress.e1):Object.values(essayProgress.e2);
+ const labels=isOne?['Bài 1 – Tính dung lượng ảnh','Bài 2 – Điền từ vào chỗ trống','Bài 3 – Sắp xếp các bước']:['Bài tính dung lượng ảnh','Bài 1 – Biểu diễn dãy bit','Bài 2 – Mạng máy tính','Bài 3 – Biểu diễn số bằng bit'];
+ const wrong=flags.map((ok,i)=>ok?-1:i).filter(i=>i>=0);
+ const box=document.getElementById('essay-result-'+id);
+ if(!wrong.length){
+  box.innerHTML='Hoàn thành tốt! Em đã trả lời đúng tất cả '+flags.length+' bài.';
+  box.className='feedback show ok';
+  return;
+ }
+ essaySubmitAttempts[id]++;
+ const list=wrong.map(i=>'<li>'+labels[i]+'</li>').join('');
+ if(essaySubmitAttempts[id]===1){
+  box.innerHTML='<b>Kết quả lần 1:</b> Em đã làm đúng '+(flags.length-wrong.length)+'/'+flags.length+' bài. Các bài cần làm lại:<ul>'+list+'</ul><p>Em hãy quay lại các bài được đánh dấu, chỉnh sửa đáp án rồi nhấn “Nộp bài và xem kết quả” lần nữa.</p>';
+  box.className='feedback show bad';
+  wrong.forEach(i=>{
+   const cards=document.querySelectorAll('#'+id+' > .card');
+   if(cards[i]){cards[i].style.outline='2px solid #d97706';cards[i].scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+ }else{
+  const keys=wrong.map(i=>'<li><b>'+labels[i]+':</b> '+essayAnswerKeys[id][i]+'</li>').join('');
+  box.innerHTML='<b>Kết quả lần làm lại:</b> Em còn '+wrong.length+' bài chưa chính xác.<p>Đáp án tham khảo của những bài chưa đúng:</p><ol>'+keys+'</ol><p>Em hãy xem lại đáp án và thực hiện lại bài tập để củng cố kiến thức.</p>';
+  box.className='feedback show bad';
+ }
+}
+
+// THI THỬ: hai mã đề, 35 phút tính từ lúc nhấn Bắt đầu.
+const examData={
+ a:{
+  mcq:mcq1Data,
+  tf:[
+   {q:'Câu 17. Gia đình bạn Tâm có điện thoại di động của bố, của mẹ và một máy tính xách tay đang truy cập mạng Internet qua đầu thu phát Wi-Fi. Dựa vào tình huống trên, em hãy xác định tính đúng hoặc sai của các phát biểu sau:',items:[
+    ['Các thiết bị của nhà bạn Tâm đang được kết nối với nhau thông qua một mạng máy tính.',true],
+    ['Điện thoại di động của bố và của mẹ là các thiết bị đầu cuối trong mạng máy tính.',true],
+    ['Máy tính xách tay của nhà bạn Tâm là thiết bị kết nối mạng.',false],
+    ['Đầu thu phát Wi-Fi là thiết bị kết nối, giúp các thiết bị truy cập vào mạng máy tính.',true]]},
+   {q:'Câu 18. Nêu nhận định cho các phát biểu sau:',items:[
+    ['Mỗi website có một giao diện trang chủ khác nhau, tùy thuộc vào phong cách và mục đích của website.',true],
+    ['Trang chủ là trang duy nhất của một website.',false],
+    ['Siêu văn bản chỉ bao gồm văn bản thuần túy.',false],
+    ['Khi nhấp vào một siêu liên kết, người dùng sẽ được chuyển đến một trang web khác.',true]]},
+   {q:'Câu 19. Nhận định về thông tin và xử lí thông tin:',items:[
+    ['Thông tin đem lại hiểu biết cho con người về thế giới xung quanh và chính bản thân mình.',true],
+    ['Dữ liệu chỉ có thể được thể hiện dưới dạng chữ viết.',false],
+    ['Thông tin có thể được biểu diễn bằng nhiều dạng khác nhau như chữ, hình ảnh và âm thanh.',true],
+    ['Máy tính có thể tự đưa ra mọi quyết định thay cho con người trong mọi tình huống.',false]]}
+  ],
+  essay:[
+   {q:'Một thẻ nhớ có dung lượng 16 GB. Mỗi ảnh có dung lượng 12 MB. Biết 1 GB = 1024 MB. Tính số ảnh tối đa có thể lưu trữ (lấy phần nguyên).',answer:'1365',hint:'16 × 1024 ÷ 12'},
+   {q:'Nêu 6 đặc điểm của máy tính và thiết bị số theo nội dung đã học. Nhập các từ khóa, ngăn cách bằng dấu phẩy.',answer:'nhanh,cao,lớn,mệt mỏi,nhiều,cùng một lúc',hint:'Khả năng tính toán; độ chính xác; lưu trữ; làm việc; xử lí; truyền thông tin.'},
+   {q:'Viết đúng trình tự 4 bước tìm kiếm thông tin bằng Google, ngăn cách bằng dấu phẩy.',answer:'mở trình duyệt web google chrome,truy cập trang tìm kiếm google,nhập từ khóa tìm kiếm và nhấn phím enter,lựa chọn kết quả tìm kiếm phù hợp',hint:'Mở trình duyệt → vào Google → nhập từ khóa và Enter → chọn kết quả.'}
+  ]
+ },
+ b:{
+  mcq:mcq2Data,
+  tf:[
+   {q:'Câu 2. Nhận định về Internet và website:',items:[
+    ['Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi nhà cung cấp dịch vụ Internet.',true],
+    ['Lợi ích của việc sử dụng Internet đối với học sinh giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày.',false],
+    ['Mỗi website bắt buộc phải có một địa chỉ truy cập.',true],
+    ['Kết quả của việc tìm kiếm bằng máy tìm kiếm là danh sách tên tác giả các bài viết có chứa từ khoá tìm kiếm.',false]]},
+   {q:'Câu 10. Nêu nhận định cho các phát biểu sau:',items:[
+    ['Vật mang tin chỉ dùng để lưu trữ thông tin dưới dạng văn bản.',false],
+    ['Thông tin sai lệch có thể gây ra những hậu quả nghiêm trọng.',true],
+    ['Xử lý thông tin giúp chúng ta giải quyết các vấn đề một cách hiệu quả hơn.',true],
+    ['Việc xử lý thông tin luôn đảm bảo tính chính xác tuyệt đối.',false]]},
+   {q:'Câu 12. Nhận định về sử dụng Internet an toàn:',items:[
+    ['Không nên cung cấp thông tin cá nhân cho người lạ trên Internet.',true],
+    ['Có thể mở mọi tệp đính kèm trong thư điện tử nếu thư có tiêu đề hấp dẫn.',false],
+    ['Cần kiểm tra độ tin cậy của thông tin trước khi chia sẻ.',true],
+    ['Sử dụng mật khẩu dễ đoán giúp người dùng ghi nhớ và bảo vệ tài khoản tốt hơn.',false]]}
+  ],
+  essay:[
+   {q:'Một điện thoại có dung lượng 8 GB. Mỗi ảnh có dung lượng 4 MB. Biết 1 GB = 1024 MB. Tính số ảnh tối đa có thể lưu trữ.',answer:'2048',hint:'8 × 1024 ÷ 4'},
+   {q:'Dựa vào bảng mã 3 bit cho mỗi chữ số (0=000; 1=001; 2=010; 3=011; 4=100; 5=101; 6=110; 7=111), hãy biểu diễn số 3526 thành dãy bit.',answer:'011101010110',hint:'Thay từng chữ số bằng nhóm 3 bit tương ứng rồi ghép theo thứ tự.'},
+   {q:'Gia đình có máy tính để bàn, máy tính bảng, điện thoại thông minh cùng kết nối qua bộ định tuyến Wi-Fi. Hãy nêu nhóm thiết bị đầu cuối và thiết bị kết nối.',answer:'thiết bị đầu cuối: máy tính để bàn,máy tính bảng,điện thoại thông minh; thiết bị kết nối: bộ định tuyến wi fi',hint:'Ba thiết bị người dùng là thiết bị đầu cuối; bộ định tuyến Wi-Fi là thiết bị kết nối.'}
+  ]
+ }
+};
+const examState={a:{started:false,finished:false,remaining:2100,timer:null},b:{started:false,finished:false,remaining:2100,timer:null}};
+let activeExam='a';
+const examAttemptData={a:null,b:null};
+function normExam(v){return String(v||'').toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function examShuffle(arr){
+ const out=arr.slice();
+ for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+ return out;
+}
+function selectExam(id){
+ if(examState[activeExam].started&&!examState[activeExam].finished&&activeExam!==id){alert('Em đang làm bài. Hãy nộp bài hoặc hoàn thành đề hiện tại trước khi chuyển đề.');return}
+ activeExam=id;
+ document.querySelectorAll('[data-exam]').forEach(b=>b.classList.toggle('active',b.dataset.exam===id));
+ document.getElementById('exam-a').style.display=id==='a'?'block':'none';
+ document.getElementById('exam-b').style.display=id==='b'?'block':'none';
+}
+document.querySelectorAll('[data-exam]').forEach(b=>b.addEventListener('click',()=>selectExam(b.dataset.exam)));
+const examEssayMoves={a:[],b:[]};
+function restoreExamEssay(id){
+ const moves=examEssayMoves[id]||[];
+ moves.forEach(({node,parent,next})=>{if(next&&next.parentNode===parent)parent.insertBefore(node,next);else parent.appendChild(node)});
+ examEssayMoves[id]=[];
+}
+function resetExamEssay(id){
+ if(id==='a'){
+  ['e1b1a','e1b1multa','e1b1multb','e1b1photo'].forEach(x=>document.getElementById(x).value='');
+  updateE1Calculation();document.getElementById('e1b1fb').className='feedback';
+  document.querySelectorAll('.drop[data-bank="bank-e1"]').forEach(x=>{x.textContent='Thả từ vào đây';delete x.dataset.value});
+  document.getElementById('e1b3fb').className='feedback';resetOrder();
+  essayProgress.e1={calc:false,fill:false,order:false};
+ }else{
+  for(let i=0;i<5;i++){document.getElementById('capmb'+i).value='';document.getElementById('capphoto'+i).value='';}
+  updateCapacity();document.getElementById('capacityfb').className='feedback';
+  resetPictureBits();resetDevices();
+  essayProgress.e2={capacity:false,picture:false,network:false,bits:false};
+ }
+ updateEssayProgress();
+}
+function moveExamEssay(id){
+ const lesson=document.getElementById(id==='a'?'e1':'e2');
+ const cards=[...lesson.querySelectorAll(':scope > .card')].slice(0,3);
+ const host=document.getElementById(`exam-${id}-essay-host`);
+ cards.forEach(node=>{
+  examEssayMoves[id].push({node,parent:node.parentNode,next:node.nextSibling});
+  host.appendChild(node);
+ });
+}
+function renderExam(id){
+ const source=examData[id],root=document.getElementById(`exam-${id}-work`);
+ // Mỗi lần bắt đầu lượt thi, đảo thứ tự câu hỏi; đáp án vẫn được chấm theo câu tương ứng.
+ const data={...source,mcq:examShuffle(source.mcq).map((q,index)=>({...q,displayNo:index+1})),tf:examShuffle(source.tf)};
+ examAttemptData[id]=data;
+ const mcq=data.mcq.map((q,i)=>{
+  const opts=examShuffle(q.a);
+  return `<div class="exam-mcq-item"><b>Câu ${q.displayNo}. ${q.q}</b>${opts.map(([letter,txt])=>`<label class="exam-option"><input type="radio" name="exam-${id}-mcq-${i}" value="${letter}"><span>${txt}</span></label>`).join('')}</div>`;
+ }).join('');
+ const tf=data.tf.map((q,i)=>`<div class="exam-tf-item"><b>Câu ${i+17}. ${q.q.replace(/^Câu\s*\d+\.\s*/i,'')}</b><div class="exam-tf-grid">${q.items.map((it,j)=>`<div class="exam-tf-row"><span>${String.fromCharCode(97+j)}) ${it[0]}</span><div class="exam-tf-choices"><label><input type="radio" name="exam-${id}-tf-${i}-${j}" value="true"><span>Đúng</span></label><label><input type="radio" name="exam-${id}-tf-${i}-${j}" value="false"><span>Sai</span></label></div></div>`).join('')}</div></div>`).join('');
+ root.innerHTML=`<div class="exam-topbar"><b>ĐỀ THI ${id==='a'?'SỐ 1':'SỐ 2'} · 35 PHÚT</b><span class="exam-clock" id="exam-${id}-clock">35:00</span></div>
+ <div class="card exam-section"><h3>PHẦN I. TRẮC NGHIỆM (4 điểm)</h3><p class="points">16 câu hỏi · Mỗi câu đúng được 0,25 điểm.</p>${mcq}</div>
+ <div class="card exam-section"><h3>PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI (3 điểm)</h3><p class="points">3 câu hỏi, mỗi câu 4 ý · Mỗi ý đúng được 0,25 điểm.</p>${tf}</div>
+ <div class="card exam-section"><h3>PHẦN III. TỰ LUẬN (3 điểm)</h3><p class="points">Mỗi bài được 1 điểm.</p><div class="exam-essay-host" id="exam-${id}-essay-host"></div></div>
+ <div class="card exam-submit"><button class="btn" onclick="finishExam('${id}',false)">Nộp bài</button><span class="caption">Hết giờ, hệ thống sẽ tự động nộp bài.</span></div>`;
+ root.style.display='grid';
+}
+function startExam(id){
+ const state=examState[id];
+ if(state.started&&!state.finished){alert('Đề thi này đang được thực hiện.');return}
+ if(state.finished){if(!confirm('Làm lại đề này từ đầu? Kết quả cũ sẽ được thay thế.'))return}
+ restoreExamEssay(id);
+ resetExamEssay(id);
+ state.started=true;state.finished=false;state.remaining=2100;
+ document.getElementById(`exam-${id}-start`).style.display='none';
+ document.getElementById(`exam-${id}-result`).style.display='none';
+ renderExam(id);moveExamEssay(id);startExamClock(id);
+}
+function startExamClock(id){
+ const state=examState[id];clearInterval(state.timer);updateExamClock(id);
+ state.timer=setInterval(()=>{state.remaining--;updateExamClock(id);if(state.remaining<=0){clearInterval(state.timer);finishExam(id,true)}},1000);
+}
+function updateExamClock(id){
+ const el=document.getElementById(`exam-${id}-clock`);if(!el)return;
+ const m=Math.floor(examState[id].remaining/60),sec=examState[id].remaining%60;
+ el.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+ el.classList.toggle('warning',examState[id].remaining<=300);
+}
+function finishExam(id,auto){
+ const state=examState[id];if(state.finished)return;
+ state.finished=true;clearInterval(state.timer);
+ const data=examAttemptData[id]||examData[id];let mcqCorrect=0,tfCorrect=0,essayCorrect=0;const review=[];
+ if(id==='a'){checkE1B1();checkDrops('bank-e1');checkOrder();}
+ else{checkCapacity();checkPictureBits();checkDevices();checkBits();}
+ data.mcq.forEach((q,i)=>{
+  const sel=document.querySelector(`input[name="exam-${id}-mcq-${i}"]:checked`);
+  const ok=!!sel&&sel.value===q.key;if(ok)mcqCorrect++;
+  review.push(`Phần I – Câu ${q.displayNo}: ${ok?'Đúng':'Chưa đúng'} (đáp án ${q.key}).`);
+ });
+ data.tf.forEach((q,i)=>q.items.forEach((it,j)=>{
+  const sel=document.querySelector(`input[name="exam-${id}-tf-${i}-${j}"]:checked`);
+  const ok=!!sel&&sel.value===(it[1]?'true':'false');if(ok)tfCorrect++;
+  const qNo=i+17;
+  review.push(`Phần II – Câu ${qNo}${String.fromCharCode(97+j)}: ${ok?'Đúng':'Chưa đúng'} (${it[1]?'Đúng':'Sai'}).`);
+ }));
+ const essayFlags=id==='a'
+  ?[essayProgress.e1.calc,essayProgress.e1.fill,essayProgress.e1.order]
+  :[essayProgress.e2.capacity,essayProgress.e2.picture,essayProgress.e2.network];
+ essayFlags.forEach((ok,i)=>{if(ok)essayCorrect++;review.push(`Phần III – Bài ${i+1}: ${ok?'Đạt':'Chưa đạt'}.`)});
+ const tfTotal=data.tf.reduce((sum,q)=>sum+q.items.length,0);
+ const p1=mcqCorrect*4/16,p2=tfCorrect*3/tfTotal,p3=essayCorrect;
+ const raw=p1+p2+p3,scaled=raw;
+ const root=document.getElementById(`exam-${id}-result`);
+ root.innerHTML=`<div class="card"><h3>${auto?'Đã hết giờ – ':'Đã nộp bài – '}KẾT QUẢ ĐỀ ${id==='a'?'1':'2'}</h3>
+ <p>Hệ thống đã chấm tự động theo đáp án và quy đổi điểm về thang 10.</p>
+ <div class="exam-score-grid"><div><b>${p1.toFixed(2)}</b><span>Phần I / 4</span></div><div><b>${p2.toFixed(2)}</b><span>Phần II / 3</span></div><div><b>${p3.toFixed(2)}</b><span>Phần III / 3</span></div><div><b>${scaled.toFixed(2)}</b><span>Điểm / 10</span></div></div>
+ <p><b>Số câu/ý đúng:</b> Trắc nghiệm 4 điểm ${mcqCorrect}/16 · Đúng/Sai 3 điểm ${tfCorrect}/${tfTotal} · Tự luận 3 điểm ${essayCorrect}/3.</p>
+ <p><b>Tổng điểm:</b> ${raw.toFixed(2)}/10.</p>
+ <details class="exam-review"><summary>Xem đáp án và nhận xét từng câu</summary><ol>${review.map(x=>`<li>${x}</li>`).join('')}</ol></details>
+ <div class="actions"><button class="btn" onclick="startExam('${id}')">Làm lại đề này</button><button class="btn secondary" onclick="selectExam('${id==='a'?'b':'a'}')">Chuyển sang ${id==='a'?'Đề 2':'Đề 1'}</button></div></div>`;
+ root.style.display='block';
+ document.getElementById(`exam-${id}-work`).style.display='none';
+ restoreExamEssay(id);
+ document.getElementById(`exam-${id}-result`).style.display='block';
+}
+
+</script>
+</body></html>

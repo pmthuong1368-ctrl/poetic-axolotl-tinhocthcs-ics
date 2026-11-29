@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b55">
+<title>DIGITAL QUEST – Tin học 7 – Chương 4. Ứng dụng tin học</title>
+<style>
+:root{--navy:#142b55;--blue:#2563eb;--purple:#7357d8;--green:#15803d;--red:#b91c1c;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fb;--card:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:16px}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:960px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#142b55,#1d4ed8 62%,#7357d8);color:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 32px #142b5520}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:1.4px;color:#dbeafe}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:12px 0 6px;line-height:1.08}
+.hero p{margin:0;color:#dbeafe;line-height:1.55}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.stat{padding:9px 13px;border:1px solid #ffffff35;background:#ffffff18;border-radius:12px;font-size:14px;font-weight:750}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px}
+.nav-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 6px 18px #142b550c}
+.nav-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:800;color:#17356b}
+.bar{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:9px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#7357d8);transition:.25s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.grid button{min-height:44px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-weight:800;color:#334155}
+.grid button.done{background:#e0ecff;border-color:#93c5fd;color:#1d4ed8}
+.grid button.ok{background:#dcfce7;border-color:#86efac;color:var(--green)}
+.grid button.bad{background:#fee2e2;border-color:#fca5a5;color:var(--red)}
+.part{margin:22px 2px 10px;font-size:18px;color:#17356b}
+.part small{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:4px}
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 6px 18px #142b550a;scroll-margin-top:170px}
+.q h3{margin:0 0 12px;font-size:16px;line-height:1.55}
+.q h3 b{color:var(--blue)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:11px 13px;border:1px solid #d8e2f0;border-radius:12px;background:#fbfdff;cursor:pointer;line-height:1.45}
+.opt input{margin-top:3px;width:18px;height:18px;flex:none}
+.opt:hover{border-color:#93c5fd}
+.opt.correct{border-color:#4ade80;background:#f0fdf4}
+.opt.wrong{border-color:#f87171;background:#fef2f2}
+table.tf{width:100%;border-collapse:collapse}
+.tf td{border-top:1px solid var(--line);padding:10px 6px;vertical-align:middle;line-height:1.45}
+.tf td.ch{white-space:nowrap;text-align:right;width:1%}
+.tf label{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:64px;padding:0 10px;border:1px solid #d8e2f0;border-radius:10px;margin:2px;cursor:pointer;font-weight:750;font-size:14px}
+.tf label.correct{border-color:#4ade80;background:#f0fdf4}.tf label.wrong{border-color:#f87171;background:#fef2f2}
+.fill{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fill input{flex:1;min-width:200px;min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.fill input.correct{border-color:#4ade80;background:#f0fdf4}.fill input.wrong{border-color:#f87171;background:#fef2f2}
+.sheet-mini{border-collapse:collapse;margin:0 0 12px;font-size:14px;max-width:100%}
+.sheet-mini th,.sheet-mini td{border:1px solid #cbd5e1;padding:6px 10px;text-align:center}
+.sheet-mini th{background:#eef2f7;color:#475569}
+.why{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#f8fafc;border-left:4px solid #93c5fd;font-size:15px;line-height:1.55;color:#475569}
+.show-why .why{display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:800}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e5efff;color:#1d4ed8}
+.result{display:none;background:#fff;border:2px solid #bfdbfe;border-radius:20px;padding:22px;margin-top:16px;text-align:center}
+.result.show{display:block}
+.result h2{margin:0 0 6px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.score-grid div{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:12px}
+.score-grid b{display:block;font-size:24px;color:#1d4ed8}.score-grid span{font-size:14px;color:var(--muted)}
+.saved{font-size:14px;color:var(--muted)}
+@media(max-width:560px){.app{padding:12px}.hero{padding:20px;border-radius:20px}.q{padding:15px}.tf td{display:block;border-top:0;padding:6px 0}.tf tr{display:block;border-top:1px solid var(--line);padding:6px 0}.tf td.ch{text-align:left;width:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="hero">
+  <div class="eyebrow">DIGITAL QUEST • TIN HỌC 7 • ÔN TẬP KTTX</div>
+  <h1>Chương 4. Ứng dụng tin học</h1>
+  <p>Ôn tập phần mềm bảng tính: làm quen với bảng tính, tính toán tự động, sử dụng hàm và trình bày bảng tính.</p>
+  <div class="stats"><span class="stat">📝 16 câu trắc nghiệm</span><span class="stat">✅ 2 câu Đúng/Sai</span><span class="stat">⌨️ 2 câu viết công thức</span><span class="stat">🎯 Thang điểm 10</span></div>
+ </header>
+
+ <div class="nav"><div class="nav-card">
+  <div class="nav-top"><span id="progressText">Đã làm 0/20 câu</span><span id="scoreText"></span></div>
+  <div class="bar"><i id="progressBar"></i></div>
+  <div class="grid" id="navGrid"></div>
+ </div></div>
+
+ <main id="quiz"></main>
+
+ <div class="actions" id="mainActions"><button class="btn primary" id="submitBtn">📤 Nộp bài</button></div>
+
+ <section class="result" id="result" aria-live="polite"></section>
+</div>
+
+<script>
+const MC=[
+ {q:'Chức năng chính của phần mềm bảng tính là gì?',o:['Soạn thảo và trình bày văn bản dài','Ghi lại, trình bày thông tin dạng bảng, thực hiện tính toán và biểu diễn dữ liệu bằng biểu đồ','Tạo bài trình chiếu có hiệu ứng','Vẽ và chỉnh sửa hình ảnh'],a:1,why:'Phần mềm bảng tính giúp ghi lại và trình bày thông tin dưới dạng bảng, tính toán tự động và tạo biểu đồ.'},
+ {q:'Giao của một hàng và một cột trên trang tính được gọi là gì?',o:['Khối ô','Trang tính','Ô tính','Hộp tên'],a:2,why:'Mỗi ô tính là giao của một hàng và một cột.'},
+ {q:'Ô nằm ở cột C và hàng 5 có địa chỉ là:',o:['5C','C5','C:5','R5C3'],a:1,why:'Địa chỉ ô gồm tên cột viết trước, số hàng viết sau: C5.'},
+ {q:'Khối ô gồm các ô từ B2 đến D6 được viết là:',o:['B2-D6','B2;D6','B2:D6','B2..D6'],a:2,why:'Địa chỉ khối ô được viết bằng ô góc trên bên trái và ô góc dưới bên phải, cách nhau bởi dấu hai chấm.'},
+ {q:'Khối ô A1:C4 gồm bao nhiêu ô?',o:['7','8','12','16'],a:2,why:'Khối có 3 cột (A, B, C) và 4 hàng (1–4) nên gồm 3 × 4 = 12 ô.'},
+ {q:'Khi nhập công thức vào một ô, em phải gõ kí tự nào đầu tiên?',o:['Dấu =','Dấu +','Dấu #','Dấu @'],a:0,why:'Mọi công thức và hàm trong bảng tính đều bắt đầu bằng dấu =.'},
+ {q:'Theo mặc định, khi nhập dữ liệu số vào ô tính, dữ liệu được:',o:['Căn thẳng lề trái','Căn giữa','Căn thẳng lề phải','Căn đều hai bên'],a:2,why:'Dữ liệu số mặc định căn phải, dữ liệu văn bản mặc định căn trái.'},
+ {q:'Ô A1 chứa số 5, ô B1 chứa số 3. Công thức =A1*B1+2 cho kết quả là:',o:['10','16','17','25'],a:2,why:'Thực hiện phép nhân trước: 5 × 3 = 15, rồi cộng 2 được 17.'},
+ {q:'Hàm nào dùng để tính tổng các giá trị số?',o:['AVERAGE','SUM','COUNT','MAX'],a:1,why:'SUM tính tổng; AVERAGE tính trung bình cộng; COUNT đếm; MAX tìm giá trị lớn nhất.'},
+ {q:'Kết quả của công thức =AVERAGE(4,6,8) là:',o:['6','9','18','3'],a:0,why:'(4 + 6 + 8) : 3 = 18 : 3 = 6.'},
+ {q:'Các ô A1, A2, A3, A4 lần lượt chứa 7, 2, 9, 4. Công thức =MAX(A1:A4) cho kết quả:',o:['2','4','7','9'],a:3,why:'MAX trả về giá trị lớn nhất trong khối ô, đó là 9.'},
+ {q:'Hàm COUNT dùng để làm gì?',o:['Đếm số ô có chứa dữ liệu số trong danh sách','Đếm tất cả các ô trống','Tính tổng các ô','Tìm giá trị nhỏ nhất'],a:0,why:'COUNT đếm số giá trị là số trong danh sách các ô hoặc khối ô được chọn.'},
+ {q:'Ô C1 chứa công thức =A1+B1. Sao chép ô C1 sang ô C2 thì công thức ở C2 là:',o:['=A1+B1','=A2+B2','=B1+C1','=A1+B2'],a:1,why:'Địa chỉ trong công thức là địa chỉ tương đối, nên khi sao chép xuống 1 hàng, số hàng cũng tăng thêm 1.'},
+ {q:'Để gộp nhiều ô thành một ô và căn giữa nội dung, em dùng lệnh:',o:['Wrap Text','Merge & Center','Insert','Sort'],a:1,why:'Lệnh Merge & Center trong dải Home gộp các ô đã chọn và căn giữa nội dung.'},
+ {q:'Ô tính hiển thị ##### khi nhập một số. Nguyên nhân thường gặp là:',o:['Công thức bị sai cú pháp','Cột quá hẹp để hiển thị hết số','Ô đang bị khoá','Dữ liệu là văn bản'],a:1,why:'Khi độ rộng cột không đủ để hiển thị số, bảng tính hiện #####. Hãy kéo rộng cột để xem.'},
+ {q:'Để chèn thêm một hàng mới phía trên hàng đang chọn, em nháy chuột phải vào tên hàng rồi chọn:',o:['Delete','Insert','Format Cells','Hide'],a:1,why:'Lệnh Insert chèn thêm hàng (hoặc cột) mới; lệnh Delete xoá hàng (cột) đã chọn.'}
+];
+const TF=[
+ {q:'Cho biết mỗi phát biểu sau về trang tính là Đúng hay Sai.',items:[
+  ['Khi thay đổi dữ liệu trong ô được tham chiếu, kết quả của công thức tự động được cập nhật.',true],
+  ['Gõ =sum(a1:a5) hoặc =SUM(A1:A5) đều cho cùng một kết quả.',true],
+  ['Một trang tính chỉ có tối đa 26 cột, từ A đến Z.',false],
+  ['Hộp tên (Name Box) hiển thị địa chỉ của ô đang được chọn.',true]],
+  why:'Công thức tự cập nhật khi dữ liệu thay đổi; tên hàm và địa chỉ ô không phân biệt chữ hoa/thường; sau cột Z còn các cột AA, AB, …; Name Box cho biết địa chỉ ô đang chọn.'},
+ {q:'Cho biết mỗi phát biểu sau về hàm và trình bày bảng tính là Đúng hay Sai.',items:[
+  ['Công thức =MIN(3,8,1) cho kết quả là 1.',true],
+  ['Hàm SUM cộng được cả những ô chứa dữ liệu dạng văn bản như "mười".',false],
+  ['Lệnh Wrap Text giúp hiển thị nội dung dài trong ô thành nhiều dòng.',true],
+  ['Chọn một hàng rồi nhấn phím Delete sẽ xoá hẳn hàng đó khỏi trang tính.',false]],
+  why:'MIN trả về số nhỏ nhất; SUM bỏ qua dữ liệu văn bản; Wrap Text cho nội dung xuống dòng trong ô; phím Delete chỉ xoá dữ liệu, muốn xoá hàng phải dùng lệnh Delete.'}
+];
+const FILL=[
+ {q:'Bảng dưới đây ghi điểm của một bạn. Em hãy viết công thức (dùng hàm) đặt tại ô <b>E2</b> để tính <b>tổng điểm</b> ba môn.',
+  sheet:[['','A','B','C','D','E'],['1','Họ tên','Toán','Văn','Tin','Tổng'],['2','An','8','7','9','?']],
+  accept:['=SUM(B2:D2)','=SUM(B2,C2,D2)','=B2+C2+D2','=SUM(B2:C2,D2)','=SUM(B2,C2:D2)'],ans:'=SUM(B2:D2)',
+  why:'Dùng hàm SUM với khối ô B2:D2: =SUM(B2:D2) (cũng có thể viết =SUM(B2,C2,D2)).'},
+ {q:'Các ô từ <b>B2</b> đến <b>B6</b> chứa điểm Tin học của 5 bạn. Viết công thức đặt tại ô <b>B7</b> để tính <b>điểm trung bình</b> của 5 bạn.',
+  sheet:null,
+  accept:['=AVERAGE(B2:B6)','=AVERAGE(B2,B3,B4,B5,B6)','=SUM(B2:B6)/5','=(B2+B3+B4+B5+B6)/5'],ans:'=AVERAGE(B2:B6)',
+  why:'Hàm AVERAGE tính trung bình cộng: =AVERAGE(B2:B6).'}
+];
+const TOTAL=MC.length+TF.length+FILL.length;
+const W_MC=6/MC.length, W_TF=2/(TF.length*4), W_FILL=1;
+let submitted=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(){
+ let h='<h2 class="part">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN<small>Mỗi câu chọn một đáp án đúng.</small></h2>';
+ MC.forEach((q,i)=>{
+  h+=`<article class="q" id="q${i}"><h3><b>Câu ${i+1}.</b> ${esc(q.q)}</h3><div class="opts">`+
+   q.o.map((o,j)=>`<label class="opt"><input type="radio" name="mc${i}" value="${j}"><span><b>${'ABCD'[j]}.</b> ${esc(o)}</span></label>`).join('')+
+   `</div><div class="why">💡 ${esc(q.why)}</div></article>`;
+ });
+ h+='<h2 class="part">PHẦN II. TRẮC NGHIỆM ĐÚNG/SAI<small>Mỗi ý chọn Đúng hoặc Sai.</small></h2>';
+ TF.forEach((q,i)=>{
+  const n=MC.length+i;
+  h+=`<article class="q" id="q${n}"><h3><b>Câu ${n+1}.</b> ${esc(q.q)}</h3><table class="tf">`+
+   q.items.map((it,j)=>`<tr><td><b>${'abcd'[j]})</b> ${esc(it[0])}</td><td class="ch"><label><input type="radio" name="tf${i}_${j}" value="1">Đúng</label><label><input type="radio" name="tf${i}_${j}" value="0">Sai</label></td></tr>`).join('')+
+   `</table><div class="why">💡 ${esc(q.why)}</div></article>`;
+ });
+ h+='<h2 class="part">PHẦN III. VIẾT CÔNG THỨC<small>Gõ công thức bắt đầu bằng dấu =, ví dụ =SUM(A1:A3).</small></h2>';
+ FILL.forEach((q,i)=>{
+  const n=MC.length+TF.length+i;
+  const sheet=q.sheet?`<div style="overflow-x:auto"><table class="sheet-mini">${q.sheet.map((r,ri)=>`<tr>${r.map((c,ci)=>ri===0||ci===0?`<th>${esc(c)}</th>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
+  h+=`<article class="q" id="q${n}"><h3><b>Câu ${n+1}.</b> ${q.q}</h3>${sheet}<div class="fill"><input id="fill${i}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Nhập công thức…" aria-label="Công thức câu ${n+1}"></div><div class="why" id="fillwhy${i}">💡 ${esc(q.why)}</div></article>`;
+ });
+ $('#quiz').innerHTML=h;
+ $('#navGrid').innerHTML=Array.from({length:TOTAL},(_,i)=>`<button type="button" data-go="${i}" aria-label="Đến câu ${i+1}">${i+1}</button>`).join('');
+ $('#navGrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById('q'+b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
+ $('#quiz').addEventListener('input',updateProgress);
+ $('#quiz').addEventListener('change',updateProgress);
+ updateProgress();
+}
+function answered(n){
+ if(n<MC.length)return !!document.querySelector(`input[name="mc${n}"]:checked`);
+ if(n<MC.length+TF.length){const i=n-MC.length;return TF[i].items.every((_,j)=>document.querySelector(`input[name="tf${i}_${j}"]:checked`))}
+ return document.getElementById('fill'+(n-MC.length-TF.length)).value.trim()!=='';
+}
+function updateProgress(){
+ if(submitted)return;
+ let done=0;
+ for(let n=0;n<TOTAL;n++){const a=answered(n);if(a)done++;$('#navGrid').children[n].classList.toggle('done',a)}
+ $('#progressText').textContent=`Đã làm ${done}/${TOTAL} câu`;
+ $('#progressBar').style.width=(done/TOTAL*100)+'%';
+}
+const norm=s=>s.toUpperCase().replace(/\s+/g,'').replace(/;/g,',');
+function grade(){
+ let mc=0,tf=0,fill=0;const res=[];
+ MC.forEach((q,i)=>{
+  const sel=document.querySelector(`input[name="mc${i}"]:checked`);
+  const ok=!!sel&&Number(sel.value)===q.a;if(ok)mc++;res.push(ok);
+  document.querySelectorAll(`input[name="mc${i}"]`).forEach(inp=>{
+   const lab=inp.closest('.opt');
+   if(Number(inp.value)===q.a)lab.classList.add('correct');else if(inp.checked)lab.classList.add('wrong');
+  });
+ });
+ TF.forEach((q,i)=>{
+  let all=true;
+  q.items.forEach((it,j)=>{
+   const sel=document.querySelector(`input[name="tf${i}_${j}"]:checked`);
+   const ok=!!sel&&(sel.value==='1')===it[1];if(ok)tf++;else all=false;
+   document.querySelectorAll(`input[name="tf${i}_${j}"]`).forEach(inp=>{
+    const lab=inp.closest('label');
+    if((inp.value==='1')===it[1])lab.classList.add('correct');else if(inp.checked)lab.classList.add('wrong');
+   });
+  });
+  res.push(all);
+ });
+ FILL.forEach((q,i)=>{
+  const inp=document.getElementById('fill'+i);
+  const ok=q.accept.map(norm).includes(norm(inp.value));if(ok)fill++;res.push(ok);
+  inp.classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById('fillwhy'+i).insertAdjacentHTML('afterbegin',`<b>Đáp án: ${esc(q.ans)}</b><br>`);
+ });
+ return {mc,tf,fill,res,score:Math.round((mc*W_MC+tf*W_TF+fill*W_FILL)*100)/100};
+}
+function submit(){
+ if(submitted)return;
+ let missing=0;for(let n=0;n<TOTAL;n++)if(!answered(n))missing++;
+ if(missing&&!confirm(`Em còn ${missing} câu chưa làm xong. Em vẫn muốn nộp bài?`))return;
+ submitted=true;
+ const g=grade();
+ document.body.classList.add('show-why');
+ document.querySelectorAll('#quiz input').forEach(i=>i.disabled=true);
+ [...$('#navGrid').children].forEach((b,n)=>{b.classList.remove('done');b.classList.add(g.res[n]?'ok':'bad')});
+ $('#scoreText').textContent=`Điểm: ${g.score.toFixed(2)}/10`;
+ $('#mainActions').style.display='none';
+ const r=$('#result');
+ r.innerHTML=`<h2>🏆 ${g.score>=8?'Xuất sắc!':g.score>=5?'Hoàn thành tốt!':'Cố gắng thêm nhé!'}</h2><p>Em đã hoàn thành bài ôn tập Chương 4. Ứng dụng tin học.</p>
+ <div class="score-grid"><div><b>${g.mc}/${MC.length}</b><span>Trắc nghiệm</span></div><div><b>${g.tf}/${TF.length*4}</b><span>Ý Đúng/Sai</span></div><div><b>${g.fill}/${FILL.length}</b><span>Công thức</span></div><div><b>${g.score.toFixed(2)}</b><span>Điểm / 10</span></div></div>
+ <p class="saved" id="savedNote">Kéo lên để xem đáp án và giải thích từng câu.</p>
+ <div class="actions"><button class="btn primary" onclick="location.reload()">↻ Làm lại</button><button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Xem lại bài làm</button></div>`;
+ r.classList.add('show');
+ r.scrollIntoView({behavior:'smooth',block:'center'});
+ try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-chuong4',score:g.score},location.origin==='null'?'*':location.origin)}catch(e){}
+}
+$('#submitBtn').onclick=submit;
+render();
+</script>
+</body>
+</html>

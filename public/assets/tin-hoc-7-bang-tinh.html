@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>Mô phỏng làm quen phần mềm bảng tính – Tin học 7</title>
+<style>
+:root{--green:#217346;--dark:#14532d;--ink:#172033;--muted:#64748b;--line:#d4d9e0;--bg:#f3f6fb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-size:16px}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#14532d,#217346 60%,#0f766e);color:#fff;border-radius:22px;padding:20px 22px}
+.hero small{font-size:12px;font-weight:850;letter-spacing:1.4px;color:#dcfce7}
+.hero h1{margin:8px 0 4px;font-size:clamp(22px,4.4vw,34px);line-height:1.1}
+.hero p{margin:0;color:#dcfce7;line-height:1.5}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:14px;align-items:start}
+.excel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px #14532d12;min-width:0}
+.titlebar{background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;display:flex;justify-content:space-between;gap:8px}
+.tabs{display:flex;gap:2px;background:var(--green);padding:0 8px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:#e7f5ec;padding:8px 14px;min-height:40px;font-size:14px;font-weight:700;border-radius:8px 8px 0 0;white-space:nowrap}
+.tabs button.on{background:#f8faf9;color:var(--dark)}
+.ribbon{background:#f8faf9;border-bottom:1px solid var(--line);padding:8px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;min-height:58px;align-items:center}
+.ribbon .group{display:flex;gap:4px;padding-right:8px;margin-right:4px;border-right:1px solid #dfe5e2;align-items:center}
+.ribbon .group:last-child{border-right:0}
+.rb{border:1px solid transparent;background:transparent;border-radius:6px;min-width:40px;min-height:40px;padding:4px 8px;font-size:14px;font-weight:700;color:#1f2937;white-space:nowrap}
+.rb:hover{background:#e3efe8;border-color:#c5dccd}
+.rb.on{background:#cfe6d7;border-color:#9ccaa9}
+.fbar{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#fff}
+.namebox{width:76px;flex:none;border:0;border-right:1px solid var(--line);padding:8px;font-size:15px;font-weight:700;text-align:center}
+.fx{flex:none;padding:8px 10px;color:#6b7280;font-style:italic;font-weight:700;border-right:1px solid var(--line);display:flex;align-items:center}
+.formula{flex:1;min-width:0;border:0;padding:8px 10px;font-size:16px;font-family:ui-monospace,Consolas,monospace;outline:none}
+.gridwrap{overflow:auto;max-height:470px;-webkit-overflow-scrolling:touch}
+table.sheet{border-collapse:collapse;table-layout:fixed;font-size:14px;user-select:none;-webkit-user-select:none}
+.sheet th{background:#eef1f4;color:#4b5563;font-weight:600;border:1px solid #d7dce2;height:26px;position:sticky;top:0;z-index:2}
+.sheet th.rowh{position:sticky;left:0;z-index:1;width:40px;min-width:40px}
+.sheet thead th.corner{left:0;z-index:3}
+.sheet th.selh{background:#d3e7da;color:var(--dark)}
+.sheet td{border:1px solid #e3e7eb;height:30px;width:96px;min-width:96px;max-width:96px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;cursor:cell}
+.sheet td.num{text-align:right}
+.sheet td.inrange{background:#e7f3eb}
+.sheet td.active{outline:2px solid var(--green);outline-offset:-2px;background:#fff}
+.sheet td.err{color:#b91c1c}
+.sheet td input{width:100%;height:100%;border:0;outline:none;font:inherit;padding:0;background:transparent}
+.sheettabs{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--line);background:#f8faf9;font-size:13px}
+.sheettabs span{padding:5px 12px;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--green);border-radius:0 0 6px 6px;font-weight:700;color:var(--dark)}
+.status{padding:6px 12px;font-size:13px;color:#4b5563;background:#f1f5f3;border-top:1px solid var(--line);min-height:30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 26px #14532d10}
+.panel h2{margin:0 0 4px;font-size:18px;color:var(--dark)}
+.panel p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5}
+.task{display:flex;gap:10px;padding:10px;border:1px solid #e5ebe7;border-radius:12px;margin:8px 0;line-height:1.45;font-size:15px}
+.task .tick{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef2f0;color:#94a3b8;font-weight:900}
+.task.done{border-color:#86efac;background:#f0fdf4}.task.done .tick{background:#22c55e;color:#fff}
+.task code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:14px}
+.prog{height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#0f766e);transition:.3s}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:44px;font-weight:800;width:100%;margin-top:8px}
+.primary{background:var(--green);color:#fff}.secondary{background:#e7f3eb;color:var(--dark)}
+.help{margin-top:12px;font-size:14px;color:#475569;line-height:1.55;background:#f8fafc;border-radius:10px;padding:10px 12px}
+.help b{color:var(--dark)}
+.result{display:none;margin-top:12px;padding:14px;border-radius:12px;background:#ecfdf5;border:1px solid #86efac;text-align:center}
+.result.show{display:block}.result b{font-size:26px;color:var(--dark);display:block}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.gridwrap{max-height:60vh}}
+@media(max-width:560px){.app{padding:10px}.hero{padding:16px;border-radius:18px}.rb{min-width:44px;min-height:44px}.tabs button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="hero">
+  <small>TIN HỌC 7 • ÔN TẬP KTTX • PHÒNG THỰC HÀNH</small>
+  <h1>Mô phỏng làm quen phần mềm bảng tính</h1>
+  <p>Nhập dữ liệu, viết công thức, dùng hàm SUM, AVERAGE, MAX, MIN, COUNT và định dạng bảng tính ngay trên trình duyệt.</p>
+ </header>
+
+ <div class="layout">
+  <section class="excel" aria-label="Bảng tính mô phỏng">
+   <div class="titlebar"><span>📗 BangDiem_Lop7.xlsx</span><span>Bảng tính mô phỏng</span></div>
+   <div class="tabs" role="tablist">
+    <button class="on" data-tab="home">Home</button><button data-tab="formulas">Formulas</button><button data-tab="view">Hướng dẫn</button>
+   </div>
+   <div class="ribbon" id="ribbon"></div>
+   <div class="fbar">
+    <input class="namebox" id="nameBox" aria-label="Hộp tên" spellcheck="false">
+    <span class="fx">fx</span>
+    <input class="formula" id="formulaBar" aria-label="Thanh công thức" spellcheck="false" autocomplete="off" autocapitalize="off">
+   </div>
+   <div class="gridwrap" id="gridwrap"><table class="sheet" id="sheet"></table></div>
+   <div class="sheettabs"><span>Sheet1</span></div>
+   <div class="status" id="status">Sẵn sàng</div>
+  </section>
+
+  <aside class="panel">
+   <h2>🎯 Nhiệm vụ</h2>
+   <p>Hoàn thành bảng điểm lớp 7A. Nhiệm vụ được đánh dấu ✓ tự động khi em làm đúng.</p>
+   <div class="prog"><i id="progBar"></i></div>
+   <div id="tasks"></div>
+   <button class="btn primary" id="submitBtn">📤 Nộp bài thực hành</button>
+   <button class="btn secondary" id="resetBtn">↺ Làm lại từ đầu</button>
+   <div class="result" id="result"></div>
+   <div class="help"><b>Mẹo:</b> Chọn ô rồi gõ để nhập dữ liệu, nhấn <b>Enter</b> để xác nhận. Nháy đúp hoặc sửa trên thanh <b>fx</b>. Giữ <b>Shift</b> và chọn ô khác (hoặc kéo chuột) để chọn khối. Dùng <b>Sao chép</b> → <b>Dán</b> để sao chép công thức xuống các hàng dưới.</div>
+  </aside>
+ </div>
+</div>
+
+<script>
+const COLS=8,ROWS=15;
+const colName=c=>String.fromCharCode(65+c);
+const addr=(r,c)=>colName(c)+(r+1);
+const START={
+ A1:'STT',B1:'Họ và tên',C1:'Toán',D1:'Ngữ văn',E1:'Tin học',F1:'Tổng',G1:'Trung bình',
+ A2:'1',B2:'Nguyễn An',C2:'8',D2:'7',E2:'9',
+ A3:'2',B3:'Trần Bình',C3:'6',D3:'8',E3:'7',
+ A4:'3',B4:'Lê Chi',C4:'9',D4:'9',E4:'10',
+ A5:'4',B5:'Phạm Dũng',C5:'7',D5:'6',E5:'8',
+ A6:'5',B6:'Võ Hà',C6:'10',D6:'8',E6:'9',
+ B8:'Cao nhất',B9:'Thấp nhất',B10:'Số học sinh'
+};
+let cells={}; // addr -> {raw, bold, italic, align}
+let sel={r:1,c:5},anchor={r:1,c:5},editing=null,clip=null,tab='home',dragging=false,submitted=false;
+const $=s=>document.querySelector(s);
+
+function reset(){cells={};for(const k in START)cells[k]={raw:START[k]};sel={r:1,c:5};anchor={...sel};clip=null;submitted=false;$('#result').classList.remove('show');buildGrid();refresh()}
+
+/* ---------- Formula engine ---------- */
+function parseRef(s){const m=/^([A-Z])(\d+)$/.exec(s);if(!m)return null;return{r:Number(m[2])-1,c:m[1].charCodeAt(0)-65}}
+function valueOf(a,stack){
+ const cell=cells[a];if(!cell||cell.raw==='')return null;
+ if(cell.raw[0]==='='){
+  if(stack.includes(a))throw '#REF!';
+  return evaluate(cell.raw.slice(1),[...stack,a]);
+ }
+ const n=toNum(cell.raw);return n===null?cell.raw:n;
+}
+function toNum(s){s=String(s).trim().replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?Number(s):null}
+function evaluate(expr,stack){
+ const toks=[];const re=/\s*(\d+(?:[.,]\d+)?|[A-Za-z]+\d*(?::[A-Za-z]+\d+)?|[-+*/^(),;:%]|"[^"]*"|<=|>=|<>|[<>=])/y;
+ let m,pos=0;
+ while(pos<expr.length){re.lastIndex=pos;m=re.exec(expr);if(!m){if(/^\s*$/.test(expr.slice(pos)))break;throw '#NAME?'}toks.push(m[1]);pos=re.lastIndex}
+ let i=0;
+ const peek=()=>toks[i],next=()=>toks[i++];
+ function num(v){if(v===null)return 0;if(typeof v==='number')return v;throw '#VALUE!'}
+ function expression(){let v=term();while(peek()==='+'||peek()==='-'){const op=next();const b=term();v=op==='+'?num(v)+num(b):num(v)-num(b)}return v}
+ function term(){let v=power();while(peek()==='*'||peek()==='/'){const op=next();const b=power();if(op==='*')v=num(v)*num(b);else{if(num(b)===0)throw '#DIV/0!';v=num(v)/num(b)}}return v}
+ function power(){let v=unary();while(peek()==='^'){next();v=Math.pow(num(v),num(unary()))}return v}
+ function unary(){if(peek()==='-'){next();return -num(unary())}if(peek()==='+'){next();return num(unary())}let v=primary();if(peek()==='%'){next();v=num(v)/100}return v}
+ function rangeVals(t){
+  const [a,b]=t.toUpperCase().split(':');const p=parseRef(a),q=parseRef(b);if(!p||!q)throw '#REF!';
+  const out=[];for(let r=Math.min(p.r,q.r);r<=Math.max(p.r,q.r);r++)for(let c=Math.min(p.c,q.c);c<=Math.max(p.c,q.c);c++)out.push(valueOf(addr(r,c),stack));
+  return out;
+ }
+ function primary(){
+  const t=next();
+  if(t===undefined)throw '#VALUE!';
+  if(t==='('){const v=expression();if(next()!==')')throw '#VALUE!';return v}
+  if(/^\d/.test(t))return Number(t.replace(',','.'));
+  if(t[0]==='"')return t.slice(1,-1);
+  const up=t.toUpperCase();
+  if(/^[A-Z]+$/.test(up)&&peek()==='('){
+   next();const args=[];
+   if(peek()!==')'){do{
+     const tk=peek();
+     if(tk&&tk.includes(':')){next();args.push(...rangeVals(tk))}
+     else if(tk&&parseRef(tk.toUpperCase())&&(toks[i+1]===','||toks[i+1]===';'||toks[i+1]===')')){next();args.push(valueOf(tk.toUpperCase(),stack))}
+     else{args.push(expression())}
+    }while((peek()===','||peek()===';')&&next())}
+   if(next()!==')')throw '#VALUE!';
+   const nums=args.filter(v=>typeof v==='number');
+   switch(up){
+    case 'SUM':return nums.reduce((a,b)=>a+b,0);
+    case 'AVERAGE':if(!nums.length)throw '#DIV/0!';return nums.reduce((a,b)=>a+b,0)/nums.length;
+    case 'MAX':return nums.length?Math.max(...nums):0;
+    case 'MIN':return nums.length?Math.min(...nums):0;
+    case 'COUNT':return nums.length;
+    default:throw '#NAME?';
+   }
+  }
+  if(t.includes(':'))throw '#VALUE!';
+  const ref=parseRef(up);
+  if(ref){if(ref.c>=COLS||ref.r>=ROWS)return null;return valueOf(up,stack)}
+  throw '#NAME?';
+ }
+ const v=expression();if(i<toks.length)throw '#VALUE!';return v;
+}
+function display(a){
+ const cell=cells[a];if(!cell||cell.raw==='')return{text:'',num:false};
+ if(cell.raw[0]!=='='){const n=toNum(cell.raw);return{text:cell.raw,num:n!==null,value:n}}
+ try{const v=evaluate(cell.raw.slice(1),[a]);
+  if(typeof v==='number'){const r=Math.round(v*100)/100;return{text:String(r).replace('.',','),num:true,value:v}}
+  return{text:v===null?'0':String(v),num:v===null,value:v===null?0:v};
+ }catch(e){return{text:typeof e==='string'?e:'#VALUE!',num:false,err:true}}
+}
+
+/* ---------- Grid ---------- */
+function buildGrid(){
+ let h='<thead><tr><th class="rowh corner"></th>';
+ for(let c=0;c<COLS;c++)h+=`<th data-ch="${c}">${colName(c)}</th>`;
+ h+='</tr></thead><tbody>';
+ for(let r=0;r<ROWS;r++){h+=`<tr><th class="rowh" data-rh="${r}">${r+1}</th>`;for(let c=0;c<COLS;c++)h+=`<td data-r="${r}" data-c="${c}"></td>`;h+='</tr>'}
+ $('#sheet').innerHTML=h+'</tbody>';
+}
+function rng(){return{r1:Math.min(sel.r,anchor.r),r2:Math.max(sel.r,anchor.r),c1:Math.min(sel.c,anchor.c),c2:Math.max(sel.c,anchor.c)}}
+function rangeText(){const g=rng();return g.r1===g.r2&&g.c1===g.c2?addr(sel.r,sel.c):addr(g.r1,g.c1)+':'+addr(g.r2,g.c2)}
+function refresh(){
+ const g=rng();
+ document.querySelectorAll('#sheet td').forEach(td=>{
+  const r=+td.dataset.r,c=+td.dataset.c,a=addr(r,c);
+  if(editing&&editing.r===r&&editing.c===c)return;
+  const d=display(a),cell=cells[a]||{};
+  td.textContent=d.text;
+  td.className='';
+  if(d.num)td.classList.add('num');
+  if(d.err)td.classList.add('err');
+  if(r>=g.r1&&r<=g.r2&&c>=g.c1&&c<=g.c2)td.classList.add('inrange');
+  if(r===sel.r&&c===sel.c)td.classList.add('active');
+  td.style.fontWeight=cell.bold?'700':'';
+  td.style.fontStyle=cell.italic?'italic':'';
+  td.style.textAlign=cell.align||'';
+ });
+ document.querySelectorAll('#sheet [data-ch]').forEach(th=>th.classList.toggle('selh',+th.dataset.ch>=g.c1&&+th.dataset.ch<=g.c2));
+ document.querySelectorAll('#sheet [data-rh]').forEach(th=>th.classList.toggle('selh',+th.dataset.rh>=g.r1&&+th.dataset.rh<=g.r2));
+ $('#nameBox').value=rangeText();
+ if(document.activeElement!==$('#formulaBar'))$('#formulaBar').value=(cells[addr(sel.r,sel.c)]||{}).raw||'';
+ renderRibbon();
+ statusBar();
+ checkTasks();
+}
+function statusBar(){
+ const g=rng();const vals=[];
+ for(let r=g.r1;r<=g.r2;r++)for(let c=g.c1;c<=g.c2;c++){const d=display(addr(r,c));if(d.num&&typeof d.value==='number')vals.push(d.value)}
+ if(vals.length>1){const s=vals.reduce((a,b)=>a+b,0);$('#status').textContent=`Trung bình: ${(Math.round(s/vals.length*100)/100+'').replace('.',',')}   •   Đếm: ${vals.length}   •   Tổng: ${(Math.round(s*100)/100+'').replace('.',',')}`}
+ else $('#status').textContent=editing?'Đang nhập… nhấn Enter để xác nhận, Esc để huỷ':'Sẵn sàng';
+}
+function select(r,c,extend){
+ r=Math.max(0,Math.min(ROWS-1,r));c=Math.max(0,Math.min(COLS-1,c));
+ sel={r,c};if(!extend)anchor={r,c};refresh();
+ const td=document.querySelector(`#sheet td[data-r="${r}"][data-c="${c}"]`);if(td)td.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function setRaw(a,raw){cells[a]=Object.assign(cells[a]||{},{raw:String(raw).trim()})}
+function startEdit(initial){
+ if(submitted)return;
+ const td=document.querySelector(`#sheet td[data-r="${sel.r}"][data-c="${sel.c}"]`);
+ editing={...sel};
+ const cur=(cells[addr(sel.r,sel.c)]||{}).raw||'';
+ td.innerHTML='<input aria-label="Nhập dữ liệu ô">';
+ const inp=td.firstChild;inp.value=initial!==undefined?initial:cur;
+ inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
+ $('#formulaBar').value=inp.value;
+ inp.addEventListener('input',()=>{$('#formulaBar').value=inp.value});
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();commit(inp.value);select(sel.r+1,sel.c)}
+  else if(e.key==='Tab'){e.preventDefault();commit(inp.value);select(sel.r,sel.c+1)}
+  else if(e.key==='Escape'){e.preventDefault();editing=null;refresh();focusGrid()}
+ });
+ inp.addEventListener('blur',()=>{if(editing){commit(inp.value)}});
+ statusBar();
+}
+function commit(v){if(!editing)return;const a=addr(editing.r,editing.c);editing=null;setRaw(a,v);refresh();focusGrid()}
+function focusGrid(){$('#gridwrap').focus({preventScroll:true})}
+$('#gridwrap').tabIndex=0;
+
+$('#sheet').addEventListener('mousedown',e=>{
+ const td=e.target.closest('td');if(!td||e.target.tagName==='INPUT')return;
+ if(editing)commit(document.querySelector('#sheet td input').value);
+ e.preventDefault();
+ select(+td.dataset.r,+td.dataset.c,e.shiftKey);dragging=true;focusGrid();
+});
+$('#sheet').addEventListener('mouseover',e=>{if(!dragging)return;const td=e.target.closest('td');if(td){sel={r:+td.dataset.r,c:+td.dataset.c};refresh()}});
+document.addEventListener('mouseup',()=>dragging=false);
+$('#sheet').addEventListener('dblclick',e=>{if(e.target.closest('td'))startEdit()});
+// Touch: tap selects, second tap on the same cell edits.
+let lastTap=null;
+$('#sheet').addEventListener('touchend',e=>{
+ const td=e.target.closest('td');if(!td||e.target.tagName==='INPUT')return;
+ const r=+td.dataset.r,c=+td.dataset.c;
+ e.preventDefault();
+ if(editing)commit(document.querySelector('#sheet td input').value);
+ if(lastTap&&lastTap.r===r&&lastTap.c===c&&sel.r===r&&sel.c===c){startEdit();lastTap=null;return}
+ lastTap={r,c};select(r,c,false);
+},{passive:false});
+
+$('#gridwrap').addEventListener('keydown',e=>{
+ if(editing||e.target!==$('#gridwrap'))return;
+ const k=e.key,sh=e.shiftKey;
+ const mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+ if(mv){e.preventDefault();if(sh){sel={r:Math.max(0,Math.min(ROWS-1,sel.r+mv[0])),c:Math.max(0,Math.min(COLS-1,sel.c+mv[1]))};refresh()}else select(sel.r+mv[0],sel.c+mv[1]);return}
+ if(k==='Enter'){e.preventDefault();select(sel.r+1,sel.c);return}
+ if(k==='Tab'){e.preventDefault();select(sel.r,sel.c+1);return}
+ if(k==='F2'){e.preventDefault();startEdit();return}
+ if(k==='Delete'||k==='Backspace'){e.preventDefault();clearRange();return}
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='c'){e.preventDefault();copy();return}
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='v'){e.preventDefault();paste();return}
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='b'){e.preventDefault();toggleFmt('bold');return}
+ if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='i'){e.preventDefault();toggleFmt('italic');return}
+ if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();startEdit(k)}
+});
+$('#formulaBar').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();if(submitted)return;setRaw(addr(sel.r,sel.c),$('#formulaBar').value);$('#formulaBar').blur();select(sel.r+1,sel.c);focusGrid()}
+ if(e.key==='Escape'){$('#formulaBar').blur();refresh();focusGrid()}
+});
+$('#formulaBar').addEventListener('change',()=>{if(!submitted){setRaw(addr(sel.r,sel.c),$('#formulaBar').value);refresh()}});
+$('#nameBox').addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;e.preventDefault();
+ const v=$('#nameBox').value.toUpperCase().trim();const [a,b]=v.split(':');const p=parseRef(a),q=b?parseRef(b):p;
+ if(p&&q&&p.r<ROWS&&q.r<ROWS&&p.c<COLS&&q.c<COLS){anchor={r:p.r,c:p.c};sel={r:q.r,c:q.c};refresh();focusGrid()}else{$('#status').textContent='Địa chỉ ô không hợp lệ';}
+});
+
+/* ---------- Commands ---------- */
+function eachInRange(fn){const g=rng();for(let r=g.r1;r<=g.r2;r++)for(let c=g.c1;c<=g.c2;c++)fn(addr(r,c),r,c)}
+function clearRange(){if(submitted)return;eachInRange(a=>{if(cells[a])cells[a].raw=''});refresh()}
+function toggleFmt(k){if(submitted)return;const on=!(cells[addr(sel.r,sel.c)]||{})[k];eachInRange(a=>{cells[a]=Object.assign(cells[a]||{raw:''},{[k]:on})});refresh()}
+function align(v){if(submitted)return;eachInRange(a=>{cells[a]=Object.assign(cells[a]||{raw:''},{align:v})});refresh()}
+function copy(){
+ const g=rng();clip={r:g.r1,c:g.c1,h:g.r2-g.r1+1,w:g.c2-g.c1+1,data:[]};
+ for(let r=g.r1;r<=g.r2;r++)for(let c=g.c1;c<=g.c2;c++)clip.data.push({...(cells[addr(r,c)]||{raw:''})});
+ $('#status').textContent=`Đã sao chép ${rangeText()}. Chọn ô (hoặc khối ô) đích rồi bấm Dán.`;
+}
+function shiftFormula(raw,dr,dc){
+ if(!raw||raw[0]!=='=')return raw;
+ return raw.replace(/("[^"]*")|\b([A-Za-z])(\d+)\b/g,(m,str,col,row)=>{
+  if(str)return str;
+  const c=col.toUpperCase().charCodeAt(0)-65+dc,r=Number(row)+dr;
+  if(c<0||r<1)return '#REF!';
+  return String.fromCharCode(65+c)+r;
+ });
+}
+function paste(){
+ if(!clip||submitted){if(!clip)$('#status').textContent='Chưa có dữ liệu để dán. Hãy bấm Sao chép trước.';return}
+ const g=rng();
+ const H=Math.max(clip.h,g.r2-g.r1+1),Wd=Math.max(clip.w,g.c2-g.c1+1);
+ for(let i=0;i<H;i++)for(let j=0;j<Wd;j++){
+  const r=g.r1+i,c=g.c1+j;if(r>=ROWS||c>=COLS)continue;
+  const src=clip.data[(i%clip.h)*clip.w+(j%clip.w)];
+  const sr=clip.r+(i%clip.h),sc=clip.c+(j%clip.w);
+  cells[addr(r,c)]={...src,raw:shiftFormula(src.raw,r-sr,c-sc)};
+ }
+ refresh();
+}
+function insertFn(name){
+ if(submitted)return;
+ const g=rng();
+ if(g.r1!==g.r2||g.c1!==g.c2){
+  // A block is selected: put the function in the cell right below it (column) or to the right (row).
+  const target=g.c1===g.c2?{r:g.r2+1,c:g.c1}:{r:g.r1,c:g.c2+1};
+  if(target.r<ROWS&&target.c<COLS){setRaw(addr(target.r,target.c),`=${name}(${rangeText()})`);anchor={...target};sel={...target};refresh();return}
+ }
+ startEdit(`=${name}(`);
+}
+
+/* ---------- Ribbon ---------- */
+function renderRibbon(){
+ const cell=cells[addr(sel.r,sel.c)]||{};
+ let h='';
+ if(tab==='home'){
+  h=`<div class="group"><button class="rb" data-cmd="copy" title="Sao chép (Ctrl+C)">📋 Sao chép</button><button class="rb" data-cmd="paste" title="Dán (Ctrl+V)">📥 Dán</button></div>
+  <div class="group"><button class="rb ${cell.bold?'on':''}" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button><button class="rb ${cell.italic?'on':''}" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button></div>
+  <div class="group"><button class="rb ${cell.align==='left'?'on':''}" data-cmd="left" title="Căn trái">⬅</button><button class="rb ${cell.align==='center'?'on':''}" data-cmd="center" title="Căn giữa">↔</button><button class="rb ${cell.align==='right'?'on':''}" data-cmd="right" title="Căn phải">➡</button></div>
+  <div class="group"><button class="rb" data-cmd="SUM" title="Tự động tính tổng">Σ AutoSum</button><button class="rb" data-cmd="clear" title="Xoá dữ liệu (Delete)">🧹 Xoá</button></div>`;
+ }else if(tab==='formulas'){
+  h=`<div class="group">${['SUM','AVERAGE','MAX','MIN','COUNT'].map(f=>`<button class="rb" data-cmd="${f}" title="Chèn hàm ${f}">${f}</button>`).join('')}</div>
+  <div class="group"><span style="font-size:13px;color:#4b5563;white-space:nowrap">Chọn khối ô rồi bấm hàm để tính nhanh</span></div>`;
+ }else{
+  h=`<div class="group" style="font-size:13px;color:#374151;line-height:1.45;white-space:normal;min-width:260px">Công thức bắt đầu bằng <b>=</b>. Ví dụ: <code>=C2+D2+E2</code>, <code>=SUM(C2:E2)</code>, <code>=AVERAGE(C2:E2)</code>, <code>=MAX(C2:C6)</code>.</div>`;
+ }
+ $('#ribbon').innerHTML=h;
+}
+$('#ribbon').addEventListener('mousedown',e=>{if(e.target.closest('.rb'))e.preventDefault()});
+$('#ribbon').addEventListener('click',e=>{
+ const b=e.target.closest('[data-cmd]');if(!b)return;const k=b.dataset.cmd;
+ if(editing)commit(document.querySelector('#sheet td input').value);
+ ({copy,paste,clear:clearRange,bold:()=>toggleFmt('bold'),italic:()=>toggleFmt('italic'),left:()=>align('left'),center:()=>align('center'),right:()=>align('right')}[k]||(()=>insertFn(k)))();
+});
+document.querySelector('.tabs').addEventListener('click',e=>{
+ const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));renderRibbon();
+});
+
+/* ---------- Tasks ---------- */
+const isFormula=a=>((cells[a]||{}).raw||'')[0]==='=';
+const val=a=>{const d=display(a);return typeof d.value==='number'?d.value:NaN};
+const near=(x,y)=>Math.abs(x-y)<0.01;
+const rowsOk=fn=>[2,3,4,5,6].every(fn);
+const usesFn=(a,f)=>new RegExp('^=\\s*'+f+'\\s*\\(','i').test((cells[a]||{}).raw||'');
+const TASKS=[
+ {t:'Tại ô <code>F2</code>, viết công thức tính <b>tổng điểm</b> ba môn của bạn An.',ok:()=>isFormula('F2')&&near(val('F2'),val('C2')+val('D2')+val('E2'))},
+ {t:'Sao chép công thức ở <code>F2</code> xuống <code>F3:F6</code> để tính tổng cho các bạn còn lại.',ok:()=>rowsOk(r=>isFormula('F'+r)&&near(val('F'+r),val('C'+r)+val('D'+r)+val('E'+r)))},
+ {t:'Dùng hàm <code>AVERAGE</code> để tính <b>điểm trung bình</b> ba môn tại các ô <code>G2:G6</code>.',ok:()=>rowsOk(r=>usesFn('G'+r,'AVERAGE')&&near(val('G'+r),(val('C'+r)+val('D'+r)+val('E'+r))/3))},
+ {t:'Tại ô <code>C8</code>, dùng hàm <code>MAX</code> để tìm điểm Toán cao nhất.',ok:()=>usesFn('C8','MAX')&&near(val('C8'),10)},
+ {t:'Tại ô <code>C9</code>, dùng hàm <code>MIN</code> để tìm điểm Toán thấp nhất.',ok:()=>usesFn('C9','MIN')&&near(val('C9'),6)},
+ {t:'Tại ô <code>C10</code>, dùng hàm <code>COUNT</code> để đếm số học sinh có điểm Toán.',ok:()=>usesFn('C10','COUNT')&&near(val('C10'),5)},
+ {t:'<b>In đậm</b> và <b>căn giữa</b> hàng tiêu đề <code>A1:G1</code>.',ok:()=>[0,1,2,3,4,5,6].every(c=>{const x=cells[addr(0,c)]||{};return x.bold&&x.align==='center'})}
+];
+let lastDone=-1;
+function checkTasks(){
+ const st=TASKS.map(t=>{try{return !!t.ok()}catch(e){return false}});
+ $('#tasks').innerHTML=TASKS.map((t,i)=>`<div class="task ${st[i]?'done':''}"><span class="tick">${st[i]?'✓':i+1}</span><span>${t.t}</span></div>`).join('');
+ const done=st.filter(Boolean).length;
+ $('#progBar').style.width=(done/TASKS.length*100)+'%';
+ if(done>lastDone&&lastDone>=0&&done===TASKS.length)$('#status').textContent='🎉 Tuyệt vời! Em đã hoàn thành tất cả nhiệm vụ. Hãy bấm Nộp bài.';
+ lastDone=done;
+ return done;
+}
+$('#submitBtn').onclick=()=>{
+ if(submitted)return;
+ const done=checkTasks();
+ if(done<TASKS.length&&!confirm(`Em mới hoàn thành ${done}/${TASKS.length} nhiệm vụ. Em vẫn muốn nộp bài?`))return;
+ submitted=true;
+ const score=Math.round(done/TASKS.length*10*100)/100;
+ $('#result').innerHTML=`<b>${score.toFixed(2)}/10</b>Hoàn thành ${done}/${TASKS.length} nhiệm vụ. ${done===TASKS.length?'Xuất sắc! 🏆':'Bấm “Làm lại từ đầu” để luyện thêm.'}`;
+ $('#result').classList.add('show');
+ try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-bang-tinh',score},location.origin==='null'?'*':location.origin)}catch(e){}
+};
+$('#resetBtn').onclick=()=>{if(confirm('Xoá toàn bộ bài làm và bắt đầu lại?'))reset()};
+reset();
+focusGrid();
+</script>
+</body>
+</html>

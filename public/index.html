@@ -197,7 +197,8 @@ const pages={
  chuong4:{src:'assets/tin-hoc-7-chuong-4.html',title:'DIGITAL QUEST • TIN HỌC 7 • CHƯƠNG 4. ỨNG DỤNG TIN HỌC'},
  bangtinh:{src:'assets/tin-hoc-7-bang-tinh.html',title:'TIN HỌC 7 • MÔ PHỎNG PHẦN MỀM BẢNG TÍNH'},
  bangtinh2:{src:'assets/tin-hoc-7-bang-tinh-2.html',title:'TIN HỌC 7 • LÀM QUEN PHẦN MỀM BẢNG TÍNH (2)'},
- thaotac:{src:'assets/tin-hoc-7-thao-tac.html',title:'TIN HỌC 7 • THỰC HÀNH LÀM QUEN MÁY TÍNH'}
+ thaotac:{src:'assets/tin-hoc-7-thao-tac.html',title:'TIN HỌC 7 • THỰC HÀNH LÀM QUEN MÁY TÍNH'},
+ tin8final:{src:'it/lop-8/on-tap-cuoi-hk1/index.html',title:'TIN HỌC 8 • ÔN TẬP CUỐI HỌC KÌ I'}
 };
 function openPage(key){
  const pg=pages[key];if(!pg)return;
@@ -216,6 +217,8 @@ document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',(
    detail.classList.add('choosing-lessons');
    document.getElementById('notice').style.display='none';
    lessonPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }else if(selectedGrade===8){
+   openPage('tin8final');
  }else if(selectedGrade===6){
    if(!requireStudent())return;
    frameKind='final6';

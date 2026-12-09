@@ -204,7 +204,8 @@ function mini(k){const P=`Phần 4 › Minitest ${k+1}`,M=[],D=[];
   D.forEach((q,i)=>{const cs=body.querySelectorAll(".card")[12+i];[...cs.querySelectorAll(".ds")].forEach((r,j)=>{const bs=r.querySelectorAll("button"),v=dv[i+"-"+j],c=q.items[j][1];bs.forEach((b,z)=>{b.disabled=true;if((z==0)===c)b.classList.add("ok");else if(v!==undefined&&(z==0)===v)b.classList.add("bad")});if(v===c)s+=.25})});
   F.forEach((f,i)=>{const o=okF(fv[i].value,f.a);fv[i].readOnly=true;fv[i].className="f "+(o?"ok":"bad");if(o)s+=1;else fv[i].parentNode.append(el("div","bw","Đáp án: "+f.a[0]))});
   tm.remove();const r=el("div","card",`<p class="score">${s.toFixed(2).replace(/\.?0+$/,"")}/10</p><h2>Kết quả minitest ${k+1}</h2><p>Đáp án đúng được tô xanh, lựa chọn sai của bạn tô đỏ. Cuộn xuống để xem lại từng câu.</p>`);
-  const rr=el("div","row"),a=el("button","btn","Làm lại"),h=el("button","btn ghost","Về trang chủ");a.onclick=()=>mini(k);h.onclick=home;rr.append(a,h);r.append(rr);msg.replaceChildren();w.insertBefore(r,body);window.scrollTo(0,0)}
+  const rr=el("div","row"),a=el("button","btn","Làm lại"),h=el("button","btn ghost","Về trang chủ");a.onclick=()=>mini(k);h.onclick=home;rr.append(a,h);r.append(rr);msg.replaceChildren();w.insertBefore(r,body);window.scrollTo(0,0);
+  if(window.parent!==window)window.parent.postMessage({type:"ics-score",activity:"tin8-cuoi-ki-1",score:s},location.origin)}
  sb.onclick=()=>{const miss=M.length-Object.keys(sel).length+D.reduce((a,q,i)=>a+q.items.length,0)-Object.keys(dv).length+fv.filter(x=>!x.value.trim()).length;
   if(miss&&!warn){warn=true;msg.replaceChildren(el("div","hint",`Bạn còn ${miss} ý chưa làm. Bấm “Nộp bài” lần nữa nếu muốn nộp ngay.`));return}finish()};
  show(P,w);const tt=document.getElementById("tt");

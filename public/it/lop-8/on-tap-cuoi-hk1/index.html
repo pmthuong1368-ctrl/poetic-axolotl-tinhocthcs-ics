@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập Tin học 8 – Cuối học kì I</title>
+<meta name="claude:search" content="Website ôn tập Tin học lớp 8 cuối học kì I với bốn phần: trắc nghiệm có gợi ý làm lại, đúng sai, tự luận có mô phỏng bảng tính và điền công thức, minitest đếm ngược 30 phút. Giao diện giống bảng tính Excel. Còn gọi là trang luyện đề, quiz Tin học.">
+<style>
+:root{--bg:#f4f7f2;--card:#fff;--ink:#17301f;--mut:#5d7164;--line:#d3ddd5;--pri:#1d7a4b;--priD:#14593a;--hi:#ffd84d;--ok:#1d7a4b;--okbg:#e2f4e9;--bad:#c23b3b;--badbg:#fbe6e6;--hint:#fff3c4;--hintink:#5a4600;--hd:#e8efe9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#17251d;--ink:#e6f0e8;--mut:#9fb3a5;--line:#2c4034;--pri:#4cc784;--priD:#7fdcaa;--ok:#4cc784;--okbg:#17382a;--bad:#ff8a8a;--badbg:#3a1e1e;--hint:#3b3414;--hintink:#ffe58a;--hd:#1d2f24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#17251d;--ink:#e6f0e8;--mut:#9fb3a5;--line:#2c4034;--pri:#4cc784;--priD:#7fdcaa;--ok:#4cc784;--okbg:#17382a;--bad:#ff8a8a;--badbg:#3a1e1e;--hint:#3b3414;--hintink:#ffe58a;--hd:#1d2f24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 14px}
+.fx{font-weight:700;color:var(--pri);font-style:italic;padding:2px 8px;border-right:1px solid var(--line)}
+#path{flex:1;font-family:Consolas,Menlo,monospace;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home{border:1px solid var(--line);background:var(--hd);border-radius:6px;padding:5px 12px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:8px 0 6px;letter-spacing:-.5px}
+h2{font-size:22px;margin:18px 0 8px}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:2px solid var(--pri);border-radius:10px;overflow:hidden;background:var(--card)}
+.cell{padding:18px;border:1px solid var(--line);cursor:pointer;text-align:left;background:var(--card);display:block;width:100%}
+.cell:hover,.cell:focus-visible{outline:3px solid var(--hi);outline-offset:-3px;background:var(--hd)}
+.cell b{font-size:19px;display:block;margin-bottom:4px}.cell span{color:var(--mut);font-size:14px}
+.ad{font-family:Consolas,Menlo,monospace;background:var(--pri);color:#fff;border-radius:4px;padding:1px 7px;font-size:13px;margin-right:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--priD)}.btn.ghost{background:var(--hd);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.prog{height:8px;background:var(--hd);border-radius:4px;overflow:hidden;margin:6px 0 2px}.prog i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.meta{color:var(--mut);font-size:14px;display:flex;justify-content:space-between}
+.q{font-size:18px;font-weight:600;margin:4px 0 8px}.stem{margin:0 0 8px 14px;color:var(--mut)}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin:7px 0;cursor:pointer}
+.opt b{min-width:22px;color:var(--pri)}.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--hd)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg);animation:sh .3s}
+.opt.off{opacity:.35;text-decoration:line-through}.opt:disabled{cursor:default}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hint{background:var(--hint);color:var(--hintink);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:15px}
+.good{background:var(--okbg);color:var(--ok);border-radius:8px;padding:9px 12px;margin:8px 0;font-weight:600}
+.bw{background:var(--badbg);color:var(--bad);border-radius:8px;padding:9px 12px;margin:8px 0}
+.ds{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ds:first-of-type{border-top:0}
+.ds>div:first-child{flex:1}.tf{display:flex;gap:6px}.tf button{border:2px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.tf button.sel{border-color:var(--pri);background:var(--hd)}.tf button.ok{border-color:var(--ok);background:var(--okbg)}.tf button.bad{border-color:var(--bad);background:var(--badbg)}
+table.sh{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);margin:8px 0}
+.sh td,.sh th{border:1px solid var(--line);padding:4px 8px}.sh th{background:var(--hd);font-weight:600;color:var(--mut)}
+.sh td.hd{background:#d9e8dc;color:#17301f;font-weight:700;text-align:center}.sh td.n{text-align:right}.sh td.c{text-align:center}.sh td.v{background:var(--hint);color:var(--hintink)}.sh td.t{font-weight:700}
+.wrap{overflow-x:auto}
+.fi{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+input.f{font-family:Consolas,Menlo,monospace;border:2px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;min-width:220px;flex:1}
+input.f.ok,input.c.ok{border-color:var(--ok);background:var(--okbg)}input.f.bad,input.c.bad{border-color:var(--bad);background:var(--badbg)}
+input.c{border:0;border-bottom:2px solid var(--pri);background:var(--hd);padding:2px 6px;margin:0 3px;text-align:center;border-radius:4px}
+.cl{line-height:2.2}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{background:var(--hd);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px}
+.score{font-size:48px;font-weight:800;color:var(--pri);margin:0}
+.timer{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:4;background:var(--pri);color:#fff;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.timer.low{background:var(--bad)}
+.tag{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--hd);color:var(--mut);margin-left:6px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style></head><body>
+<div class="bar"><span class="fx">fx</span><span id="path">Trang chủ</span><button class="home" id="hb">Trang chủ</button></div>
+<main id="app"></main>
+<script>
+const DATA={"E":[{"mcq":[{"q":"Linh kiện điện tử chính được sử dụng trong máy tính thế hệ thứ nhất là","o":["Bóng bán dẫn (transistor).","Đèn điện tử chân không.","Mạch tích hợp (IC).","Bộ vi xử lí."],"a":"B"},{"q":"Sự thay đổi mà máy tính mang lại trong lĩnh vực giáo dục là","o":["Học sinh không còn cần đến trường nữa.","Giáo viên không cần chuẩn bị bài giảng.","Việc học trực tuyến và tra cứu tài liệu trở nên thuận tiện hơn.","Sách giấy không còn được sử dụng."],"a":"C"},{"q":"Đặc điểm nào sau đây **không** thuộc về thông tin số?","o":["Dễ dàng sao chép và chỉnh sửa.","Có thể lưu trữ trên thiết bị số.","Có thể truyền đi nhanh chóng qua mạng.","Chỉ tồn tại ở dạng chữ viết trên giấy."],"a":"D"},{"q":"Ứng dụng nào sau đây là công cụ tìm kiếm thông tin trên Internet?","o":["Google.","Paint.","Notepad.","Windows Media Player."],"a":"A"},{"q":"Khi cần tìm hiểu các quy định chính thức của nhà nước, nguồn thông tin nào đáng tin cậy nhất?","o":["Tin nhắn chuyển tiếp từ người lạ.","Cổng thông tin điện tử của cơ quan nhà nước (tên miền .gov.vn).","Bài đăng ẩn danh trên mạng xã hội.","Video không rõ nguồn gốc."],"a":"B"},{"q":"Cách làm nào sau đây giúp kiểm tra độ tin cậy của một thông tin trên mạng?","o":["Tin ngay nếu bài đăng có nhiều lượt chia sẻ.","Chỉ đọc tiêu đề của bài viết.","Đối chiếu với nhiều nguồn tin chính thống khác.","Tin nếu bài viết có nhiều hình ảnh đẹp."],"a":"C"},{"q":"Lệnh Sort A to Z trong thẻ Data dùng để","o":["sắp xếp dữ liệu theo thứ tự tăng dần.","sắp xếp dữ liệu theo thứ tự giảm dần.","chỉ hiển thị các hàng thỏa mãn điều kiện.","xóa các hàng có dữ liệu trùng nhau."],"a":"A"},{"q":"Lệnh nào sau đây dùng để sắp xếp dữ liệu theo thứ tự giảm dần?","o":["Sort A to Z.","Filter.","Insert Chart.","Sort Z to A."],"a":"D"},{"q":"Biểu đồ nào thích hợp nhất để so sánh điểm trung bình giữa các lớp?","o":["Biểu đồ hình tròn.","Biểu đồ hình cột.","Biểu đồ đường gấp khúc.","Sơ đồ tư duy."],"a":"B"},{"q":"Sản phẩm nào sau đây là sản phẩm dạng số mà học sinh có thể tạo ra?","o":["Bức tranh vẽ bằng màu nước trên giấy.","Mô hình ngôi nhà làm bằng đất sét.","Bức thư viết tay gửi cho bạn.","Video giới thiệu trường em quay và dựng bằng phần mềm."],"a":"D"},{"q":"Địa chỉ của ô tính nằm ở cột C, hàng 5 là","o":["5C.","C-5.","C5.","C:5."],"a":"C"},{"q":"Địa chỉ nào sau đây là địa chỉ tuyệt đối?","o":["$B$2.","B2.","$B2.","B$2."],"a":"A"},{"q":"Thứ tự đúng của các bước bật chức năng lọc dữ liệu là","stem":["1/ Chọn thẻ Data.","2/ Chọn lệnh Filter.","3/ Nháy chuột chọn một ô tính trong bảng dữ liệu cần lọc."],"o":["1 – 2 – 3.","3 – 1 – 2.","2 – 1 – 3.","1 – 3 – 2."],"a":"B"},{"q":"Biểu đồ hình tròn thường được dùng để","o":["thể hiện xu hướng thay đổi của dữ liệu theo thời gian.","so sánh chính xác giá trị của nhiều cột dữ liệu.","hiển thị dữ liệu dạng văn bản.","mô tả tỉ lệ của các phần so với tổng thể."],"a":"D"},{"q":"Phát biểu nào dưới đây **sai**?","o":["Biểu đồ được tạo ra từ dữ liệu có trong bảng tính.","Khi dữ liệu trong bảng thay đổi, biểu đồ cũng thay đổi theo.","Biểu đồ đường gấp khúc thích hợp để mô tả tỉ lệ các phần so với tổng thể.","Có thể đặt tiêu đề cho biểu đồ."],"a":"C"},{"q":"Để chỉ hiển thị danh sách học sinh lớp 8A có điểm Tin học từ 9 trở lên trong bảng điểm, ta thực hiện thao tác nào?","o":["Bật chức năng lọc, lọc cột “Lớp” bằng 8A và lọc cột “Điểm Tin học” từ 9 trở lên.","Xóa tất cả các dòng không phải của lớp 8A.","Tạo biểu đồ hình quạt cho toàn bộ bảng điểm.","Sắp xếp cột “Lớp” giảm dần rồi quan sát bằng mắt."],"a":"A"}],"ds":[{"intro":"Thư viện của một trường học sử dụng máy tính để quản lí việc mượn – trả sách. Thủ thư cũng thường tra cứu thông tin về sách mới trên Internet để bổ sung vào thư viện.","items":[["Việc dùng máy tính giúp thủ thư thống kê số sách mượn – trả nhanh chóng hơn so với ghi chép hoàn toàn bằng tay.",true],["Thông tin về sách trên Internet luôn đúng nên thủ thư không cần đối chiếu với nguồn khác.",false],["Thủ thư nên kiểm tra nguồn đăng tải (nhà xuất bản, trang web chính thống) trước khi dựa vào thông tin tìm được.",true],["Dữ liệu lưu trên máy tính không cần sao lưu vì máy tính không bao giờ gặp sự cố.",false]]},{"intro":"Câu lạc bộ thể thao của trường thống kê số học sinh đăng kí năm môn: bóng đá, cầu lông, bóng bàn, bơi lội và cờ vua. Câu lạc bộ muốn trình bày kết quả bằng biểu đồ trên phần mềm bảng tính.","items":[["Biểu đồ hình cột thích hợp để so sánh số học sinh đăng kí giữa các môn.",true],["Biểu đồ đường gấp khúc là lựa chọn phù hợp nhất để thể hiện tỉ lệ số học sinh đăng kí mỗi môn so với tổng số.",false],["Để tạo biểu đồ, ta chọn vùng dữ liệu rồi chọn dạng biểu đồ trong thẻ Insert.",true],["Khi thay đổi số liệu trong bảng tính, biểu đồ sẽ tự động cập nhật theo.",true]]},{"intro":"Cô giáo lập bảng tính quản lí điểm: cột C là Điểm Toán, cột D là Điểm Văn, cột E là Điểm trung bình (công thức ở ô E2 là =(C2+D2)/2). Ô G1 chứa hệ số điều chỉnh chung cho cả lớp.","items":[["Khi sao chép công thức từ ô E2 xuống ô E3, công thức ở ô E3 vẫn là =(C2+D2)/2.",false],["Nếu trong công thức dùng địa chỉ $G$1 thì khi sao chép công thức sang ô khác, địa chỉ này không bị thay đổi.",true],["Để xếp danh sách học sinh từ điểm trung bình cao xuống thấp, ta chọn một ô trong cột E rồi chọn lệnh sắp xếp giảm dần.",true],["Chức năng lọc sẽ xóa vĩnh viễn các dòng không thỏa mãn điều kiện khỏi bảng tính.",false]]}],"e1q":"Trong nhóm chat của lớp, bạn Nam đăng bức ảnh chụp bạn Hoa đang vấp ngã ở sân trường kèm lời trêu chọc mà chưa xin phép bạn Hoa. Nhiều bạn chia sẻ bức ảnh đó sang các nhóm khác. Em hãy nhận xét hành vi của bạn Nam dưới góc độ đạo đức và pháp luật khi sử dụng công nghệ số. Nếu là một thành viên trong nhóm, em sẽ làm gì?","sheet":{"widths":[900,2800,1700,3738],"title":"CÔNG TY DU LỊCH XANH","sub":"BẢNG THỐNG KÊ TIỀN VÉ THAM QUAN THÁNG 12 NĂM 2026","lab":"Giá vé (đồng/vé)","val":"80,000","head":["STT","TÊN LỚP","SỐ VÉ","THÀNH TIỀN (ĐỒNG)"],"rows":[["1","Lớp 8A","35",""],["2","Lớp 8B","38",""],["3","Lớp 8C","40",""],["4","Lớp 8D","32",""]]},"parts":["a) Em sẽ dùng công thức nào trong **ô D7** để tính tiền vé của lớp 8A?","b) Nếu sao chép công thức ở **ô D7** xuống **ô D9** thì công thức ở **ô D9** là gì? Vì sao trong công thức cần dùng địa chỉ tuyệt đối cho ô giá vé?"]},{"mcq":[{"q":"Máy tính cơ học đầu tiên do nhà bác học Pascal chế tạo có tên gọi là","o":["ENIAC.","Mark I.","Bàn tính.","Pascaline."],"a":"D"},{"q":"Máy tính điện tử thế hệ thứ hai sử dụng linh kiện điện tử chính nào?","o":["Bóng bán dẫn (transistor).","Đèn điện tử chân không.","Rơ le cơ điện.","Bánh răng cơ khí."],"a":"A"},{"q":"Cách làm nào sau đây **không** giúp đánh giá độ tin cậy của thông tin trên mạng?","o":["Kiểm tra tác giả và nguồn đăng tải.","Đối chiếu với các nguồn tin khác.","Chỉ dựa vào số lượt thích và bình luận của bài đăng.","Xem thời gian đăng và mức độ cập nhật của thông tin."],"a":"C"},{"q":"Thông tin số là thông tin","o":["được viết tay trên giấy.","được lưu trữ, xử lí và truyền đi bằng thiết bị số.","chỉ tồn tại dưới dạng văn bản.","chỉ phát trên truyền hình."],"a":"B"},{"q":"Tên miền nào thường được dùng cho các trang web của cơ quan nhà nước Việt Nam?","o":[".com.",".org.",".net.",".gov.vn."],"a":"D"},{"q":"Vì sao cần biết cách khai thác thông tin đáng tin cậy?","o":["Để tránh bị sai lệch, bị lừa đảo và đưa ra quyết định đúng đắn.","Để đọc được nhiều tin hơn mỗi ngày.","Để mạng Internet chạy nhanh hơn.","Để có nhiều lượt theo dõi trên mạng xã hội."],"a":"A"},{"q":"Muốn sắp xếp bảng điểm theo cột Điểm trung bình từ cao xuống thấp, sau khi chọn một ô trong cột này, ta chọn lệnh","o":["Sort A to Z.","Filter.","Sort Z to A.","Remove Duplicates."],"a":"C"},{"q":"Chức năng lọc dữ liệu (Filter) dùng để","o":["sắp xếp các hàng theo một thứ tự nhất định.","chỉ hiển thị các hàng thỏa mãn điều kiện, tạm ẩn các hàng còn lại.","xóa vĩnh viễn các hàng không cần thiết.","tạo biểu đồ từ dữ liệu."],"a":"B"},{"q":"Biểu đồ nào thích hợp nhất để thể hiện sự thay đổi nhiệt độ trung bình qua các tháng trong năm?","o":["Biểu đồ đường gấp khúc.","Biểu đồ hình tròn.","Sơ đồ tư duy.","Hình vẽ minh họa."],"a":"A"},{"q":"Hành vi nào sau đây vi phạm pháp luật khi sử dụng công nghệ số?","o":["Tìm tài liệu học tập trên Internet.","Gửi thư điện tử cho thầy cô.","Phát tán thông tin sai sự thật xúc phạm người khác lên mạng xã hội.","Trích dẫn tài liệu và ghi rõ nguồn."],"a":"C"},{"q":"Địa chỉ của một ô tính trong bảng tính được xác định bởi","o":["số hàng và dấu $.","tên cột và số hàng.","chỉ tên cột.","số thứ tự của trang tính."],"a":"B"},{"q":"Khi sao chép công thức =A1+B1 từ ô C1 xuống ô C2, công thức ở ô C2 là","o":["=A1+B1.","=A1+B2.","=A2+B1.","=A2+B2."],"a":"D"},{"q":"Thứ tự đúng của các bước tạo biểu đồ là","stem":["1/ Chọn vùng dữ liệu cần vẽ biểu đồ.","2/ Mở thẻ Insert.","3/ Chọn dạng biểu đồ mong muốn."],"o":["1 – 2 – 3.","2 – 1 – 3.","3 – 2 – 1.","1 – 3 – 2."],"a":"A"},{"q":"Trong biểu đồ hình cột, chiều cao của mỗi cột thể hiện","o":["tên của đối tượng.","thời gian thống kê.","giá trị dữ liệu của đối tượng đó.","màu sắc của đối tượng."],"a":"C"},{"q":"Phát biểu nào dưới đây **sai**?","o":["Có thể thêm tiêu đề cho biểu đồ.","Biểu đồ hình tròn thích hợp để biểu diễn sự thay đổi của dữ liệu theo thời gian.","Biểu đồ hình cột thích hợp để so sánh giá trị giữa các đối tượng.","Khi dữ liệu nguồn thay đổi, biểu đồ cũng thay đổi theo."],"a":"B"},{"q":"Trong bảng danh sách sản phẩm, để xem các sản phẩm thuộc loại “Bút” có số lượng nhỏ hơn 10, ta nên làm thế nào?","o":["Xóa các dòng không phải loại “Bút”.","Tạo biểu đồ hình tròn cho cả bảng.","Sắp xếp cột “Loại” rồi đọc bằng mắt.","Bật chức năng lọc, lọc cột “Loại” bằng “Bút” và lọc cột “Số lượng” nhỏ hơn 10."],"a":"D"}],"ds":[{"intro":"Bạn Lan chuẩn bị bài thuyết trình môn Lịch sử. Lan dùng máy tính để tra cứu tài liệu trên Internet và thấy cùng một sự kiện nhưng bài viết trên blog cá nhân (không rõ tác giả) có nội dung khác với trang web của một bảo tàng.","items":[["Máy tính và Internet giúp Lan tìm tài liệu nhanh hơn so với chỉ tra cứu sách giấy.",true],["Bài viết trên blog không rõ tác giả có độ tin cậy cao hơn trang web của bảo tàng.",false],["Chỉ cần bài viết được nhiều người chia sẻ thì chắc chắn thông tin trong đó là đúng.",false],["Lan nên đối chiếu thông tin từ nhiều nguồn đáng tin cậy trước khi đưa vào bài thuyết trình.",true]]},{"intro":"Người quản lí một cửa hàng ghi lại doanh thu của 6 tháng đầu năm và tỉ lệ doanh thu theo từng nhóm hàng, rồi dùng phần mềm bảng tính để lập biểu đồ báo cáo.","items":[["Biểu đồ đường gấp khúc phù hợp để theo dõi xu hướng tăng, giảm của doanh thu qua các tháng.",true],["Biểu đồ hình tròn phù hợp để thể hiện tỉ lệ doanh thu của từng nhóm hàng so với tổng doanh thu.",true],["Muốn tạo biểu đồ trong phần mềm bảng tính, người dùng phải vẽ từng cột bằng tay.",false],["Với một bảng dữ liệu, ta chỉ có thể tạo đúng một loại biểu đồ duy nhất.",false]]},{"intro":"Một cửa hàng lập bảng tính quản lí sản phẩm gồm các cột: Tên sản phẩm (A), Loại (B), Số lượng (C), Đơn giá (D). Cột E là Thành tiền, công thức ở ô E2 là =C2*D2.","items":[["Có thể dùng chức năng lọc để chỉ xem các sản phẩm thuộc một loại nhất định.",true],["Địa chỉ $D$2 khi sao chép sang ô khác sẽ tự động đổi thành $D$3.",false],["Sắp xếp dữ liệu sẽ làm xóa các hàng có giá trị nhỏ nhất.",false],["Khi sao chép công thức từ ô E2 xuống ô E3, công thức ở ô E3 là =C3*D3.",true]]}],"e1q":"Bạn An tải một bộ phim mới từ một trang web không rõ nguồn gốc (không trả phí bản quyền) rồi chia sẻ tệp phim cho nhiều bạn trong lớp cùng xem. Em hãy nhận xét hành vi của bạn An dưới góc độ pháp luật và đạo đức khi sử dụng công nghệ số. Theo em, cần làm thế nào để xem phim, nghe nhạc trên mạng một cách hợp pháp?","sheet":{"widths":[800,2600,1500,1800,2438],"title":"CỬA HÀNG VĂN PHÒNG PHẨM MINH AN","sub":"BẢNG TÍNH TIỀN BÁN HÀNG NGÀY 10/12/2026","lab":"Thuế VAT","val":"8%","head":["STT","TÊN HÀNG","SỐ LƯỢNG","ĐƠN GIÁ (ĐỒNG)","THÀNH TIỀN (ĐỒNG)"],"rows":[["1","Vở kẻ ngang","20","8,000",""],["2","Bút bi","15","5,000",""],["3","Thước kẻ","10","6,000",""],["4","Hộp màu","5","45,000",""]]},"parts":["a) Em sẽ dùng công thức nào trong **ô E7** để tính thành tiền (đã cộng thuế VAT) cho mặt hàng thứ nhất? Biết thành tiền = số lượng × đơn giá × (1 + thuế VAT).","b) Nếu sao chép công thức ở **ô E7** xuống **ô E8** thì công thức ở **ô E8** là gì? Nếu trong công thức ở ô E7 em viết địa chỉ ô thuế VAT là C4 (không dùng $) thì công thức ở ô E8 sau khi sao chép sẽ như thế nào và kết quả có đúng không?"]},{"mcq":[{"q":"Các thế hệ máy tính điện tử được phân chia chủ yếu dựa vào","o":["linh kiện điện tử chính được sử dụng.","màu sắc của vỏ máy.","giá bán của máy tính.","hãng sản xuất máy tính."],"a":"A"},{"q":"Sự thay đổi mà máy tính mang lại trong lĩnh vực ngân hàng là","o":["mọi giao dịch đều phải thực hiện trực tiếp tại quầy.","chỉ sử dụng tiền mặt trong thanh toán.","mọi thông tin chỉ được ghi vào sổ giấy.","giao dịch, thanh toán trực tuyến qua ứng dụng trên điện thoại, máy tính."],"a":"D"},{"q":"Để tìm kiếm thông tin trên Internet, ta cần nhập vào công cụ tìm kiếm","o":["địa chỉ thư điện tử của người dùng.","từ khóa liên quan đến nội dung cần tìm.","mật khẩu của máy tính.","dung lượng của thiết bị."],"a":"B"},{"q":"Thông tin nào sau đây thường **không** đáng tin cậy?","o":["Thông tin có dẫn nguồn rõ ràng.","Thông tin do cơ quan có thẩm quyền công bố.","Tin đồn, không rõ người đăng.","Thông tin do tổ chức uy tín cung cấp."],"a":"C"},{"q":"Để tra cứu thông tin chính thức về quy chế thi, em nên truy cập trang web nào?","o":["Cổng thông tin chính thức của Bộ Giáo dục và Đào tạo.","Trang cá nhân ẩn danh trên mạng xã hội.","Nhóm trò chuyện không rõ thành viên.","Trang quảng cáo trúng thưởng."],"a":"A"},{"q":"Trước khi chia sẻ một thông tin nhận được trên mạng xã hội, em nên làm gì?","o":["Chia sẻ ngay cho nhiều người biết.","Hỏi ý kiến một người lạ trên mạng.","Xóa thông tin đó đi.","Kiểm tra nguồn và độ chính xác của thông tin."],"a":"D"},{"q":"Muốn sắp xếp danh sách học sinh theo tên từ A đến Z, ta thực hiện","o":["Mở thẻ Insert, chọn dạng biểu đồ.","Chọn một ô trong cột Tên, mở thẻ Data, chọn Sort A to Z.","Mở thẻ Home, chọn lệnh Delete.","Chọn lệnh Filter rồi xóa các dòng không cần thiết."],"a":"B"},{"q":"Sau khi lọc dữ liệu, các hàng không thỏa mãn điều kiện lọc sẽ","o":["bị ẩn tạm thời, không bị xóa khỏi bảng tính.","bị xóa vĩnh viễn khỏi bảng tính.","bị đổi sang màu khác.","được chuyển sang trang tính mới."],"a":"A"},{"q":"Để tạo biểu đồ từ bảng dữ liệu, trước tiên ta cần","o":["mở thẻ Home.","gõ tên cho biểu đồ.","chọn vùng dữ liệu cần vẽ biểu đồ.","in bảng dữ liệu ra giấy."],"a":"C"},{"q":"Hành vi nào sau đây thể hiện việc sử dụng công nghệ số có đạo đức?","o":["Dùng tài khoản của người khác khi chưa được phép.","Xin phép bạn trước khi đăng ảnh của bạn lên mạng.","Nói xấu bạn trong nhóm chat của lớp.","Chia sẻ tin giả để mọi người cùng xem."],"a":"B"},{"q":"Trong phần mềm bảng tính, địa chỉ $C5 là","o":["địa chỉ tương đối.","địa chỉ tuyệt đối.","địa chỉ không hợp lệ.","địa chỉ hỗn hợp."],"a":"D"},{"q":"Khi đang nhập công thức, nhấn phím nào để chuyển đổi nhanh giữa các loại địa chỉ ô tính?","o":["F2.","F5.","F4.","F12."],"a":"C"},{"q":"Sắp xếp đúng thứ tự các bước sao chép công thức xuống các ô bên dưới:","stem":["1/ Nhập công thức vào ô đầu tiên.","2/ Chọn ô chứa công thức.","3/ Kéo chốt điền (fill handle) ở góc dưới bên phải ô xuống các ô cần sao chép."],"o":["2 – 1 – 3.","3 – 2 – 1.","1 – 2 – 3.","1 – 3 – 2."],"a":"C"},{"q":"Biểu đồ nào thích hợp nhất để so sánh số lượng học sinh giỏi, khá, trung bình của khối lớp 8?","o":["Biểu đồ hình cột.","Biểu đồ đường gấp khúc.","Sơ đồ tư duy.","Bảng biểu có tô màu."],"a":"A"},{"q":"Phát biểu nào dưới đây **sai**?","o":["Biểu đồ được tạo dựa trên vùng dữ liệu đã chọn.","Có thể thay đổi màu sắc và kiểu dáng của biểu đồ.","Biểu đồ giúp người xem nắm bắt thông tin nhanh hơn.","Không thể thêm tiêu đề cho biểu đồ."],"a":"D"},{"q":"Trong bảng danh sách sản phẩm, để xem các sản phẩm thuộc nhóm “Đồ gia dụng” có đơn giá lớn hơn 50 000 đồng, ta nên làm thế nào?","o":["Sắp xếp cột “Đơn giá” tăng dần rồi ghi lại bằng tay.","Bật chức năng lọc, lọc cột “Nhóm hàng” bằng “Đồ gia dụng” và lọc cột “Đơn giá” lớn hơn 50 000.","Xóa tất cả các dòng có đơn giá nhỏ hơn 50 000.","Tạo biểu đồ hình tròn cho toàn bộ bảng."],"a":"B"}],"ds":[{"intro":"Gia đình bạn Minh mới mua một máy tính để bàn. Bố Minh dùng máy tính để làm việc, còn Minh dùng máy tính để soạn bài trình chiếu và tra cứu tài liệu học tập trên Internet.","items":[["Máy tính điện tử ngày nay vẫn dùng đèn điện tử chân không làm linh kiện chính như máy tính thế hệ đầu tiên.",false],["Minh có thể dùng máy tính để soạn bài trình chiếu và tìm tài liệu, giúp việc học hiệu quả hơn.",true],["Khi tra cứu thông tin trên Internet, Minh nên đối chiếu với nhiều nguồn đáng tin cậy.",true],["Mọi thông tin trên Internet đều đáng tin cậy như nhau nên Minh không cần chọn lọc.",false]]},{"intro":"Lớp 8B khảo sát phương tiện đến trường của học sinh (đi bộ, xe đạp, xe đạp điện, xe buýt) và theo dõi điểm trung bình môn Tin học của lớp qua 4 tuần. Cô giáo muốn trình bày kết quả bằng biểu đồ.","items":[["Biểu đồ hình tròn giúp thấy tỉ lệ học sinh dùng mỗi loại phương tiện so với cả lớp.",true],["Biểu đồ hình tròn là lựa chọn tốt nhất để theo dõi sự thay đổi điểm trung bình qua các tuần.",false],["Biểu đồ hình cột chỉ dùng được với dữ liệu dạng văn bản.",false],["Biểu đồ giúp người xem so sánh và nhận ra xu hướng của dữ liệu nhanh hơn so với đọc bảng số liệu.",true]]},{"intro":"Tổ trưởng lập bảng tính theo dõi quỹ lớp: cột C là Số tiền đã đóng, ô F1 chứa mức quỹ quy định. Ô D2 dùng công thức =C2-$F$1 để tính số tiền chênh lệch so với mức quy định.","items":[["Khi sao chép công thức từ ô D2 xuống ô D3, công thức ở ô D3 là =C3-$F$1.",true],["Dùng chức năng lọc có thể chỉ hiển thị những bạn đã đóng đủ quỹ.",true],["Khi sắp xếp dữ liệu theo cột Số tiền, các giá trị trong bảng bị thay đổi và mất đi một số.",false],["Nếu viết công thức ở D2 là =C2-F1 rồi sao chép xuống D3 thì công thức ở D3 sẽ là =C3-F2.",true]]}],"e1q":"Bạn Bình biết mật khẩu mạng xã hội của bạn Cúc (do Cúc từng nhờ Bình giúp đăng nhập một lần). Một hôm, Bình tự ý đăng nhập tài khoản của Cúc và nhắn tin trêu đùa các bạn trong nhóm lớp bằng tên của Cúc. Em hãy nhận xét hành vi của bạn Bình dưới góc độ đạo đức và pháp luật khi sử dụng công nghệ số. Theo em, cần làm gì để bảo vệ tài khoản của mình và tôn trọng tài khoản của người khác?","sheet":{"widths":[700,2400,1300,1300,1300,2138],"title":"KHU TRỌ HOA SEN","sub":"BẢNG TÍNH TIỀN ĐIỆN THÁNG 12 NĂM 2026","lab":"Đơn giá (đồng/kWh)","val":"2,500","head":["STT","CHỦ PHÒNG","CHỈ SỐ CŨ","CHỈ SỐ MỚI","SỐ KWH","THÀNH TIỀN (ĐỒNG)"],"rows":[["1","Trần Thị Mai","1250","1318","",""],["2","Lê Văn Hùng","980","1052","",""],["3","Phạm Thu Hà","1105","1160","",""],["4","Võ Minh Quân","760","835","",""]]},"parts":["a) Em sẽ dùng công thức nào trong **ô E7** để tính số kWh điện đã dùng và trong **ô F7** để tính tiền điện của chủ phòng thứ nhất? Biết số kWh = chỉ số mới − chỉ số cũ.","b) Nếu sao chép công thức ở **ô F7** xuống **ô F8** thì công thức ở **ô F8** là gì? Nếu trong công thức ở ô F7 em viết địa chỉ ô đơn giá là C4 (không dùng $) thì kết quả ở ô F8 sẽ như thế nào?"]}]};
+const E=DATA.E,L="ABCD";
+// ---------- dữ liệu tự luận ----------
+const ESS=[
+{cloze:"Hành vi của Nam xâm phạm [[quyền riêng tư]] và hình ảnh cá nhân của Hoa, thiếu [[tôn trọng]] và có thể vi phạm [[pháp luật]]. Em sẽ nhắc Nam [[gỡ]] ảnh, không [[chia sẻ]] thêm và báo với [[thầy cô]] khi cần; chỉ đăng ảnh của người khác khi được [[đồng ý]].",
+ f:[{l:"Ô D7 – tiền vé của lớp 8A",a:["=C7*$C$4"],h:["Tiền vé = số vé × giá vé. Số vé ở ô C7, giá vé ở ô C4.","Giá vé phải cố định khi sao chép nên viết $C$4. Dạng: =C7*$C$_"]},
+ {l:"Ô D9 – sau khi sao chép từ D7",a:["=C9*$C$4"],h:["Sao chép xuống 2 hàng: địa chỉ tương đối C7 đổi thành ô nào? Địa chỉ tuyệt đối thì giữ nguyên.","Dạng: =C_*$C$4"]},
+ {l:"Ô D9 nếu viết C4 (không dùng $)",a:["=C9*C6"],h:["Địa chỉ tương đối C4 cùng dịch xuống 2 hàng.","Dạng: =C9*C_"]}]},
+{cloze:"Hành vi của An xâm phạm [[quyền tác giả]] của nhà sản xuất; việc [[phát tán]] phim trái phép là vi phạm [[pháp luật]] và có nguy cơ nhiễm [[mã độc]]. Cần xem phim trên các kênh [[chính thức]], dùng nội dung miễn phí [[hợp pháp]] và không tải về nội dung vi phạm [[bản quyền]].",
+ f:[{l:"Ô E7 – thành tiền đã cộng VAT",a:["=C7*D7*(1+$C$4)"],h:["Thành tiền = số lượng × đơn giá × (1 + thuế VAT). Thuế VAT ở ô C4 cần cố định.","Dạng: =C7*D7*(1+$C$_)"]},
+ {l:"Ô E8 – sau khi sao chép từ E7",a:["=C8*D8*(1+$C$4)"],h:["Địa chỉ tương đối đổi sang hàng 8, địa chỉ tuyệt đối giữ nguyên.","Dạng: =C8*D8*(1+$C$_)"]},
+ {l:"Ô E8 nếu viết C4 (không dùng $)",a:["=C8*D8*(1+C5)"],h:["C4 là địa chỉ tương đối, dịch xuống 1 hàng.","Dạng: =C8*D8*(1+C_)"]}]},
+{cloze:"Việc tự ý đăng nhập và [[mạo danh]] Cúc là xâm phạm [[quyền riêng tư]], gây [[hiểu lầm]] và có thể vi phạm [[pháp luật]]. Để bảo vệ tài khoản, em cần giữ [[bí mật]] mật khẩu, [[đổi]] mật khẩu khi cần và không dùng tài khoản của người khác khi chưa được [[phép]].",
+ f:[{l:"Ô E7 – số kWh đã dùng",a:["=D7-C7"],h:["Số kWh = chỉ số mới − chỉ số cũ.","Dạng: =D7-C_"]},
+ {l:"Ô F7 – tiền điện",a:["=E7*$C$4"],h:["Tiền = số kWh × đơn giá. Đơn giá ở ô C4 cần cố định.","Dạng: =E7*$C$_"]},
+ {l:"Ô F8 – sau khi sao chép từ F7",a:["=E8*$C$4"],h:["Địa chỉ tương đối đổi sang hàng 8.","Dạng: =E_*$C$4"]},
+ {l:"Ô F8 nếu viết C4 (không dùng $)",a:["=E8*C5"],h:["C4 dịch xuống 1 hàng thành ô nào? Ô đó đang trống hay có dữ liệu?","Dạng: =E8*C_"]}]}];
+// ---------- tiện ích ----------
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const B=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const cn=s=>s.replace(/\s/g,"").toUpperCase().replace(/^=/,"").split("*").sort().join("*");
+const okF=(v,a)=>a.some(x=>cn(x)===cn(v));
+const nz=s=>s.trim().toLowerCase().replace(/\s+/g," ");
+const app=document.getElementById("app");let timer=null;
+function show(path,...n){clearInterval(timer);document.getElementById("path").textContent=path;app.replaceChildren(...n);window.scrollTo(0,0)}
+document.getElementById("hb").onclick=()=>home();
+function sheet(s){const n=s.widths.length,w=el("div","wrap"),t=el("table","sh");
+ let h="<tr><th></th>"+"ABCDEF".slice(0,n).split("").map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+ h+=`<tr><th>1</th><td colspan="${n}" class="t">${s.title}</td></tr><tr><th>2</th><td colspan="${n}"></td></tr><tr><th>3</th><td colspan="${n}" class="t c">${s.sub}</td></tr>`;
+ h+=`<tr><th>4</th><td></td><td class="t">${s.lab}</td><td class="n v">${s.val}</td>${"<td></td>".repeat(n-3)}</tr><tr><th>5</th><td colspan="${n}"></td></tr>`;
+ h+="<tr><th>6</th>"+s.head.map(x=>`<td class="hd">${x}</td>`).join("")+"</tr>";
+ s.rows.forEach((r,k)=>h+=`<tr><th>${7+k}</th>`+r.map((x,i)=>`<td class="${i?(/^[0-9,]+$/.test(x)?"n":""):"c"}">${x}</td>`).join("")+"</tr>");
+ t.innerHTML=h;w.append(t);return w}
+function end(path,title,ok,tot,miss,again){const c=el("div","card");
+ const p=Math.round(ok/tot*100);
+ c.innerHTML=`<p class="score">${ok}/${tot}</p><h2>${title}</h2><p>Bạn đúng ngay lần đầu ${p}% số câu. ${p>=80?"Rất vững, tiếp tục giữ phong độ!":p>=50?"Khá ổn, hãy làm lại để chắc hơn.":"Hãy đọc lại bài và làm lại để nhớ lâu hơn."}</p>`;
+ if(miss.length)c.append(el("p","",`Câu cần xem lại: <b>${miss.join(", ")}</b>`));
+ const r=el("div","row"),a=el("button","btn","Làm lại đề này"),b=el("button","btn ghost","Về trang chủ");a.onclick=again;b.onclick=home;r.append(a,b);c.append(r);show(path,c)}
+// ---------- trang chủ ----------
+const PARTS=[["A1","Phần 1: Trắc nghiệm","3 đề, mỗi đề 16 câu. Chọn sai sẽ có gợi ý rồi làm lại."],["B1","Phần 2: Đúng – sai","3 đề, mỗi đề 3 câu 12 ý. Sai sẽ được gợi ý và chọn lại."],["C1","Phần 3: Tự luận","Xem bảng tính mô phỏng, điền công thức và điền từ khóa."],["D1","Phần 4: Minitest","30 phút đếm ngược. Nộp bài rồi mới xem đáp án."]];
+function home(){const g=el("div","grid");
+ PARTS.forEach((p,i)=>{const b=el("button","cell",`<b><span class="ad">${p[0]}</span>${p[1]}</b><span>${p[2]}</span>`);b.onclick=()=>pick(i);g.append(b)});
+ show("Trang chủ",el("h1","","Ôn tập Tin học 8"),el("p","lead","Ôn thi cuối học kì I: lược sử máy tính, thông tin trong môi trường số, đạo đức và pháp luật, bảng tính, sắp xếp – lọc dữ liệu và biểu đồ. Chọn một ô để bắt đầu."),g)}
+function pick(p){const c=el("div","grid"),n=p==3?["Minitest 1","Minitest 2","Minitest 3"]:["Đề 1","Đề 2","Đề 3"];
+ n.forEach((t,i)=>{const b=el("button","cell",`<b>${t}</b><span>${p==3?"12 trắc nghiệm, 2 câu đúng – sai, 2 công thức · 30 phút":"Chưa làm"}</span>`);b.onclick=()=>[mcq,ds,essay,mini][p](i);c.append(b)});
+ show(PARTS[p][1],el("h1","",PARTS[p][1]),el("p","lead",PARTS[p][2]),c)}
+// ---------- Phần 1 ----------
+function mcq(i){const Q=E[i].mcq,P=`Phần 1 › Đề ${i+1}`;let n=0,ok=0,miss=[];
+ const step=()=>{if(n>=Q.length)return end(P,`Hoàn thành Đề ${i+1}`,ok,Q.length,miss,()=>mcq(i));
+  const q=Q[n],w=el("div"),c=el("div","card");let tries=0,done=false;
+  w.append(el("div","meta",`<span>Câu ${n+1}/${Q.length}</span><span>Đúng lần đầu: ${ok}</span>`));
+  const pg=el("div","prog",`<i style="width:${n/Q.length*100}%"></i>`);w.append(pg,c);
+  c.append(el("div","q",B(q.q)));(q.stem||[]).forEach(s=>c.append(el("div","stem",s)));
+  const msg=el("div"),bt=[];
+  q.o.forEach((o,k)=>{const b=el("button","opt",`<b>${L[k]}.</b><span>${o}</span>`);bt.push(b);
+   b.onclick=()=>{if(done)return;
+    if(L[k]===q.a){done=true;b.classList.add("ok");bt.forEach(x=>x.disabled=true);if(!tries)ok++;else miss.push(n+1);
+     msg.replaceChildren(el("div","good",tries?"Chính xác! Lần sau nhớ kĩ phương án này nhé.":"Chính xác!"));nx()}
+    else{tries++;b.classList.add("bad");b.disabled=true;
+     if(tries==1){const w2=bt.filter((x,j)=>L[j]!==q.a&&!x.disabled);if(w2.length>1){w2[Math.floor(Math.random()*w2.length)].classList.add("off");w2[0].disabled=w2[0].disabled}
+      bt.forEach(x=>{if(x.classList.contains("off"))x.disabled=true});
+      msg.replaceChildren(el("div","hint","Chưa đúng. Đã loại thêm một phương án sai, hãy chọn lại."))}
+     else{const f=q.o[L.indexOf(q.a)].split(" ").slice(0,3).join(" ");
+      msg.replaceChildren(el("div","hint",`Gần đúng rồi! Đáp án bắt đầu bằng: “${f}…”`));
+      const r=el("button","btn ghost","Xem đáp án");r.onclick=()=>{bt[L.indexOf(q.a)].click()};msg.append(r)}}};
+   c.append(b)});
+  c.append(msg);const nxw=el("div","row");c.append(nxw);
+  function nx(){const b=el("button","btn",n+1<Q.length?"Câu tiếp theo":"Xem kết quả");b.onclick=()=>{n++;step()};nxw.append(b);b.focus()}
+  show(P,w)};step()}
+// ---------- Phần 2 ----------
+const CUE=/luôn|chỉ|không cần|mọi|vĩnh viễn|chắc chắn|không bao giờ|không thể|đều/i;
+function ds(i){const Q=E[i].ds,P=`Phần 2 › Đề ${i+1}`;let n=0,ok=0,tot=0,miss=[];
+ const step=()=>{if(n>=Q.length)return end(P,`Hoàn thành Đề ${i+1}`,ok,tot,miss,()=>ds(i));
+  const q=Q[n],c=el("div","card");let left=q.items.length;
+  c.append(el("div","meta",`<span>Câu ${17+n} (${n+1}/${Q.length})</span><span>Đúng lần đầu: ${ok}</span>`),el("div","q",q.intro));
+  const nxw=el("div","row");
+  q.items.forEach((it,k)=>{tot++;let tries=0,done=false;const r=el("div","ds"),m=el("div"),tf=el("div","tf");
+   r.append(el("div","",`<b>${"abcd"[k]})</b> ${it[0]}`));r.firstChild.append(m);
+   const bs=[true,false].map(v=>{const b=el("button","",v?"Đúng":"Sai");
+    b.onclick=()=>{if(done)return;
+     if(v===it[1]){done=true;b.classList.add("ok");bs.forEach(x=>x.disabled=true);if(!tries)ok++;else miss.push(`${17+n}${"abcd"[k]}`);
+      m.replaceChildren(el("div","good",it[1]?"Phát biểu này đúng.":"Phát biểu này sai."));
+      if(!--left){const x=el("button","btn",n+1<Q.length?"Câu tiếp theo":"Xem kết quả");x.onclick=()=>{n++;step()};nxw.append(x)}}
+     else{tries++;b.classList.add("bad");b.disabled=true;
+      m.replaceChildren(el("div","hint",tries==1?(CUE.test(it[0])?"Chưa đúng. Chú ý các từ mang tính tuyệt đối như “luôn”, “chỉ”, “mọi”, “không cần”…":"Chưa đúng. Hãy đọc lại tình huống và nghĩ xem phát biểu có khớp với bài học không."):`Gần đúng rồi! Đáp án nằm ở phía “${it[1]?"Đúng":"Sai"}”.`))}};
+    tf.append(b);return b});
+   r.append(tf);c.append(r)});
+  c.append(nxw);show(P,c)};step()}
+// ---------- Phần 3 ----------
+function essay(i){const S=ESS[i],P=`Phần 3 › Đề ${i+1}`,w=el("div");
+ w.append(el("h1","",`Tự luận – Đề ${i+1}`));
+ // câu 1
+ const c1=el("div","card");c1.append(el("h2","","Câu 1: Điền từ khóa"),el("p","",B(E[i].e1q)));
+ c1.append(el("p","","Điền các từ khóa còn thiếu vào bài làm mẫu:"));
+ const ans=[],cl=el("div","cl"),ins=[];
+ S.cloze.split(/\[\[(.+?)\]\]/).forEach((t,k)=>{if(k%2==0)cl.append(document.createTextNode(t));else{const a=t.split("|");ans.push(a);const x=el("input","c");x.size=Math.max(4,a[0].length);x.setAttribute("aria-label","Ô trống "+(ins.length+1));x.autocomplete="off";ins.push({x,a,t:0});cl.append(x)}});
+ const chips=el("div","chips");ans.map(a=>a[0]).sort(()=>Math.random()-.5).forEach(a=>chips.append(el("span","chip",a)));
+ const m1=el("div"),ck=el("button","btn","Kiểm tra");
+ ck.onclick=()=>{let bad=0;ins.forEach(o=>{if(o.x.classList.contains("ok"))return;
+  if(o.a.some(z=>nz(z)===nz(o.x.value))){o.x.classList.remove("bad");o.x.classList.add("ok");o.x.readOnly=true}
+  else{bad++;o.t++;o.x.classList.add("bad");if(o.t==1)o.x.placeholder=o.a[0][0]+"…";else{o.x.value=o.a[0];o.x.readOnly=true}}});
+  m1.replaceChildren(bad?el("div","hint","Còn "+bad+" ô chưa đúng. Ô sai lần đầu có gợi ý chữ cái đầu; sai lần hai sẽ hiện đáp án."):el("div","good","Tuyệt vời! Bạn đã điền đúng tất cả từ khóa."))};
+ c1.append(chips,cl,el("div","row"),m1);c1.lastChild.previousSibling.append(ck);w.append(c1);
+ // câu 2
+ const c2=el("div","card");c2.append(el("h2","","Câu 2: Bảng tính mô phỏng"),sheet(E[i].sheet));
+ E[i].parts.forEach(p=>c2.append(el("p","",B(p))));
+ c2.append(el("p","","Điền công thức vào từng ô dưới đây (bắt đầu bằng dấu =):"));
+ S.f.forEach(f=>{let t=0;const r=el("div"),x=el("input","f"),b=el("button","btn","Kiểm tra"),m=el("div"),row=el("div","fi");
+  x.placeholder="=…";x.autocomplete="off";x.spellcheck=false;x.setAttribute("aria-label",f.l);
+  b.onclick=()=>{if(x.readOnly)return;
+   if(okF(x.value,f.a)){x.className="f ok";x.readOnly=true;m.replaceChildren(el("div","good","Chính xác: "+f.a[0]))}
+   else{t++;x.className="f bad";m.replaceChildren(el("div",t<3?"hint":"bw",t==1?"Gợi ý: "+f.h[0]:t==2?"Gợi ý sát hơn: "+f.h[1]:"Đáp án: "+f.a[0]));if(t>=3)x.readOnly=true}};
+  x.onkeydown=e=>{if(e.key=="Enter")b.click()};
+  row.append(x,b);r.append(el("div","","<b>"+f.l+"</b>"),row,m);c2.append(r)});
+ w.append(c2);show(P,w)}
+// ---------- Phần 4 ----------
+function mini(k){const P=`Phần 4 › Minitest ${k+1}`,M=[],D=[];
+ for(let e=0;e<3;e++)for(let j=0;j<4;j++)M.push(E[e].mcq[(j*4+k+e)%16]);
+ D.push(E[(k+1)%3].ds[(k+2)%3],E[(k+2)%3].ds[k%3]);
+ const F=ESS[k].f.slice(0,2),sh=E[k],sel={},dv={},fv=[];let left=1800,sub=false,warn=false;
+ const w=el("div"),tm=el("div","timer",`<span>Thời gian còn lại</span><span id="tt">30:00</span>`);
+ w.append(el("h1","",`Minitest ${k+1}`),tm);
+ const body=el("div");w.append(body);
+ body.append(el("h2","","Phần I. Trắc nghiệm (6 điểm)"));
+ M.forEach((q,i)=>{const c=el("div","card");c.append(el("div","q",`Câu ${i+1}. `+B(q.q)));(q.stem||[]).forEach(s=>c.append(el("div","stem",s)));
+  q.o.forEach((o,j)=>{const b=el("button","opt",`<b>${L[j]}.</b><span>${o}</span>`);b.onclick=()=>{if(sub)return;sel[i]=L[j];[...c.querySelectorAll(".opt")].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};c.append(b)});body.append(c)});
+ body.append(el("h2","","Phần II. Đúng – sai (2 điểm)"));
+ D.forEach((q,i)=>{const c=el("div","card");c.append(el("div","q",q.intro));
+  q.items.forEach((it,j)=>{const r=el("div","ds"),tf=el("div","tf");r.append(el("div","",`<b>${"abcd"[j]})</b> ${it[0]}`));
+   [true,false].forEach(v=>{const b=el("button","",v?"Đúng":"Sai");b.onclick=()=>{if(sub)return;dv[i+"-"+j]=v;[...tf.children].forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};tf.append(b)});
+   r.append(tf);c.append(r)});body.append(c)});
+ body.append(el("h2","","Phần III. Công thức (2 điểm)"));
+ const c3=el("div","card");c3.append(sheet(sh.sheet));sh.parts.forEach(p=>c3.append(el("p","",B(p))));
+ F.forEach((f,i)=>{const x=el("input","f");x.placeholder="=…";x.setAttribute("aria-label",f.l);x.spellcheck=false;fv.push(x);c3.append(el("b","",f.l),el("div","fi"));c3.lastChild.append(x)});
+ body.append(c3);
+ const msg=el("div"),sb=el("button","btn","Nộp bài");body.append(msg,el("div","row"));body.lastChild.append(sb);
+ function finish(){if(sub)return;sub=true;clearInterval(timer);sb.remove();let s=0,det=[];
+  M.forEach((q,i)=>{const cs=body.querySelectorAll(".card")[i],bs=cs.querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(L[j]===q.a)b.classList.add("ok");else if(sel[i]===L[j])b.classList.add("bad")});if(sel[i]===q.a)s+=.5});
+  D.forEach((q,i)=>{const cs=body.querySelectorAll(".card")[12+i];[...cs.querySelectorAll(".ds")].forEach((r,j)=>{const bs=r.querySelectorAll("button"),v=dv[i+"-"+j],c=q.items[j][1];bs.forEach((b,z)=>{b.disabled=true;if((z==0)===c)b.classList.add("ok");else if(v!==undefined&&(z==0)===v)b.classList.add("bad")});if(v===c)s+=.25})});
+  F.forEach((f,i)=>{const o=okF(fv[i].value,f.a);fv[i].readOnly=true;fv[i].className="f "+(o?"ok":"bad");if(o)s+=1;else fv[i].parentNode.append(el("div","bw","Đáp án: "+f.a[0]))});
+  tm.remove();const r=el("div","card",`<p class="score">${s.toFixed(2).replace(/\.?0+$/,"")}/10</p><h2>Kết quả minitest ${k+1}</h2><p>Đáp án đúng được tô xanh, lựa chọn sai của bạn tô đỏ. Cuộn xuống để xem lại từng câu.</p>`);
+  const rr=el("div","row"),a=el("button","btn","Làm lại"),h=el("button","btn ghost","Về trang chủ");a.onclick=()=>mini(k);h.onclick=home;rr.append(a,h);r.append(rr);msg.replaceChildren();w.insertBefore(r,body);window.scrollTo(0,0)}
+ sb.onclick=()=>{const miss=M.length-Object.keys(sel).length+D.reduce((a,q,i)=>a+q.items.length,0)-Object.keys(dv).length+fv.filter(x=>!x.value.trim()).length;
+  if(miss&&!warn){warn=true;msg.replaceChildren(el("div","hint",`Bạn còn ${miss} ý chưa làm. Bấm “Nộp bài” lần nữa nếu muốn nộp ngay.`));return}finish()};
+ show(P,w);const tt=document.getElementById("tt");
+ timer=setInterval(()=>{left--;tt.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(left<=300)tm.classList.add("low");if(left<=0)finish()},1000)}
+home();
+</script></body></html>

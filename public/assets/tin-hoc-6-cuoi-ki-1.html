@@ -845,7 +845,7 @@ function renderExam(id){
 function startExam(id){
  const state=examState[id];
  if(state.started&&!state.finished){alert('Đề thi này đang được thực hiện.');return}
- if(state.finished){if(!confirm('Làm lại đề này từ đầu? Kết quả cũ sẽ được thay thế.'))return}
+ if(state.finished){if(!confirm('Làm lại đề này từ đầu? Kết quả đã nộp vẫn được lưu trên bảng vinh danh.'))return}
  restoreExamEssay(id);
  resetExamEssay(id);
  state.started=true;state.finished=false;state.remaining=2100;
@@ -864,7 +864,7 @@ function updateExamClock(id){
  el.classList.toggle('warning',examState[id].remaining<=300);
 }
 function finishExam(id,auto){
- const state=examState[id];if(state.finished)return;
+ const state=examState[id];if(!state.started||state.finished)return;
  state.finished=true;clearInterval(state.timer);
  const data=examAttemptData[id]||examData[id];let mcqCorrect=0,tfCorrect=0,essayCorrect=0;const review=[];
  if(id==='a'){checkE1B1();checkDrops('bank-e1');checkOrder();}
@@ -899,6 +899,7 @@ function finishExam(id,auto){
  document.getElementById(`exam-${id}-work`).style.display='none';
  restoreExamEssay(id);
  document.getElementById(`exam-${id}-result`).style.display='block';
+ if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:id==='a'?'tin6-cuoi-ki-1-de1':'tin6-cuoi-ki-1-de2',score:scaled},location.origin);
 }
 
 </script>

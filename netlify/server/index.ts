@@ -11,6 +11,7 @@ const ACTIVITIES = new Set([
   "tin6-cuoi-ki-1-de2",
   "tin7-chuong4",
   "tin7-bang-tinh",
+  "tin8-cuoi-ki-1",
 ]);
 
 const json = (data: unknown, status = 200) =>
@@ -39,19 +40,13 @@ async function stats() {
 
 async function leaderboard() {
   const result = await db.execute(sql`
-    WITH best AS (
-      SELECT student_id, activity, MAX(score) AS best
-      FROM ${scores}
-      GROUP BY student_id, activity
-    )
     SELECT s.full_name AS "fullName", s.class_name AS "className",
-           COUNT(b.activity)::int AS "activities",
-           ROUND(SUM(b.best)::numeric, 2)::float AS "total",
-           ROUND(MAX(b.best)::numeric, 2)::float AS "best"
-    FROM best b
-    JOIN ${students} s ON s.id = b.student_id
-    GROUP BY s.id, s.full_name, s.class_name
-    ORDER BY "total" DESC, "best" DESC, MIN(s.created_at) ASC
+           COUNT(*)::int AS "attempts",
+           SUM(ROUND(result.score::numeric, 2))::float AS "total"
+    FROM ${scores} result
+    JOIN ${students} s ON s.id = result.student_id
+    GROUP BY s.id, s.full_name, s.class_name, s.created_at
+    ORDER BY "attempts" DESC, "total" DESC, s.created_at ASC, s.id ASC
     LIMIT 40
   `);
   return ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as unknown[];
@@ -89,11 +84,11 @@ export default async (req: Request) => {
       const body = await readJson(req);
       const studentId = Number(body.studentId);
       const activity = clean(body.activity, 40);
-      const score = Number(body.score);
+      const score = body.score;
       if (!Number.isInteger(studentId) || studentId <= 0 || !ACTIVITIES.has(activity)) {
         return json({ error: "Dữ liệu không hợp lệ." }, 400);
       }
-      if (!Number.isFinite(score) || score < 0 || score > 10) {
+      if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 10) {
         return json({ error: "Điểm không hợp lệ." }, 400);
       }
       const [exists] = await db.select({ id: students.id }).from(students).where(eq(students.id, studentId));

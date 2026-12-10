@@ -76,6 +76,18 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 @media(max-width:500px){.viewer-bar .full{display:none}}
 @media(min-width:501px){.viewer-bar .short{display:none}}
 @media(max-width:380px){.counters{grid-template-columns:1fr}}
+.hero{background:radial-gradient(ellipse at 93% 18%,#6241b8bb,transparent 51%),linear-gradient(122deg,#101e43,#153c98 67%,#34246e);border:1px solid #93c5fd80;box-shadow:0 8px 32px #2563eb35}
+.hero::before,.hero::after{pointer-events:none;border-color:#91e9ff76;box-shadow:0 0 26px #67e8f959,inset 0 0 24px #67e8f93d}
+.hero::after{border-color:#e1bdff9c;box-shadow:0 0 24px #c084fc70,inset 0 0 20px #c084fc36}
+.hero h1{text-shadow:0 0 22px #67e8f96b}.topline .pill{border-color:#9eeeffa6;box-shadow:0 0 14px #67e8f94d}
+.grade:focus-visible,.refresh:focus-visible{outline:2px solid #6d28d9;outline-offset:3px}
+.grade:hover,.grade:focus-visible{box-shadow:0 0 0 1px #38bdf86b,0 8px 25px #2563eb25}
+.honor{border-color:#c4b5fd;box-shadow:0 0 22px #8b5cf61c,var(--shadow)}
+.honor-head h2::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border-radius:50%;background:#7c3aed;box-shadow:0 0 10px #a855f7}
+.honor-head p{max-width:72ch;line-height:1.55}.honor-rules{max-width:72ch;margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55}.honor-rules summary{width:fit-content;cursor:pointer;color:#5b21b6;font-weight:750}.honor-rules p{margin-top:4px}
+.board table{min-width:600px}.board .fastest,.board .points{white-space:nowrap}.board .points{color:#5b21b6}
+@keyframes neon-pulse{0%,100%{opacity:1}45%,62%{opacity:.55}}
+@media(prefers-reduced-motion:no-preference){.hero::before,.hero::after,.honor-head h2::after{animation:neon-pulse 2.2s ease-in-out 2}.hero::after{animation-delay:.3s}}
 </style>
 </head>
 <body>
@@ -112,12 +124,12 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
  <div class="notice" id="notice">Đang xem nội dung ôn tập của Tin học lớp 6. Hãy chọn KTTX hoặc Cuối kì 1.</div>
 </section>
 <section class="honor" id="honor" aria-labelledby="honorTitle">
- <div class="honor-head"><div><h2 id="honorTitle">🏅 VINH DANH</h2><p>TOP 40 theo điểm trung bình (tổng điểm ÷ số lượt nộp có điểm). Nếu bằng điểm trung bình, ưu tiên số lượt nộp nhiều hơn, sau đó xét tổng điểm. Mỗi lần làm lại có điểm vẫn được tính.</p></div><button class="refresh" id="refreshHonor" type="button">↻ Cập nhật</button></div>
+ <div class="honor-head"><div><h2 id="honorTitle">🏅 VINH DANH</h2><p>TOP 40 theo điểm tích lũy. Chỉ lượt đạt <strong>trên 60%</strong> (hơn 6/10) mới được tính. Điểm tích lũy không có giới hạn.</p><details class="honor-rules"><summary>Cách tính điểm</summary><p>Mỗi lượt đạt được 10 điểm hoàn thành + 3 × tỉ lệ điểm đạt được (tối đa 3 điểm chính xác). Ví dụ, 8/10 nhận 12,4 điểm trước khi tính thưởng tốc độ.</p><p>Mỗi nhiệm vụ chỉ thưởng theo lượt đạt nhanh nhất: 5 × 60 ÷ (60 + số giây làm bài). Nếu lập kỷ lục mới, phần thưởng tăng theo. Bài cũ chưa ghi thời gian không có thưởng tốc độ. Nếu bằng tổng điểm, ưu tiên người có nhiều lượt hoàn thành hơn.</p></details></div><button class="refresh" id="refreshHonor" type="button">↻ Cập nhật</button></div>
  <div class="counters">
   <div class="counter"><span class="ico">👀</span><div><b id="visitCount">–</b><span>Lượt truy cập</span></div></div>
   <div class="counter"><span class="ico">🧑‍🎓</span><div><b id="participantCount">–</b><span>Học sinh tham gia</span></div></div>
  </div>
- <div class="board"><table><thead><tr><th>HẠNG</th><th>HỌ VÀ TÊN</th><th>LỚP</th><th class="num">LƯỢT NỘP</th><th class="num">ĐIỂM TRUNG BÌNH</th></tr></thead><tbody id="honorBody"><tr><td class="empty" colspan="5">Đang tải bảng vinh danh…</td></tr></tbody></table></div>
+ <div class="board" role="region" aria-labelledby="honorTitle" tabindex="0"><table><thead><tr><th>HẠNG</th><th>HỌ VÀ TÊN</th><th>LỚP</th><th class="num">LƯỢT HOÀN THÀNH</th><th class="num">NHANH NHẤT</th><th class="num">ĐIỂM TÍCH LŨY</th></tr></thead><tbody id="honorBody"><tr><td class="empty" colspan="6">Đang tải bảng vinh danh…</td></tr></tbody></table></div>
 </section>
 <footer class="footer"><span>© TIN HỌC – KHỐI THCS</span><span>Thiết kế dạng cổng truy cập • Hỗ trợ offline và online</span></footer>
 </div>
@@ -228,7 +240,11 @@ function openEmbeddedQuest(lesson){
  questFrame.removeAttribute('src');
  const bytes=Uint8Array.from(atob(embeddedPages[lesson]),c=>c.charCodeAt(0));
  const page=new TextDecoder('utf-8').decode(bytes);
- questFrame.srcdoc=page;
+ questFrame.srcdoc=lesson==='3'
+  ?page.replace('function go(i){','let honorStartedAt;function go(i){if(current===-1)honorStartedAt=performance.now();')
+   .replace('score:s/10}', 'score:s/10,durationMs:Math.max(1,Math.round(performance.now()-honorStartedAt))}')
+  :page.replace('function start(){','let honorStartedAt;function start(){honorStartedAt=performance.now();')
+   .replace("activity:'tin6-bai4',score}","activity:'tin6-bai4',score,durationMs:Math.max(1,Math.round(performance.now()-honorStartedAt))}");
  showQuestViewer(lesson==='3'?'DIGITAL QUEST • BÀI 3. THÔNG TIN TRONG MÁY TÍNH':'DIGITAL QUEST • BÀI 4. MẠNG MÁY TÍNH');
 }
 function showQuestViewer(title){
@@ -278,12 +294,14 @@ questFrame.addEventListener('load',injectFrame);
 const scoreActivities={
  bai3:['tin6-bai3'],bai4:['tin6-bai4'],final6:['tin6-cuoi-ki-1-de1','tin6-cuoi-ki-1-de2'],
  chuong4:['tin7-chuong4'],bangtinh:['tin7-bang-tinh'],
- final7:['tin7-cuoi-ki-1'],final8:['tin8-cuoi-ki-1'],final9:['tin9-cuoi-ki-1']
+ final7:['tin7-cuoi-ki-1','tin7-cuoi-ki-1-de1','tin7-cuoi-ki-1-de2','tin7-cuoi-ki-1-de3'],
+ final8:['tin8-cuoi-ki-1','tin8-cuoi-ki-1-de1','tin8-cuoi-ki-1-de2','tin8-cuoi-ki-1-de3'],
+ final9:['tin9-cuoi-ki-1','tin9-cuoi-ki-1-de1','tin9-cuoi-ki-1-de2','tin9-cuoi-ki-1-de3']
 };
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==questFrame.contentWindow)return;
  const d=e.data;
- if(d?.type==='ics-score'&&scoreActivities[frameKind]?.includes(d.activity))submitScore(d.activity,d.score);
+ if(d?.type==='ics-score'&&scoreActivities[frameKind]?.includes(d.activity))submitScore(d.activity,d.score,d.durationMs);
 });
 
 /* ===== Student sign-in ===== */
@@ -333,7 +351,7 @@ document.getElementById('changeStudent').onclick=()=>{document.getElementById('s
 /* ===== Scores & honor board ===== */
 let toastTimer;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3800)}
-async function submitScore(activity,score){
+async function submitScore(activity,score,durationMs){
  if(!Number.isFinite(score)||score<0||score>10||!student)return;
  const currentStudent=student;
  try{
@@ -342,13 +360,21 @@ async function submitScore(activity,score){
    currentStudent.studentId=(await api('/api/checkin',{fullName,className})).studentId;
    if(student===currentStudent)sessionStorage.setItem(STUDENT_KEY,JSON.stringify(currentStudent));
   }
-  await api('/api/score',{studentId:currentStudent.studentId,activity,score});
-  toast('🏅 Đã ghi lượt nộp với điểm '+score.toFixed(2)+'/10 vào bảng VINH DANH!');
-  loadHonor();
+  const result=await api('/api/score',{studentId:currentStudent.studentId,activity,score,durationMs});
+  if(result.completed){
+   toast('🏅 Đã tính lượt hoàn thành và cập nhật điểm tích lũy!');
+   loadHonor();
+  }else toast('Đã lưu bài. Cần đạt trên 6/10 để được tính lượt hoàn thành.');
  }
  catch(e){toast('Chưa ghi được điểm: '+e.message)}
 }
 const fmt=n=>Number(n||0).toLocaleString('vi-VN');
+const pointsFmt=new Intl.NumberFormat('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function formatDuration(ms){
+ if(ms==null)return '—';
+ const seconds=Math.ceil(ms/1000),minutes=Math.floor(seconds/60);
+ return minutes?`${minutes} phút ${seconds%60} giây`:`${seconds} giây`;
+}
 const escHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function loadHonor(){
  const body=document.getElementById('honorBody');
@@ -356,14 +382,14 @@ async function loadHonor(){
   const d=await api('/api/honor');
   document.getElementById('visitCount').textContent=fmt(d.visits);
   document.getElementById('participantCount').textContent=fmt(d.participants);
-  if(!d.top||!d.top.length){body.innerHTML='<tr><td class="empty" colspan="5">Chưa có bài nộp nào. Hãy là người đầu tiên được vinh danh! 🌟</td></tr>';return}
+  if(!d.top||!d.top.length){body.innerHTML='<tr><td class="empty" colspan="6">Chưa có lượt đạt trên 60%. Hãy là người đầu tiên được vinh danh! 🌟</td></tr>';return}
   const medal=['🥇','🥈','🥉'];
   body.innerHTML=d.top.map((r,i)=>{
    const me=student&&r.fullName.toLowerCase()===student.fullName.toLowerCase()&&r.className===student.className;
-   return `<tr class="${me?'me':''}"><td class="rank">${medal[i]||i+1}</td><td>${escHtml(r.fullName)}</td><td>${escHtml(r.className)}</td><td class="num">${fmt(r.attempts)}</td><td class="num">${Number(r.average).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr>`;
+   return `<tr class="${me?'me':''}"><td class="rank">${medal[i]||i+1}</td><td>${escHtml(r.fullName)}</td><td>${escHtml(r.className)}</td><td class="num">${fmt(r.attempts)}</td><td class="num fastest">${formatDuration(r.fastestMs)}</td><td class="num points">${pointsFmt.format(r.total)}</td></tr>`;
   }).join('');
  }catch(e){
-  body.innerHTML='<tr><td class="empty" colspan="5">Không tải được bảng vinh danh. Vui lòng thử lại sau.</td></tr>';
+  body.innerHTML='<tr><td class="empty" colspan="6">Không tải được bảng vinh danh. Vui lòng thử lại sau.</td></tr>';
  }
 }
 document.getElementById('refreshHonor').onclick=loadHonor;

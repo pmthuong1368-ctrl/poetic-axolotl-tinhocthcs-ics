@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Tin học 9</title>
+<meta name="claude:search" content="Website ôn tập Tin học lớp 9 cuối học kì I gồm bốn phần: trắc nghiệm 3 đề, đúng sai, tự luận điền khuyết từ khóa có màn hình mô phỏng tình huống, và minitest 30 phút có đồng hồ đếm ngược. Học sinh chọn phần, làm lại câu sai có gợi ý, nộp bài rồi xem đáp án. Giao diện như vở ô ly với bốn nút màu lớn. Cũng có thể gọi là trang luyện đề Tin 9.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: vở ô ly (graph-paper notebook). Ink-blue text on squared paper, four sticker-style buttons, one per part. */
+:root{
+  --paper:#fbf8ef; --grid:#dfe6ef; --ink:#14213d; --muted:#5b6578; --card:#ffffff; --line:#14213d;
+  --c1:#2f6bff; --c2:#ff7a1a; --c3:#10a36f; --c4:#e5384f;
+  --c1s:#e3ecff; --c2s:#ffeede; --c3s:#dcf6ec; --c4s:#fde3e7;
+  --ok:#0e9f6e; --bad:#d6243c; --okbg:#d9f5e8; --badbg:#fde2e6; --hl:#ffe14d;
+  --fd:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif; --fb:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1626; --grid:#1a2338; --ink:#eef2fb; --muted:#9aa6bf; --card:#17203a; --line:#eef2fb;
+  --c1:#6c97ff; --c2:#ff9a4d; --c3:#3ccf9a; --c4:#ff6b80;
+  --c1s:#1b2a52; --c2s:#40281a; --c3s:#12372c; --c4s:#431c27;
+  --ok:#3ccf9a; --bad:#ff6b80; --okbg:#12372c; --badbg:#431c27; --hl:#ffe14d; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --grid:#1a2338; --ink:#eef2fb; --muted:#9aa6bf; --card:#17203a; --line:#eef2fb;
+  --c1:#6c97ff; --c2:#ff9a4d; --c3:#3ccf9a; --c4:#ff6b80;
+  --c1s:#1b2a52; --c2s:#40281a; --c3s:#12372c; --c4s:#431c27;
+  --ok:#3ccf9a; --bad:#ff6b80; --okbg:#12372c; --badbg:#431c27; --hl:#ffe14d; color-scheme:dark;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fb);font-size:16px;line-height:1.55;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100%}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2.5px solid var(--line)}
+.top-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--fd);font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0}
+.brand b{background:var(--hl);color:#14213d;padding:0 8px;border-radius:6px}
+.tabs{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.tab{border:2.5px solid var(--line);background:var(--card);border-radius:12px;padding:5px 12px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.tab:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.tab[aria-current="page"]{color:#fff}
+.tab.t1[aria-current="page"]{background:var(--c1)}.tab.t2[aria-current="page"]{background:var(--c2)}.tab.t3[aria-current="page"]{background:var(--c3)}.tab.t4[aria-current="page"]{background:var(--c4)}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:4px 4px 0 var(--line);transition:transform .08s,box-shadow .08s;min-height:44px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn.main{background:var(--acc,var(--c1));color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--line)}
+.btn.ghost{box-shadow:none;border-width:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.chip{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;background:var(--card)}
+.crumb{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.pagehead{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.pagehead .num{width:56px;height:56px;border:2.5px solid var(--line);border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:28px;box-shadow:4px 4px 0 var(--line);flex:none}
+.pagehead h2{font-size:30px}
+.pagehead p{margin:2px 0 0;color:var(--muted)}
+</style>
+<header class="top"><div class="top-in">
+  <button class="brand" id="brand" aria-label="Về trang chủ"><b>Tin 9</b> Ôn tập cuối kì I</button>
+  <nav class="tabs" aria-label="Chọn phần ôn tập">
+    <button class="tab t1" data-go="tracnghiem">Trắc nghiệm</button>
+    <button class="tab t2" data-go="dungsai">Đúng – Sai</button>
+    <button class="tab t3" data-go="tuluan">Tự luận</button>
+    <button class="tab t4" data-go="minitest">Minitest</button>
+  </nav>
+</div></header>
+<main id="app"></main>
+
+<style>
+.hero{margin:10px 0 26px}
+.hero h1{font-size:clamp(34px,7vw,60px);font-weight:800}
+.hero h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+.hero p{max-width:60ch;margin:10px 0 0;color:var(--muted);font-size:17px}
+.scope{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:640px){.big{grid-template-columns:1fr}}
+.bigcard{--acc:var(--c1);text-align:left;border:3px solid var(--line);border-radius:22px;background:var(--card);padding:18px 18px 16px;box-shadow:7px 7px 0 var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .1s,box-shadow .1s;position:relative;overflow:hidden}
+.bigcard:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--line)}
+.bigcard:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--line)}
+.bigcard .n{width:46px;height:46px;border-radius:14px;border:2.5px solid var(--line);background:var(--acc);color:#fff;font-family:var(--fd);font-size:26px;font-weight:800;display:grid;place-items:center}
+.bigcard h3{font-size:26px}
+.bigcard p{margin:0;color:var(--muted);font-size:15px}
+.bigcard .go{margin-top:6px;font-weight:700;color:var(--acc);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bigcard .best{font-size:13px;background:var(--soft);border-radius:8px;padding:2px 8px;color:var(--ink);font-weight:600}
+.bigcard.a1{--acc:var(--c1);--soft:var(--c1s)}.bigcard.a2{--acc:var(--c2);--soft:var(--c2s)}.bigcard.a3{--acc:var(--c3);--soft:var(--c3s)}.bigcard.a4{--acc:var(--c4);--soft:var(--c4s)}
+.how{margin-top:28px;border:2.5px dashed var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.how h3{font-size:20px;margin-bottom:6px}
+.how ul{margin:0;padding-left:20px}
+.how li{margin:2px 0}
+</style>
+<style>
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pick{border:3px solid var(--line);border-radius:18px;background:var(--card);padding:16px;text-align:left;box-shadow:5px 5px 0 var(--line);display:flex;flex-direction:column;gap:4px;transition:transform .1s,box-shadow .1s}
+.pick:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+.pick .big-n{font-family:var(--fd);font-size:40px;font-weight:800;color:var(--acc);line-height:1}
+.pick small{color:var(--muted)}
+.pick .best{font-size:13px;font-weight:600;background:var(--soft);padding:2px 8px;border-radius:8px;align-self:flex-start;margin-top:4px}
+.qbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.qdot{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;padding:0;display:grid;place-items:center}
+.qdot.cur{outline:3px solid var(--acc);outline-offset:1px}
+.qdot.done{background:var(--okbg)}
+.qdot.redo{background:var(--badbg)}
+.prog{height:12px;border:2px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.qcard{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:18px;box-shadow:6px 6px 0 var(--line)}
+.qno{font-family:var(--fd);font-weight:800;color:var(--acc);font-size:15px;letter-spacing:.02em}
+.qtext{font-size:18px;font-weight:600;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;min-height:48px;transition:transform .08s,background .1s}
+.opt:hover:not([disabled]){transform:translateX(3px);background:var(--soft)}
+.opt .L{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;background:var(--soft)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.sel{background:var(--soft);border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:2.5px solid var(--line);font-weight:500}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.hint{background:var(--hl);color:#14213d;border-color:#14213d}
+.fb b{font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.a1x{--acc:var(--c1);--soft:var(--c1s)}.a2x{--acc:var(--c2);--soft:var(--c2s)}.a3x{--acc:var(--c3);--soft:var(--c3s)}.a4x{--acc:var(--c4);--soft:var(--c4s)}
+.result{text-align:center;border:3px solid var(--line);border-radius:22px;background:var(--card);padding:26px 18px;box-shadow:7px 7px 0 var(--line)}
+.result .score{font-family:var(--fd);font-size:72px;font-weight:800;color:var(--acc);line-height:1}
+.result .score small{font-size:28px;color:var(--muted)}
+.rlist{text-align:left;margin:18px auto 0;max-width:640px;display:grid;gap:8px}
+.rlist div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
+</style>
+<style>
+.stm{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;border:2.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+@media(max-width:560px){.stm{grid-template-columns:1fr}}
+.stm .lab{font-weight:700;color:var(--acc);margin-right:6px}
+.stm.okk{background:var(--okbg);border-color:var(--ok)}
+.stm.nok{background:var(--badbg);border-color:var(--bad)}
+.tfb{display:flex;gap:8px}
+.tfb button{border:2.5px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;font-weight:700;min-width:84px;min-height:42px}
+.tfb button.sel.d{background:var(--c3);color:#fff;border-color:var(--line)}
+.tfb button.sel.s{background:var(--c4);color:#fff;border-color:var(--line)}
+.tfb button[disabled]{cursor:default}
+.stm .why{grid-column:1/-1;font-size:14px;margin:0}
+.stm .why.h{background:var(--hl);color:#14213d;border-radius:8px;padding:4px 8px;font-weight:500}
+.stm .why.g{color:var(--ok);font-weight:600}
+.stem{font-weight:600;font-size:17px;margin:4px 0 12px}
+</style>
+<style>
+.esgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.esbtn{border:3px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;text-align:left;box-shadow:4px 4px 0 var(--line);display:flex;gap:10px;align-items:center;transition:transform .1s}
+.esbtn:hover{transform:translate(-2px,-2px)}
+.esbtn .k{width:36px;height:36px;border-radius:11px;border:2px solid var(--line);display:grid;place-items:center;background:var(--soft);font-family:var(--fd);font-weight:800;flex:none}
+.esbtn.done .k{background:var(--c3);color:#fff}
+.esbtn span{font-weight:600;line-height:1.25}
+.esq{border:3px solid var(--line);border-radius:20px;background:var(--card);padding:16px 18px;box-shadow:6px 6px 0 var(--line);margin-bottom:16px}
+.esq p{margin:6px 0 0;white-space:pre-line}
+.scene{margin:0 0 16px}
+.scene .cap{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.dev{border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);max-width:620px;box-shadow:5px 5px 0 var(--line)}
+.dev .bar{display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--paper);padding:7px 12px;font-size:13px;font-weight:600}
+.dev .bar i{width:10px;height:10px;border-radius:50%;background:var(--paper);opacity:.7;flex:none}
+.dev .bar span{margin-left:6px}
+.dev .body{padding:14px}
+.msg{max-width:84%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:15px;border:2px solid var(--line);background:var(--paper)}
+.msg.me{margin-left:auto;background:var(--c1s)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:2.5px solid var(--line);border-radius:14px;padding:10px;background:var(--paper)}
+.tile .ic{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:800;margin-bottom:6px;font-family:var(--fd)}
+.tile b{display:block;line-height:1.2}
+.tile small{color:var(--muted)}
+.post .who{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:8px}
+.post .av{width:34px;height:34px;border-radius:50%;background:var(--muted);border:2px solid var(--line)}
+.post .txt{font-weight:700;color:var(--bad);font-size:16px}
+.post .st{margin-top:8px;font-size:13px;color:var(--muted)}
+.bars .r{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .tr{height:16px;border:2px solid var(--line);border-radius:99px;background:var(--paper);overflow:hidden}
+.bars .tr i{display:block;height:100%}
+.slide16{aspect-ratio:16/9;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.slide16 h4{margin:0;font-family:var(--fd);font-size:20px}
+.slide16 .imgs{display:flex;gap:10px;flex:1}
+.slide16 .imgs div{flex:1;border:2px dashed var(--muted);border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.slide16 .ft{font-size:12px;color:var(--bad);font-weight:700}
+.simv{display:grid;gap:8px}
+.simv input[type=range]{width:100%;accent-color:var(--c3)}
+.simv .read{font-weight:600;font-size:14px}
+.ans{border:3px solid var(--acc);border-radius:20px;background:var(--card);padding:16px 18px;box-shadow:6px 6px 0 var(--acc)}
+.ans h4{margin:0 0 8px;font-family:var(--fd);font-size:18px}
+.sent{line-height:2.4;font-size:17px;white-space:pre-line}
+.blank{font:inherit;font-weight:600;color:#14213d;background:#ffe14d;border:0;border-bottom:3px solid var(--ink);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 3px;text-align:center;min-width:5ch;max-width:100%}
+.blank::placeholder{color:#14213d;opacity:.55}
+.blank:focus{outline:3px solid var(--c1);outline-offset:1px}
+.blank.ok{background:var(--okbg);border-bottom-color:var(--ok);color:var(--ink)}
+.blank.no{background:var(--badbg);border-bottom-color:var(--bad);color:var(--ink)}
+.model{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);white-space:pre-line}
+.model u{text-decoration:none;font-weight:700;background:var(--okbg);padding:0 4px;border-radius:4px}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+</style>
+<style>
+.intro{border:3px solid var(--line);border-radius:22px;background:var(--card);padding:20px;box-shadow:7px 7px 0 var(--line);max-width:680px}
+.intro ul{padding-left:20px;margin:8px 0 16px}
+.timer{position:sticky;top:58px;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:3px solid var(--line);border-radius:16px;background:var(--c4);color:#fff;padding:8px 14px;margin-bottom:16px;box-shadow:4px 4px 0 var(--line)}
+.timer .t{font-family:var(--fd);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.timer.low{background:#b3122c;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:4px 4px 0 var(--line),0 0 0 6px rgba(229,56,79,.35)}}
+.timer .btn{box-shadow:3px 3px 0 var(--line);color:var(--ink)}
+.sec{font-family:var(--fd);font-size:22px;margin:22px 0 10px;display:flex;gap:10px;align-items:center}
+.sec span{font-size:14px;font-family:var(--fb);font-weight:600;color:var(--muted)}
+.mq{border:2.5px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin-bottom:14px}
+.mq.ok{border-color:var(--ok);background:var(--okbg)}
+.mq.no{border-color:var(--bad);background:var(--badbg)}
+.mq .opt{margin-bottom:8px;background:var(--card)}
+.rev{font-size:14px;margin-top:8px;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.6);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .box{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:7px 7px 0 var(--line)}
+.modal h3{font-size:24px;margin-bottom:6px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:16px auto 0}
+.parts div{border:2.5px solid var(--line);border-radius:14px;padding:8px;background:var(--paper)}
+.parts b{display:block;font-family:var(--fd);font-size:22px}
+.parts small{color:var(--muted)}
+</style>
+
+<style>
+.kw{display:inline-flex;align-items:center;border:2.5px solid var(--line);border-radius:12px;background:#ffe14d;color:#14213d;padding:5px 12px;font-weight:700;font-size:15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:2px 2px 0 var(--line);min-height:38px;line-height:1.25}
+.kw.sel{outline:3px solid var(--c1);outline-offset:2px}
+.kw.used{opacity:.35}
+.kw.dragging{opacity:.3}
+.kw.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:5px 5px 0 var(--line)}
+.kw.ok{background:var(--okbg);color:var(--ink);border-color:var(--ok);cursor:default}
+.kw.bad{background:var(--badbg);color:var(--ink);border-color:var(--bad)}
+.kw.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;border:2.5px dashed var(--line);border-radius:14px;padding:10px;background:var(--paper);margin-top:10px}
+.bank-l{font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
+.tgts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tgt{border:2.5px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.tgt .tl{padding:6px 10px;font-weight:700;background:var(--soft,var(--c3s));border-bottom:2.5px solid var(--line);font-size:14px}
+.tgt .drop{min-height:56px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.drop.over{background:var(--c1s);outline:3px dashed var(--c1);outline-offset:-4px}
+.task{margin-bottom:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:2px solid var(--line);border-radius:99px;padding:0 8px;margin-left:6px;background:var(--soft,var(--c3s));vertical-align:middle}
+.cdh{font-family:var(--fd);font-size:20px;margin:22px 0 10px}
+.cdh:first-of-type{margin-top:0}
+</style>
+
+<script>
+"use strict";
+const D = {"mcq": [[{"q": "Trong lĩnh vực y tế, máy tính giúp ích như thế nào?", "o": ["Lưu trữ hồ sơ bệnh án và hỗ trợ chẩn đoán qua hình ảnh.", "Thay thế hoàn toàn bác sĩ trong mọi ca bệnh.", "Chỉ dùng để chơi trò chơi trong bệnh viện.", "Không có vai trò gì trong y tế."], "h": "Nghĩ đến hồ sơ bệnh án và ảnh chụp chiếu: máy tính hỗ trợ bác sĩ, không thay bác sĩ."}, {"q": "Máy tính hỗ trợ hoạt động học tập của học sinh thông qua việc nào sau đây?", "o": ["Học trực tuyến và tra cứu tài liệu trên Internet.", "Ghi nhớ bài học thay cho học sinh.", "Tự làm bài kiểm tra thay học sinh.", "Thay thế toàn bộ vai trò của giáo viên."], "h": "Học qua mạng và tìm tài liệu trên Internet là hai việc máy tính giúp học sinh."}, {"q": "Thông tin có tính chính xác là thông tin như thế nào?", "o": ["Phản ánh đúng sự thật, có thể kiểm chứng được.", "Được nhiều người chia sẻ nhất.", "Có hình ảnh đẹp, trình bày bắt mắt.", "Được đăng tải trên nhiều trang web."], "h": "Chính xác nghĩa là đúng sự thật và có thể kiểm tra lại."}, {"q": "Em cần biết thông tin chính thức về lịch thi học kì. Nguồn nào sau đây đáng tin cậy nhất?", "o": ["Thông báo trên cổng thông tin hoặc trang web chính thức của nhà trường.", "Tin nhắn truyền miệng của một bạn trong nhóm chat.", "Bài đăng ẩn danh trên mạng xã hội.", "Video trên mạng không rõ người đăng."], "h": "Chọn nguồn do chính nhà trường công bố."}, {"q": "Em đọc một bài viết không ghi tên tác giả, không ghi ngày đăng và không có nguồn trích dẫn. Em nên làm gì?", "o": ["Đối chiếu, kiểm chứng với các nguồn đáng tin cậy khác trước khi sử dụng.", "Tin ngay vì bài viết được trình bày rất dài.", "Chia sẻ ngay cho bạn bè để mọi người cùng biết.", "Sao chép lại và coi như của mình."], "h": "Thiếu tên tác giả, ngày đăng và nguồn thì phải so sánh với nơi khác trước khi dùng."}, {"q": "Hành vi nào sau đây thể hiện sự tôn trọng bản quyền khi sử dụng hình ảnh trên Internet?", "o": ["Ghi rõ nguồn hoặc tác giả khi sử dụng hình ảnh của người khác.", "Tải hình ảnh về và ghi tên mình là tác giả.", "Cắt bỏ tên tác giả trên hình ảnh trước khi sử dụng.", "Bán lại hình ảnh của người khác khi chưa được phép."], "h": "Tôn trọng bản quyền là nói rõ hình ảnh của ai, lấy từ đâu."}, {"q": "Một người lạ nhắn tin cho em: \"Bạn đã trúng thưởng, hãy gửi mật khẩu tài khoản để nhận quà\". Em nên làm gì?", "o": ["Không cung cấp thông tin, chặn người gửi và báo cho người lớn.", "Gửi mật khẩu để nhận quà.", "Chuyển tin nhắn cho nhiều bạn để cùng nhận quà.", "Trả lời và hỏi thêm cách nhận quà."], "h": "Mật khẩu là bí mật, không đưa cho người lạ. Hãy chặn và nhờ người lớn."}, {"q": "Hành vi nào sau đây là bắt nạt qua mạng?", "o": ["Lập nhóm trò chuyện để chế giễu, nói xấu một bạn cùng lớp.", "Nhắn tin hỏi bài bạn cùng lớp.", "Gửi lời chúc mừng sinh nhật bạn trên mạng xã hội.", "Chia sẻ tài liệu ôn tập cho cả lớp."], "h": "Bắt nạt qua mạng là cùng nhau chế giễu, nói xấu một người."}, {"q": "Việc sử dụng thiết bị số quá nhiều, quá lâu có thể gây ảnh hưởng tiêu cực nào đến sức khỏe?", "o": ["Mỏi mắt, giảm thị lực, ít vận động.", "Tăng chiều cao nhanh hơn.", "Cải thiện giấc ngủ.", "Giúp mắt tinh hơn."], "h": "Nhìn màn hình lâu ảnh hưởng đến mắt và cơ thể ít vận động."}, {"q": "Ưu điểm nổi bật của phần mềm mô phỏng khi nghiên cứu các hiện tượng nguy hiểm hoặc tốn kém là gì?", "o": ["Tiến hành thí nghiệm ảo an toàn, tiết kiệm chi phí.", "Luôn cho kết quả đúng tuyệt đối như thực tế.", "Không cần máy tính vẫn sử dụng được.", "Thay thế hoàn toàn mọi kiến thức lí thuyết."], "h": "Thí nghiệm ảo thì không nguy hiểm và không hao vật liệu."}, {"q": "Phần mềm nào sau đây KHÔNG phải là phần mềm mô phỏng?", "o": ["Microsoft Excel.", "PhET (mô phỏng vật lí, hóa học).", "Phần mềm mô phỏng buồng lái máy bay.", "Phần mềm mô phỏng chuyển động của các hành tinh."], "h": "Excel là phần mềm bảng tính. Ba lựa chọn còn lại đều tạo mô hình ảo."}, {"q": "Phi công tập luyện trên buồng lái mô phỏng trước khi lái máy bay thật. Việc này chủ yếu nhằm mục đích gì?", "o": ["Rèn luyện kĩ năng trong môi trường an toàn, giảm rủi ro và chi phí.", "Thay thế hoàn toàn việc học lái máy bay thật.", "Giúp phi công giải trí trong giờ nghỉ.", "Giúp máy bay bay nhanh hơn."], "h": "Tập trên buồng lái giả: an toàn, ít tốn kém, nhưng không thay hoàn toàn việc bay thật."}, {"q": "Hạn chế cần lưu ý khi sử dụng kết quả của phần mềm mô phỏng là gì?", "o": ["Kết quả phụ thuộc vào mô hình và dữ liệu nên có thể không hoàn toàn trùng với thực tế.", "Kết quả mô phỏng luôn đúng nên không cần kiểm tra.", "Mô phỏng không thể thay đổi các thông số.", "Mô phỏng chỉ dùng được một lần duy nhất."], "h": "Mô phỏng chạy theo mô hình nên có thể lệch so với thực tế."}, {"q": "Sơ đồ tư duy là công cụ trình bày ý tưởng theo cách nào?", "o": ["Từ chủ đề trung tâm tỏa ra các nhánh nội dung có liên quan.", "Liệt kê các ý theo thứ tự bảng chữ cái.", "Chỉ viết thành đoạn văn dài, liên tục.", "Chỉ gồm các con số và công thức."], "h": "Chủ đề ở giữa, các nhánh tỏa ra xung quanh."}, {"q": "Khi lập sơ đồ tư duy cho chủ đề \"Bảo vệ môi trường\", chủ đề chính nên được đặt ở đâu?", "o": ["Ở vị trí trung tâm của sơ đồ.", "Ở góc dưới bên phải của sơ đồ.", "Ở cuối của nhánh nhỏ nhất.", "Không cần ghi chủ đề chính."], "h": "Chủ đề chính nằm ở vị trí dễ thấy nhất của sơ đồ: ở giữa."}, {"q": "Để lưu trữ hoặc gửi sơ đồ tư duy đã hoàn thành cho thầy cô, em nên làm gì?", "o": ["Xuất sơ đồ thành tệp (ví dụ tệp ảnh hoặc PDF) rồi gửi đi.", "Chụp màn hình bằng điện thoại rồi xóa sơ đồ gốc.", "Không thể lưu trữ hay gửi sơ đồ tư duy.", "Viết lại toàn bộ sơ đồ ra giấy."], "h": "Xuất thành tệp ảnh hoặc PDF rồi gửi đi."}], [{"q": "Máy tính được sử dụng trong ngân hàng chủ yếu để làm gì?", "o": ["Xử lí giao dịch và quản lí tài khoản khách hàng nhanh, chính xác.", "Đếm tiền bằng cách ghi chép thủ công.", "Chỉ để trang trí quầy giao dịch.", "Thay khách hàng quyết định gửi hay rút tiền."], "h": "Ngân hàng: giao dịch và tài khoản khách hàng được xử lí nhanh, chính xác."}, {"q": "Ứng dụng nào sau đây thể hiện vai trò của máy tính trong lĩnh vực giao thông?", "o": ["Điều khiển đèn tín hiệu giao thông và bán vé tàu, xe điện tử.", "Đếm số xe qua đường bằng que tính.", "Viết thư tay gửi cho hành khách.", "Đo chiều dài con đường bằng thước dây."], "h": "Đèn tín hiệu và vé điện tử đều do máy tính điều khiển."}, {"q": "Khi tìm hiểu một vấn đề, vì sao nên tham khảo nhiều nguồn thông tin khác nhau?", "o": ["Để đối chiếu, đánh giá độ tin cậy và có cái nhìn đầy đủ hơn.", "Để có nhiều thông tin hơn mà không cần chọn lọc.", "Vì nguồn nào cũng giống nhau hoàn toàn.", "Để mất nhiều thời gian hơn."], "h": "Nhiều nguồn giúp so sánh, đối chiếu và kiểm tra độ tin cậy."}, {"q": "Thông tin nào sau đây có độ tin cậy thấp nhất?", "o": ["Tin được chia sẻ trên mạng xã hội, không rõ nguồn gốc, kèm lời kêu gọi \"chia sẻ gấp\".", "Thông báo đăng trên trang web của cơ quan nhà nước.", "Bài báo có ghi rõ tác giả và nguồn trích dẫn.", "Số liệu thống kê do cơ quan chuyên môn công bố."], "h": "Không rõ nguồn gốc cộng với lời kêu gọi “chia sẻ gấp” là dấu hiệu tin kém tin cậy."}, {"q": "Em cần biết lịch thi học kì năm nay nhưng chỉ tìm thấy lịch thi của năm trước. Thông tin này chưa đạt tiêu chí nào?", "o": ["Tính mới (kịp thời).", "Tính chính xác về số liệu in trên giấy.", "Tính thẩm mĩ của cách trình bày.", "Tính dài ngắn của văn bản."], "h": "Lịch của năm trước là thông tin đã cũ. Tiêu chí này liên quan đến thời gian."}, {"q": "Hành vi nào sau đây có thể bị xử phạt theo quy định của pháp luật?", "o": ["Đăng tải đoạn video xúc phạm danh dự, nhân phẩm của người khác.", "Đăng ảnh phong cảnh do chính mình chụp.", "Chia sẻ bài viết kiến thức đã ghi rõ nguồn.", "Nhắn tin hỏi thăm bạn bè."], "h": "Hành vi làm tổn hại danh dự, nhân phẩm người khác có thể bị xử phạt."}, {"q": "Việc gửi liên tục tin nhắn quảng cáo đến những người không yêu cầu được gọi là gì?", "o": ["Gửi tin nhắn rác, một hành vi thiếu văn hóa trong môi trường số.", "Chia sẻ thông tin hữu ích cho cộng đồng.", "Trao đổi thông tin hợp pháp giữa bạn bè.", "Hành vi bảo vệ quyền lợi người dùng."], "h": "Quảng cáo gửi tràn lan cho người không yêu cầu gọi là tin nhắn rác."}, {"q": "Khi nhận được một đường link lạ với nội dung \"Bạn đã trúng thưởng\", em nên làm gì?", "o": ["Không nhấp vào link và báo cho người lớn.", "Nhấp ngay vào link để nhận thưởng.", "Chuyển tiếp link cho tất cả bạn bè.", "Nhập thông tin cá nhân để xác nhận."], "h": "Link lạ báo trúng thưởng: không nhấp, nhờ người lớn xem."}, {"q": "Tác động tích cực của công nghệ số đối với việc học tập là gì?", "o": ["Tiếp cận nguồn tài liệu phong phú, học mọi lúc mọi nơi.", "Không còn cần học bài ở nhà.", "Giúp học sinh không cần suy nghĩ.", "Làm tăng thời gian ngồi một chỗ."], "h": "Công nghệ số giúp học ở bất kì đâu với nhiều tài liệu."}, {"q": "Phần mềm mô phỏng giúp học sinh quan sát các phản ứng hóa học nguy hiểm như thế nào?", "o": ["Quan sát ngay trên màn hình mà không tiếp xúc với hóa chất thật.", "Trực tiếp pha chế hóa chất ngoài đời thực.", "Đọc mô tả bằng chữ mà không có hình ảnh.", "Chỉ xem được kết quả sau khi làm thí nghiệm thật."], "h": "Màn hình giúp quan sát an toàn, không chạm vào hóa chất thật."}, {"q": "Điều cần lưu ý khi sử dụng kết quả từ phần mềm mô phỏng là gì?", "o": ["Cần đối chiếu với kiến thức và thực tế vì mô phỏng chỉ dựa trên mô hình đã đơn giản hóa.", "Mô phỏng luôn đúng tuyệt đối nên không cần kiểm tra.", "Mô phỏng không bao giờ có sai số.", "Chỉ cần tin kết quả đầu tiên của máy tính."], "h": "Mô phỏng chỉ là mô hình đơn giản nên phải đối chiếu với thực tế."}, {"q": "Ví dụ nào sau đây là việc sử dụng mô phỏng trong đào tạo?", "o": ["Phi công tập luyện trên buồng lái máy bay mô phỏng.", "Học sinh chép bài vào vở.", "Giáo viên viết bảng bằng phấn.", "Thợ máy lau chùi động cơ."], "h": "Đào tạo bằng thiết bị giả: phi công luyện tập trên buồng lái ảo."}, {"q": "Khi dùng phần mềm PhET để mô phỏng mạch điện, em có thể làm gì?", "o": ["Kéo thả pin, bóng đèn, dây dẫn để lắp mạch và quan sát kết quả.", "Chỉ đọc lí thuyết về mạch điện.", "Soạn văn bản về mạch điện.", "Lắp mạch bằng dây điện thật."], "h": "PhET cho kéo thả linh kiện như pin, bóng đèn ngay trên màn hình."}, {"q": "Sơ đồ tư duy có ưu điểm gì so với việc ghi chú bằng một danh sách liệt kê?", "o": ["Trình bày trực quan bằng nhánh, màu sắc, hình ảnh nên dễ nhớ, dễ hiểu.", "Bắt buộc phải ghi nhiều chữ hơn.", "Không thể chỉnh sửa sau khi tạo.", "Chỉ dùng được cho môn Tin học."], "h": "Sơ đồ có nhánh, màu sắc, hình ảnh nên nhìn là dễ nhớ."}, {"q": "Để cả nhóm cùng chỉnh sửa một sơ đồ tư duy trực tuyến cùng lúc, cần làm gì?", "o": ["Chia sẻ sơ đồ ở chế độ cho phép các thành viên chỉnh sửa.", "Gửi bản chụp màn hình cho các bạn.", "Chỉ cho phép một người truy cập duy nhất.", "In sơ đồ ra giấy để mọi người ghi thêm."], "h": "Muốn cùng sửa trực tuyến, người tạo phải cho phép quyền chỉnh sửa khi chia sẻ."}, {"q": "Việc chèn hình ảnh vào bài trình chiếu nhằm mục đích chính nào?", "o": ["Minh họa nội dung, làm bài trình bày trực quan và sinh động hơn.", "Làm tăng thời gian chuẩn bị bài.", "Thay thế hoàn toàn nội dung bằng chữ.", "Làm người nghe không tập trung."], "h": "Hình ảnh làm bài trình chiếu trực quan và sinh động."}], [{"q": "Máy tính có vai trò quan trọng nào trong nghiên cứu khoa học?", "o": ["Xử lí khối lượng dữ liệu lớn và tính toán nhanh, chính xác.", "Thay thế hoàn toàn nhà khoa học.", "Chỉ dùng để in tài liệu.", "Làm kết quả nghiên cứu luôn đúng."], "h": "Dữ liệu lớn và tính toán nhanh là thế mạnh của máy tính trong nghiên cứu."}, {"q": "Mua sắm trực tuyến và thanh toán điện tử thể hiện vai trò của máy tính trong lĩnh vực nào?", "o": ["Thương mại và dịch vụ.", "Chăn nuôi thủ công.", "Khai thác mỏ bằng sức người.", "Hội họa truyền thống."], "h": "Mua bán và thanh toán điện tử thuộc lĩnh vực thương mại."}, {"q": "Thông tin chính xác là thông tin như thế nào?", "o": ["Phản ánh đúng sự thật, có dẫn chứng hoặc số liệu có thể kiểm chứng.", "Có nhiều lượt thích nhất.", "Được viết bằng ngôn từ hoa mỹ.", "Do người nổi tiếng đăng tải mà không có căn cứ."], "h": "Chính xác là đúng sự thật, kiểm chứng được."}, {"q": "Em nhận được tin \"ngày mai cả trường nghỉ học vì bão\" từ một nhóm chat, người đăng không rõ danh tính. Việc đầu tiên em nên làm là gì?", "o": ["Kiểm tra thông báo chính thức của nhà trường hoặc hỏi giáo viên chủ nhiệm.", "Chia sẻ ngay cho cả lớp để mọi người biết.", "Mặc định tin là đúng và nghỉ học.", "Bỏ qua mọi thông báo của nhà trường."], "h": "Kiểm tra tại nguồn chính thức: nhà trường, giáo viên chủ nhiệm."}, {"q": "Một quảng cáo chỉ nêu ưu điểm của sản phẩm mà giấu đi các nhược điểm. Thông tin này chưa đáp ứng tiêu chí nào?", "o": ["Tính đầy đủ.", "Tính hấp dẫn về hình ảnh.", "Tính ngắn gọn.", "Tính phổ biến."], "h": "Chỉ nói ưu điểm là chưa nêu đủ mọi mặt."}, {"q": "Tải phim, nhạc có bản quyền từ các trang web lậu về sử dụng là hành vi gì?", "o": ["Vi phạm quyền sở hữu trí tuệ.", "Việc làm hợp pháp vì phim, nhạc đều miễn phí.", "Hành vi ủng hộ tác giả.", "Hành vi không liên quan đến pháp luật."], "h": "Trang lậu không trả quyền cho tác giả. Hãy nghĩ đến quyền sở hữu trí tuệ."}, {"q": "Hành động nào sau đây thể hiện văn hóa ứng xử tốt trên mạng?", "o": ["Bình luận lịch sự, tôn trọng ý kiến khác nhau.", "Dùng lời lẽ thô tục khi không đồng ý.", "Đăng ảnh người khác để chế giễu.", "Lan truyền tin đồn chưa kiểm chứng."], "h": "Lịch sự và tôn trọng người khác khi bình luận."}, {"q": "Tin giả lan truyền nhanh trên mạng xã hội có thể gây ra hậu quả nào?", "o": ["Gây hoang mang trong cộng đồng và thiệt hại cho cá nhân, tổ chức.", "Giúp mọi người hiểu đúng vấn đề.", "Không gây ảnh hưởng gì.", "Giúp tiết kiệm thời gian tìm kiếm."], "h": "Tin giả lan nhanh làm nhiều người lo lắng và thiệt hại."}, {"q": "Nghiện trò chơi điện tử có thể dẫn đến hậu quả nào?", "o": ["Giảm kết quả học tập, ảnh hưởng sức khỏe và các mối quan hệ.", "Tăng khả năng tập trung học bài.", "Làm quan hệ gia đình gắn bó hơn.", "Giúp ngủ ngon và đủ giấc."], "h": "Nghiện game ảnh hưởng nhiều mặt: học tập, sức khỏe, các mối quan hệ."}, {"q": "Kĩ sư dùng phần mềm mô phỏng sức chịu tải của một cây cầu trước khi xây dựng thật. Điều này giúp ích gì?", "o": ["Phát hiện sớm sai sót, giảm chi phí và rủi ro.", "Không cần tính toán thiết kế nữa.", "Cây cầu chắc chắn không bao giờ hỏng.", "Cầu được xây xong ngay lập tức."], "h": "Thử trên mô hình ảo để phát hiện sai sót sớm, giảm chi phí."}, {"q": "Vì sao nên thử nghiệm trên phần mềm mô phỏng trước khi thực hiện thí nghiệm thật?", "o": ["Vì có thể thử nhiều lần, phát hiện lỗi sớm mà không gây hư hại thiết bị thật.", "Vì mô phỏng luôn cho kết quả giống hệt thực tế trong mọi trường hợp.", "Vì thí nghiệm thật bị cấm.", "Vì mô phỏng không cần dữ liệu đầu vào."], "h": "Có thể thử nhiều lần, hỏng cũng không mất thiết bị thật."}, {"q": "Học sinh dùng phần mềm mô phỏng để quan sát sự lan truyền của sóng âm. Đây là ví dụ cho lợi ích nào của mô phỏng?", "o": ["Quan sát được hiện tượng khó thấy bằng mắt thường trong thực tế.", "Thay thế giờ học trên lớp.", "Bắt buộc phải mua thiết bị đắt tiền.", "Làm sóng âm trở nên to hơn."], "h": "Sóng âm khó thấy bằng mắt thường, mô phỏng giúp ta quan sát được."}, {"q": "Phát biểu nào sau đây về mô phỏng là đúng?", "o": ["Mô phỏng là dùng máy tính tạo mô hình để biểu diễn hoạt động của đối tượng thực.", "Mô phỏng là sao chép nguyên vẹn đối tượng thật.", "Mô phỏng chỉ có trong trò chơi điện tử.", "Mô phỏng không cần dữ liệu."], "h": "Mô phỏng là mô hình do máy tính tạo ra để biểu diễn đối tượng thật."}, {"q": "Khi lập sơ đồ tư duy cho chủ đề \"Ô nhiễm môi trường\", các nhánh chính phù hợp nhất là gì?", "o": ["Nguyên nhân – Hậu quả – Giải pháp.", "Tên các bạn trong lớp.", "Bảng điểm cuối học kì.", "Danh sách các trò chơi yêu thích."], "h": "Gốc rễ, hậu quả, rồi cách xử lí: ba nhánh quen thuộc."}, {"q": "Ưu điểm của phần mềm sơ đồ tư duy trực tuyến so với vẽ tay trên giấy là gì?", "o": ["Dễ chỉnh sửa, đính kèm được nhiều loại tệp và chia sẻ cho nhiều người cùng làm.", "Không thể sửa sau khi tạo xong.", "Chỉ dùng được bởi một người.", "Không cho phép chèn hình ảnh."], "h": "Sơ đồ trực tuyến sửa dễ, đính kèm được tệp và chia sẻ cho nhiều người."}, {"q": "Để minh họa nhánh \"Ô nhiễm không khí\" bằng một đoạn phóng sự ngắn, em nên đính kèm loại tệp nào?", "o": ["Tệp video.", "Tệp bảng tính.", "Phần mềm diệt vi-rút.", "Tệp chỉ chứa văn bản thuần."], "h": "Phóng sự là phim ngắn, có hình động và tiếng."}]], "tf": [[{"stem": "Về vai trò của máy tính trong đời sống, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Máy tính giúp tự động hóa nhiều công việc, nâng cao năng suất lao động.", "v": true, "h": "Tự động hóa dây chuyền là ứng dụng điển hình của máy tính."}, {"t": "Máy tính chỉ được sử dụng trong lĩnh vực giải trí.", "v": false, "h": "Máy tính có mặt ở sản xuất, y tế, giáo dục… không chỉ để giải trí."}, {"t": "Máy tính hỗ trợ quản lí, lưu trữ dữ liệu trong các cơ quan, doanh nghiệp.", "v": true, "h": "Cơ quan và doanh nghiệp dùng máy tính để quản lí dữ liệu."}, {"t": "Máy tính không thể hỗ trợ việc học tập từ xa.", "v": false, "h": "Học trực tuyến chính là học từ xa nhờ máy tính."}]}, {"stem": "Về đánh giá chất lượng thông tin, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Thông tin được nhiều người chia sẻ thì chắc chắn là đúng.", "v": false, "h": "Nhiều người chia sẻ chưa đảm bảo là đúng. Hãy kiểm chứng."}, {"t": "Khi cần biết tỉ giá ngoại tệ hôm nay, nên ưu tiên thông tin mới được cập nhật.", "v": true, "h": "Tỉ giá thay đổi mỗi ngày nên cần thông tin mới nhất."}, {"t": "Thông tin thiếu một phần quan trọng vẫn đủ để đưa ra quyết định đúng.", "v": false, "h": "Thiếu phần quan trọng dễ dẫn đến quyết định sai."}, {"t": "Thông tin có tác giả, cơ quan chịu trách nhiệm rõ ràng thường đáng tin cậy hơn.", "v": true, "h": "Nguồn có người chịu trách nhiệm rõ ràng thì đáng tin hơn."}]}, {"stem": "Về phần mềm mô phỏng và sơ đồ tư duy, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Phần mềm mô phỏng cho phép thay đổi các thông số để quan sát những kết quả khác nhau.", "v": true, "h": "Phần mềm mô phỏng cho chỉnh thông số rồi quan sát kết quả."}, {"t": "Sơ đồ tư duy giúp hệ thống hóa kiến thức bằng các nhánh nội dung.", "v": true, "h": "Các nhánh giúp sắp xếp kiến thức gọn gàng, dễ nhớ."}, {"t": "Mô phỏng thay thế hoàn toàn thí nghiệm thực tế trong mọi trường hợp.", "v": false, "h": "Mô phỏng hỗ trợ, nhưng không thay hoàn toàn thí nghiệm thật."}, {"t": "Không thể chia sẻ sơ đồ tư duy cho người khác cùng chỉnh sửa.", "v": false, "h": "Sơ đồ tư duy trực tuyến có thể chia sẻ để cùng chỉnh sửa."}]}], [{"stem": "Về trách nhiệm khi hoạt động trong môi trường số, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Chỉ cần sử dụng tài khoản ẩn danh thì đăng nội dung gì cũng không phải chịu trách nhiệm.", "v": false, "h": "Ẩn danh không xóa trách nhiệm: vẫn có thể bị xác định và xử lí."}, {"t": "Đăng ảnh của người khác lên mạng khi chưa được đồng ý có thể xâm phạm quyền riêng tư.", "v": true, "h": "Ảnh có hình người khác cần được họ đồng ý. Hãy nghĩ đến quyền riêng tư."}, {"t": "Lừa đảo qua mạng để chiếm đoạt tài sản có thể bị xử lí theo pháp luật.", "v": true, "h": "Chiếm đoạt tài sản là vi phạm pháp luật dù làm trên mạng."}, {"t": "Sử dụng phần mềm bẻ khóa (crack) là vi phạm quyền sở hữu trí tuệ.", "v": true, "h": "Crack là dùng phần mềm mà không trả quyền cho tác giả."}]}, {"stem": "Về tác động của công nghệ số, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Công nghệ số giúp học sinh học tập, trao đổi thuận tiện hơn.", "v": true, "h": "Công nghệ số giúp học và trao đổi dễ hơn."}, {"t": "Ngồi sử dụng thiết bị số liên tục nhiều giờ không ảnh hưởng đến sức khỏe.", "v": false, "h": "Ngồi lâu nhìn màn hình ảnh hưởng mắt, lưng, giấc ngủ."}, {"t": "Lạm dụng mạng xã hội có thể làm giảm thời gian giao tiếp trực tiếp với gia đình, bạn bè.", "v": true, "h": "Lạm dụng mạng xã hội làm ta ít trò chuyện trực tiếp hơn."}, {"t": "Mọi thông tin trên mạng đều đã được kiểm duyệt nên không cần kiểm chứng.", "v": false, "h": "Trên mạng có cả tin giả, luôn cần kiểm chứng."}]}, {"stem": "Một giáo viên dùng phần mềm mô phỏng mạch điện trong giờ học. Hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Phần mềm cho phép thực hiện thí nghiệm nhiều lần mà không tốn vật liệu.", "v": true, "h": "Thí nghiệm ảo thử lại bao nhiêu lần cũng không hao vật liệu."}, {"t": "Kết quả mô phỏng luôn đúng tuyệt đối vì máy tính không bao giờ sai.", "v": false, "h": "Máy tính chạy theo mô hình do người tạo, nên có thể lệch thực tế."}, {"t": "Phần mềm mô phỏng chỉ dùng được cho môn Vật lí.", "v": false, "h": "Mô phỏng dùng ở nhiều môn: hóa, sinh, thiên văn, hàng không…"}, {"t": "Cần hiểu kiến thức nền để diễn giải đúng kết quả mô phỏng.", "v": true, "h": "Không hiểu kiến thức nền thì khó giải thích kết quả."}]}], [{"stem": "Về sơ đồ tư duy khi làm dự án nhóm, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Chủ đề chính thường đặt ở trung tâm, các ý phụ tỏa ra thành các nhánh.", "v": true, "h": "Chủ đề chính ở giữa, ý phụ tỏa ra thành nhánh."}, {"t": "Có thể xuất sơ đồ thành tệp ảnh hoặc PDF để lưu trữ, in ấn.", "v": true, "h": "Sơ đồ có thể xuất thành tệp để lưu trữ và in."}, {"t": "Mỗi nhánh chỉ được ghi một từ duy nhất, không thể thêm ghi chú.", "v": false, "h": "Nhánh có thể thêm ghi chú và tệp đính kèm."}, {"t": "Muốn cộng tác bắt buộc các thành viên phải dùng chung một máy tính.", "v": false, "h": "Cộng tác trực tuyến: mỗi người dùng máy của mình."}]}, {"stem": "Về việc tìm kiếm thông tin, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Nên đối chiếu thông tin với nhiều nguồn chính thống trước khi sử dụng.", "v": true, "h": "Kiểm chứng bằng nhiều nguồn chính thống là việc nên làm."}, {"t": "Bài viết có tiêu đề giật gân thì chắc chắn đáng tin cậy.", "v": false, "h": "Giật gân chỉ để thu hút, không đảm bảo đúng."}, {"t": "Chỉ cần đọc tiêu đề là đủ nắm được đầy đủ nội dung bài viết.", "v": false, "h": "Tiêu đề không thể thay cho toàn bộ nội dung."}, {"t": "Thông tin thiếu tính đầy đủ có thể khiến người đọc hiểu sai vấn đề.", "v": true, "h": "Thiếu ý quan trọng dễ khiến người đọc hiểu sai."}]}, {"stem": "Về pháp luật và đạo đức trong môi trường số, hãy xác định các phát biểu sau là đúng hay sai.", "items": [{"t": "Đăng tin sai sự thật gây hoang mang cho cộng đồng có thể bị xử phạt.", "v": true, "h": "Tin sai gây hoang mang có thể bị xử phạt."}, {"t": "Tiết lộ địa chỉ, số điện thoại của người khác khi chưa được đồng ý là việc làm bình thường.", "v": false, "h": "Thông tin cá nhân của người khác cần được họ đồng ý mới được chia sẻ."}, {"t": "Khi bị bắt nạt qua mạng, nên lưu lại bằng chứng và báo cho người tin cậy.", "v": true, "h": "Bằng chứng giúp người lớn xử lí sự việc."}, {"t": "Nhắn tin chửi lại người bắt nạt là cách giải quyết tốt nhất.", "v": false, "h": "Đáp trả bằng lời xấu chỉ làm sự việc nặng thêm."}]}]], "es": [{"cd": 1, "t": "Vai trò của máy tính", "p": "Nêu hai vai trò của máy tính trong đời sống hằng ngày, mỗi vai trò kèm một ví dụ cụ thể.", "tasks": [{"k": "put", "mode": "match", "lab": "Ý 1. Ghép mỗi nơi với việc máy tính hỗ trợ", "targets": ["Nhà máy", "Bệnh viện", "Ngân hàng"], "chips": [{"t": "Tự động hóa dây chuyền sản xuất", "to": 0}, {"t": "Lưu hồ sơ bệnh án, hỗ trợ chẩn đoán", "to": 1}, {"t": "Xử lí giao dịch, quản lí tài khoản", "to": 2}, {"t": "Chỉ dùng để chơi trò chơi", "to": -1}], "cap": 1}, {"k": "fill", "lab": "Ý 2. Điền từ khóa", "s": "Nhờ máy tính, nhiều công việc được {tự động hóa|tự động} nên năng suất lao động {tăng|cao hơn|nâng cao}.", "bank": ["giảm", "thủ công"]}]}, {"cd": 1, "t": "Tác động của công nghệ số", "p": "Nêu tác động tích cực và tiêu cực của công nghệ số. Lạm dụng mạng xã hội gây hại gì cho học sinh?", "tasks": [{"k": "put", "mode": "sort", "lab": "Ý 1. Phân loại tác động", "targets": ["Tác động tích cực", "Tác động tiêu cực"], "chips": [{"t": "Học trực tuyến mọi lúc, mọi nơi", "to": 0}, {"t": "Tra cứu tài liệu nhanh", "to": 0}, {"t": "Làm việc từ xa", "to": 0}, {"t": "Mỏi mắt, giảm thị lực", "to": 1}, {"t": "Ít vận động, mất ngủ", "to": 1}, {"t": "Giảm giao tiếp trực tiếp", "to": 1}], "cap": 0}, {"k": "fill", "lab": "Ý 2. Điền từ khóa", "s": "Lạm dụng mạng xã hội làm giảm kết quả {học tập} và giảm giao tiếp {trực tiếp|thực tế}.", "bank": ["giải trí", "qua mạng"]}]}, {"cd": 2, "t": "Tiêu chí chất lượng thông tin", "p": "Nêu các tiêu chí dùng để đánh giá chất lượng thông tin. Mỗi nguồn tin dưới đây chưa đạt tiêu chí nào?", "tasks": [{"k": "put", "mode": "match", "lab": "Ý 1. Ghép mỗi nguồn tin với tiêu chí chưa đạt", "targets": ["Bản tin thời tiết đăng 5 ngày trước", "Quảng cáo chỉ nêu ưu điểm", "Bài viết không rõ tác giả, nguồn"], "chips": [{"t": "Tính mới", "to": 0}, {"t": "Tính đầy đủ", "to": 1}, {"t": "Tính chính xác", "to": 2}, {"t": "Tính hấp dẫn", "to": -1}], "cap": 1}, {"k": "fill", "lab": "Ý 2. Điền từ khóa", "s": "Để đánh giá thông tin, em cần {đối chiếu} nhiều nguồn {đáng tin cậy|tin cậy|chính thống}.", "bank": ["giật gân", "bỏ qua"]}]}, {"cd": 2, "t": "Kiểm tra trước khi chia sẻ", "p": "Vì sao cần kiểm tra độ tin cậy của thông tin trước khi chia sẻ lên mạng xã hội? Nêu hai lí do.", "tasks": [{"k": "put", "mode": "sort", "lab": "Ý 1. Phân loại dấu hiệu của tin", "targets": ["Dấu hiệu tin đáng tin", "Dấu hiệu tin đáng ngờ"], "chips": [{"t": "Có tên tác giả và nguồn trích dẫn", "to": 0}, {"t": "Đăng trên cổng thông tin của cơ quan", "to": 0}, {"t": "Có số liệu kiểm chứng được", "to": 0}, {"t": "Kêu gọi “chia sẻ gấp”", "to": 1}, {"t": "Không rõ nguồn gốc", "to": 1}, {"t": "Tiêu đề giật gân", "to": 1}], "cap": 0}, {"k": "fill", "lab": "Ý 2. Điền từ khóa", "s": "Cần kiểm tra để tránh lan truyền tin {sai lệch|sai sự thật|sai} gây {hoang mang}, và tránh vi phạm {pháp luật}.", "bank": ["tự hào", "quảng cáo"]}]}, {"cd": 3, "t": "Tin nhắn trúng thưởng", "p": "Em nhận được tin nhắn từ tài khoản lạ: “Chúc mừng bạn trúng thưởng điện thoại, hãy nhấp vào đường link và nhập thông tin cá nhân để nhận quà”. Em xử lí thế nào? Giải thích vì sao.", "tasks": [{"k": "put", "mode": "sort", "lab": "Ý 1. Việc nên làm và không nên làm", "targets": ["Nên làm", "Không nên làm"], "chips": [{"t": "Không nhấp vào đường link", "to": 0}, {"t": "Chặn người gửi", "to": 0}, {"t": "Báo cho người lớn", "to": 0}, {"t": "Nhập thông tin cá nhân", "to": 1}, {"t": "Gửi mật khẩu để nhận quà", "to": 1}, {"t": "Chuyển tiếp cho bạn bè", "to": 1}], "cap": 0}, {"k": "fill", "lab": "Ý 2. Giải thích", "s": "Đây có thể là hành vi {lừa đảo} qua mạng, nên em phải bảo vệ {thông tin cá nhân|mật khẩu}.", "bank": ["quảng cáo", "tên trường"]}]}, {"cd": 3, "t": "Bắt nạt qua mạng", "p": "Trên nhóm chat của lớp, một số bạn liên tục chê bai ngoại hình và đăng ảnh chế giễu bạn Nam. a) Hành vi đó sai ở điểm nào? b) Hậu quả? c) Em sẽ làm gì khi chứng kiến?", "tasks": [{"k": "fill", "lab": "Ý a, b. Điền từ khóa", "s": "a) Đây là hành vi {bắt nạt} qua mạng, xúc phạm {danh dự|nhân phẩm}, thiếu {văn hóa}.\nb) Hậu quả: ảnh hưởng {tâm lí|tâm lý} và việc học của nạn nhân.", "bank": ["lừa đảo", "tài chính"]}, {"k": "put", "mode": "sort", "lab": "Ý c. Khi chứng kiến, em nên và không nên", "targets": ["Nên làm", "Không nên làm"], "chips": [{"t": "Lưu bằng chứng", "to": 0}, {"t": "Báo thầy cô, cha mẹ", "to": 0}, {"t": "An ủi, động viên bạn", "to": 0}, {"t": "Chia sẻ ảnh chế", "to": 1}, {"t": "Bình luận cổ vũ", "to": 1}, {"t": "Chửi lại người khác", "to": 1}], "cap": 0}]}, {"cd": 3, "t": "Phân loại hành vi sai trái", "p": "Em hãy nêu một số hành vi vi phạm pháp luật, trái đạo đức, thiếu văn hóa trong môi trường số.", "tasks": [{"k": "put", "mode": "sort", "lab": "Ý 1. Xếp mỗi hành vi vào đúng nhóm", "targets": ["Vi phạm pháp luật", "Trái đạo đức", "Thiếu văn hóa"], "chips": [{"t": "Đăng tin sai sự thật gây hoang mang", "to": 0}, {"t": "Lừa đảo qua mạng", "to": 0}, {"t": "Dùng phần mềm crack", "to": 0}, {"t": "Bắt nạt qua mạng", "to": 1}, {"t": "Làm lộ thông tin cá nhân của người khác", "to": 1}, {"t": "Dùng dữ liệu của người khác khi chưa xin phép", "to": 1}, {"t": "Gửi thư rác, tin nhắn rác", "to": 2}, {"t": "Bình luận thô tục", "to": 2}], "cap": 0}]}, {"cd": 3, "t": "Tôn trọng bản quyền", "p": "Lan làm bài thuyết trình, sao chép hình ảnh và đoạn văn trên Internet nhưng không ghi nguồn. a) Việc làm của Lan chưa phù hợp ở điểm nào? b) Lan nên làm gì?", "tasks": [{"k": "fill", "lab": "Ý a. Điền từ khóa", "s": "Lan chưa tôn trọng {bản quyền} của tác giả.", "bank": ["quyền riêng tư", "đạo văn"]}, {"k": "put", "mode": "match", "lab": "Ý b. Ghép việc làm chưa đúng với cách làm đúng", "targets": ["Không ghi nguồn hình ảnh", "Sao chép nguyên đoạn văn", "Dùng ảnh khi chưa được phép"], "chips": [{"t": "Ghi rõ nguồn, tác giả", "to": 0}, {"t": "Diễn đạt lại theo ý mình", "to": 1}, {"t": "Xin phép hoặc chọn ảnh được phép dùng", "to": 2}, {"t": "Xóa tên tác giả", "to": -1}], "cap": 1}]}, {"cd": 4, "t": "Phần mềm mô phỏng", "p": "Kể tên phần mềm mô phỏng mà em biết (hoặc đã học) và cho biết mỗi phần mềm được dùng trong lĩnh vực nào.", "tasks": [{"k": "put", "mode": "match", "lab": "Ý 1. Ghép phần mềm với lĩnh vực", "targets": ["PhET", "Buồng lái mô phỏng", "Mô phỏng chuyển động hành tinh"], "chips": [{"t": "Vật lí, hóa học", "to": 0}, {"t": "Hàng không", "to": 1}, {"t": "Thiên văn", "to": 2}, {"t": "Soạn thảo văn bản", "to": -1}], "cap": 1}]}, {"cd": 4, "t": "Lợi ích và hạn chế của mô phỏng", "p": "Vì sao nhiều trường học dùng phần mềm mô phỏng để dạy các thí nghiệm nguy hiểm hoặc tốn kém? Nêu lợi ích và một hạn chế cần lưu ý.", "tasks": [{"k": "put", "mode": "sort", "lab": "Ý 1. Phân loại", "targets": ["Lợi ích", "Hạn chế"], "chips": [{"t": "An toàn", "to": 0}, {"t": "Tiết kiệm chi phí", "to": 0}, {"t": "Thử lại nhiều lần", "to": 0}, {"t": "Quan sát hiện tượng khó thấy", "to": 0}, {"t": "Dựa trên mô hình đơn giản hóa", "to": 1}, {"t": "Kết quả có thể lệch thực tế", "to": 1}, {"t": "Không thay thế hoàn toàn thí nghiệm thật", "to": 1}], "cap": 0}, {"k": "fill", "lab": "Ý 2. Điền từ khóa", "s": "Kết quả mô phỏng dựa trên {mô hình} đơn giản hóa nên cần {đối chiếu} với {thực tế}.", "bank": ["bỏ qua", "lí thuyết"]}]}, {"cd": 4, "t": "Sơ đồ tư duy: tiết kiệm điện", "p": "Nhóm em làm dự án “Tiết kiệm điện trong gia đình” bằng phần mềm sơ đồ tư duy trực tuyến. a) Lợi ích của việc đính kèm tệp vào nhánh? b) Cách để các thành viên cùng làm việc hiệu quả?", "tasks": [{"k": "fill", "lab": "Ý a, b. Điền từ khóa", "s": "a) Đính kèm tệp giúp bổ sung thông tin {chi tiết} cho nhánh, làm nội dung {trực quan|sinh động}.\nb) Chia sẻ để các thành viên {cộng tác} theo thời gian {thực}.", "bank": ["ngắn gọn", "trễ"]}]}, {"cd": 4, "t": "Sơ đồ tư duy: bảo vệ môi trường", "p": "Nhóm em làm dự án “Chung tay bảo vệ môi trường” bằng sơ đồ tư duy trực tuyến. a) Đề xuất các nhánh chính. b) Chọn loại tệp đính kèm cho từng nhánh. c) Lợi ích của việc chia sẻ để cộng tác.", "tasks": [{"k": "fill", "lab": "Ý a. Điền từ khóa", "s": "Chủ đề chính đặt ở {trung tâm}; các nhánh chính gồm: {nguyên nhân|hậu quả|giải pháp}#h, {nguyên nhân|hậu quả|giải pháp}#h và {nguyên nhân|hậu quả|giải pháp}#h.", "bank": ["góc", "bảng điểm"]}, {"k": "put", "mode": "match", "lab": "Ý b. Ghép nhánh với loại tệp đính kèm", "targets": ["Số liệu rác thải của lớp", "Hình ảnh ô nhiễm", "Phóng sự ngắn"], "chips": [{"t": "Bảng tính", "to": 0}, {"t": "Hình ảnh", "to": 1}, {"t": "Video", "to": 2}, {"t": "Phần mềm diệt vi-rút", "to": -1}], "cap": 1}, {"k": "fill", "lab": "Ý c. Điền từ khóa", "s": "Chia sẻ giúp cả nhóm cùng làm {đồng thời|cùng lúc|thời gian thực} và cập nhật {nhanh}.", "bank": ["chậm", "riêng lẻ"]}]}], "cd": {"1": "Chủ đề 1. Máy tính và cộng đồng", "2": "Chủ đề 2. Tìm kiếm và đánh giá thông tin", "3": "Chủ đề 3. Đạo đức, pháp luật, văn hóa số", "4": "Chủ đề 4. Ứng dụng tin học"}};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, '');
+const same = (a, b) => { const x = strip(a), y = strip(b); if (!x || !y) return false; return x === y || plain(a) === plain(b); };
+const LET = 'ABCD';
+const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
+
+/* ---------- lưu điểm tốt nhất (chỉ tiện ích, không bắt buộc) ---------- */
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('tin9-best') || '{}'); } catch (e) { return {}; } },
+  set(k, v) { try { const o = store.get(); if (o[k] === undefined || v > o[k]) { o[k] = v; localStorage.setItem('tin9-best', JSON.stringify(o)); } } catch (e) {} },
+};
+const bestTxt = (k, tot, unit) => { const v = store.get()[k]; return v === undefined ? 'Chưa làm' : 'Tốt nhất: ' + fmt(v) + '/' + tot + (unit || ''); };
+
+/* ---------- tự luận: phân tích câu điền khuyết ---------- */
+function parseText(text) {
+  const parts = []; let last = 0, n = 0, m; const re = /\{([^}]+)\}(?:#(\w+))?/g;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push({ t: text.slice(last, m.index) });
+    parts.push({ b: n++, alts: m[1].split('|'), g: m[2] || null });
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push({ t: text.slice(last) });
+  return parts;
+}
+function gradeBlanks(parts, vals) {
+  const used = {};
+  return parts.filter(p => p.alts).map((p, i) => {
+    const v = vals[i] || '';
+    const mi = p.alts.findIndex(a => same(a, v));
+    if (mi < 0) return false;
+    if (p.g) { used[p.g] = used[p.g] || new Set(); if (used[p.g].has(mi)) return false; used[p.g].add(mi); }
+    return true;
+  });
+}
+function sentenceHTML(parts, idPrefix) {
+  return parts.map(p => {
+    if (p.t !== undefined) return esc(p.t);
+    const w = Math.max(...p.alts.map(a => a.length)) + 3;
+    return `<input class="blank" id="${idPrefix}-${p.b}" data-i="${p.b}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ô điền ${p.b + 1}">`;
+  }).join('');
+}
+function modelHTML(parts) {
+  const cnt = {};
+  return parts.map(p => {
+    if (p.t !== undefined) return esc(p.t);
+    let a = p.alts[0]; if (p.g) { cnt[p.g] = cnt[p.g] || 0; a = p.alts[cnt[p.g]++ % p.alts.length]; }
+    return `<u>${esc(a)}</u>`;
+  }).join('');
+}
+
+/* ---------- định tuyến ---------- */
+let cleanup = null;
+const routes = { home: viewHome, tracnghiem: viewMCQ, dungsai: viewTF, tuluan: viewES, minitest: viewMini };
+function go(name) { if (location.hash === '#' + name) render(); else location.hash = name; }
+function render() {
+  if (cleanup) { cleanup(); cleanup = null; }
+  const name = (location.hash || '#home').slice(1);
+  const v = routes[name] || viewHome;
+  $$('.tab').forEach(t => t.removeAttribute('aria-current'));
+  const t = $(`.tab[data-go="${name}"]`); if (t) t.setAttribute('aria-current', 'page');
+  app.innerHTML = ''; window.scrollTo(0, 0);
+  v(name);
+}
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); }
+  if (e.target.closest('#brand')) go('home');
+});
+
+/* ---------- Trang chủ ---------- */
+function viewHome() {
+  const b = store.get();
+  const pct = ks => ks.filter(k => b[k] !== undefined).length;
+  app.innerHTML = `
+  <section class="hero"><h1>Ôn tập <mark>Tin học 9</mark><br>cuối học kì I</h1>
+  <p>Chọn một phần để luyện. Làm sai không sao: bạn được làm lại ngay, kèm gợi ý gần với đáp án.</p>
+  <div class="scope"><span class="chip">Máy tính và cộng đồng</span><span class="chip">Chất lượng thông tin</span><span class="chip">Pháp luật và văn hóa số</span><span class="chip">Mô phỏng · Sơ đồ tư duy</span></div></section>
+  <div class="big">
+    <button class="bigcard a1" data-go="tracnghiem"><div class="n">1</div><h3>Trắc nghiệm</h3><p>3 đề, mỗi đề 16 câu, xáo thứ tự mỗi lần. Chọn sai thì làm lại với gợi ý.</p><div class="go"><span class="best">${pct(['tn0','tn1','tn2'])}/3 đề đã làm</span><span>Vào ôn →</span></div></button>
+    <button class="bigcard a2" data-go="dungsai"><div class="n">2</div><h3>Đúng – Sai</h3><p>3 đề, mỗi đề 3 câu, mỗi câu 4 ý. Ý sai được chọn lại kèm gợi ý.</p><div class="go"><span class="best">${pct(['ds0','ds1','ds2'])}/3 đề đã làm</span><span>Vào ôn →</span></div></button>
+    <button class="bigcard a3" data-go="tuluan"><div class="n">3</div><h3>Tự luận</h3><p>4 chủ đề tổng hợp. Kéo thả ghép nối, phân loại và điền từ khóa.</p><div class="go"><span class="best">${b.tl2 !== undefined ? b.tl2 : 0}/4 chủ đề đã đúng</span><span>Vào ôn →</span></div></button>
+    <button class="bigcard a4" data-go="minitest"><div class="n">4</div><h3>Minitest 30 phút</h3><p>Đề tổng hợp, đồng hồ đếm ngược. Nộp bài xong mới hiện đáp án.</p><div class="go"><span class="best">${pct(['mt0','mt1','mt2'])}/3 đề đã làm</span><span>Vào thi thử →</span></div></button>
+  </div>
+  <section class="how"><h3>Mẹo dùng nhanh</h3><ul>
+    <li>Ô điền chữ không phân biệt hoa, thường và khoảng cách. Gõ “thông tin cá nhân” hay “thôngtincánhân” đều được.</li>
+    <li>Đã làm tốt phần 1 đến 3 thì thử Minitest để quen với áp lực thời gian.</li>
+    <li>Điểm tốt nhất được lưu trên trình duyệt này.</li></ul></section>`;
+}
+
+function head(num, title, sub, cls) {
+  return `<div class="${cls}"><div class="pagehead"><div class="num">${num}</div><div><h2>${title}</h2><p>${sub}</p></div></div></div>`;
+}
+
+/* ---------- Xáo trộn: mỗi lần vào là một thứ tự mới ---------- */
+function shuf(a) { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+D.mcq.forEach(Q => Q.forEach(q => { q.o0 = q.o.slice(); })); // o0[0] là đáp án đúng
+function dealQ(q) { const ok = q.o0[0], o = shuf(q.o0); return { q: q.q, h: q.h, o, a: o.indexOf(ok), o0: q.o0 }; }
+const dealTF = g => ({ stem: g.stem, items: shuf(g.items) });
+
+/* ---------- Phần 1: Trắc nghiệm ---------- */
+function viewMCQ() {
+  let ex = null, qi = 0, st = [], deck = [];
+  const fresh = () => { deck = shuf(D.mcq[ex]).map(dealQ); return deck.map(() => ({ wrong: new Set(), done: false, first: null, tries: 0, sel: null })); };
+  function pick() {
+    app.innerHTML = head(1, 'Trắc nghiệm', 'Chọn một đề. Mỗi lần vào, thứ tự câu hỏi và đáp án được xáo lại.', 'a1x') +
+      `<div class="a1x picks">${D.mcq.map((e, i) => `<button class="pick" data-ex="${i}"><span class="big-n">Đề ${i + 1}</span><small>16 câu · chủ đề 1 đến 4</small><span class="best">${bestTxt('tn' + i, 16, ' câu')}</span></button>`).join('')}</div>`;
+    $$('.pick').forEach(b => b.onclick = () => { ex = +b.dataset.ex; qi = 0; st = fresh(); show(); });
+  }
+  function show() {
+    const q = deck[qi], s = st[qi], A = q.a;
+    const doneN = st.filter(x => x.done).length;
+    app.innerHTML = `<div class="a1x">
+      <div class="crumb"><button class="btn ghost" id="back">← Chọn đề khác</button><span class="chip">Đề ${ex + 1}</span><span class="muted">Đã xong ${doneN}/16</span></div>
+      <div class="prog"><i style="width:${doneN / 16 * 100}%"></i></div>
+      <div class="qbar">${deck.map((_, i) => `<button class="qdot ${i === qi ? 'cur' : ''} ${st[i].done ? 'done' : st[i].wrong.size ? 'redo' : ''}" data-q="${i}" aria-label="Câu ${i + 1}">${i + 1}</button>`).join('')}</div>
+      <div class="qcard"><div class="qno">CÂU ${qi + 1}/16</div><div class="qtext">${esc(q.q)}</div>
+      <div class="opts">${q.o.map((o, i) => `<button class="opt ${s.wrong.has(i) ? 'wrong' : ''} ${s.done && i === A ? 'right' : ''} ${s.sel === i && !s.done ? 'sel' : ''}" data-o="${i}" ${s.wrong.has(i) || s.done ? 'disabled' : ''}><span class="L">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="row" style="margin-top:14px"><button class="btn main" id="chk" style="--acc:var(--c1)" ${s.done || s.sel === null ? 'disabled' : ''}>Kiểm tra</button><span class="muted" style="font-size:14px">${s.done ? '' : s.sel === null ? 'Chọn một đáp án rồi bấm Kiểm tra.' : 'Đã chọn ' + LET[s.sel] + '. Bấm Kiểm tra để biết đúng hay sai.'}</span></div>
+      <div id="fb"></div></div>
+      <div class="nav"><button class="btn" id="prev" ${qi === 0 ? 'disabled' : ''}>← Câu trước</button><button class="btn main" id="next" ${s.done ? '' : 'disabled'}>${qi === 15 ? 'Xem kết quả' : 'Câu tiếp theo →'}</button></div></div>`;
+    const fb = $('#fb');
+    if (s.done) fb.innerHTML = `<div class="fb good"><b>Chính xác!</b> ${esc(q.h)}</div>`;
+    else if (s.tries) fb.innerHTML = `<div class="fb bad"><b>Chưa đúng, chọn lại nhé.</b><div class="fb hint" style="margin-top:8px"><b>Gợi ý:</b> ${esc(q.h)}${s.tries >= 2 ? '<br>Đáp án bắt đầu bằng: “' + esc(q.o[A].split(' ').slice(0, 4).join(' ')) + '…”' : ''}</div></div>`;
+    $('#back').onclick = () => { ex = null; pick(); };
+    $$('.qdot').forEach(b => b.onclick = () => { qi = +b.dataset.q; show(); });
+    $('#prev').onclick = () => { qi--; show(); };
+    $('#next').onclick = () => { if (qi === 15) result(); else { qi++; show(); } };
+    $$('.opt').forEach(b => b.onclick = () => { s.sel = +b.dataset.o; show(); });
+    $('#chk').onclick = () => {
+      if (s.sel === null) return; const i = s.sel; s.tries++;
+      if (i === A) { s.done = true; if (s.first === null) s.first = true; } else { s.wrong.add(i); if (s.first === null) s.first = false; }
+      s.sel = null; show();
+    };
+  }
+  function result() {
+    const first = st.filter(x => x.first).length; store.set('tn' + ex, first);
+    const redo = st.map((x, i) => x.first ? null : i).filter(i => i !== null);
+    app.innerHTML = `<div class="a1x"><div class="result"><div class="qno">KẾT QUẢ ĐỀ ${ex + 1}</div><div class="score">${first}<small>/16</small></div>
+      <p>${first === 16 ? 'Tuyệt vời! Bạn đúng ngay lần đầu cả 16 câu.' : first >= 12 ? 'Rất tốt! Xem lại vài câu bên dưới là chắc tay.' : 'Cố gắng thêm nhé. Làm lại đề để nhớ lâu hơn.'}</p>
+      ${redo.length ? `<div class="rlist"><b>Câu cần xem lại:</b>${redo.map(i => `<div><b>Câu ${i + 1}.</b> ${esc(deck[i].q)}<br><span class="muted">Đáp án: ${esc(deck[i].o[deck[i].a])}. ${esc(deck[i].h)}</span></div>`).join('')}</div>` : ''}
+      <div class="row" style="justify-content:center;margin-top:20px"><button class="btn main" id="again" style="--acc:var(--c1)">Làm lại (xáo thứ tự)</button><button class="btn" id="others">Chọn đề khác</button><button class="btn ghost" data-go="home">Trang chủ</button></div></div></div>`;
+    $('#again').onclick = () => { qi = 0; st = fresh(); show(); };
+    $('#others').onclick = () => { ex = null; pick(); };
+  }
+  pick();
+}
+
+/* ---------- Phần 2: Đúng – Sai ---------- */
+function viewTF() {
+  let ex = null, qi = 0, st = [], deck = [];
+  const fresh = () => { deck = shuf(D.tf[ex]).map(dealTF); return deck.map(g => g.items.map(() => ({ c: null, done: false, first: null, bad: false }))); };
+  const pick = () => {
+    app.innerHTML = head(2, 'Đúng – Sai', 'Mỗi đề có 3 câu, mỗi câu 4 ý. Mỗi lần vào, thứ tự câu và ý được xáo lại. Chọn Đúng hoặc Sai rồi bấm Kiểm tra.', 'a2x') +
+      `<div class="a2x picks">${D.tf.map((e, i) => `<button class="pick" data-ex="${i}"><span class="big-n">Đề ${i + 1}</span><small>3 câu · 12 ý</small><span class="best">${bestTxt('ds' + i, 12, ' ý')}</span></button>`).join('')}</div>`;
+    $$('.pick').forEach(b => b.onclick = () => { ex = +b.dataset.ex; qi = 0; st = fresh(); show(); });
+  };
+  const show = () => {
+    const g = deck[qi], s = st[qi]; const all = s.every(x => x.done);
+    const doneN = st.flat().filter(x => x.done).length;
+    app.innerHTML = `<div class="a2x"><div class="crumb"><button class="btn ghost" id="back">← Chọn đề khác</button><span class="chip">Đề ${ex + 1}</span><span class="muted">Đã đúng ${doneN}/12 ý</span></div>
+      <div class="prog"><i style="width:${doneN / 12 * 100}%"></i></div>
+      <div class="qcard"><div class="qno">CÂU ${qi + 1}/3</div><div class="stem">${esc(g.stem)}</div>
+      ${g.items.map((it, k) => { const x = s[k]; return `<div class="stm ${x.done ? 'okk' : x.bad ? 'nok' : ''}"><div><span class="lab">${'abcd'[k]})</span>${esc(it.t)}</div>
+        <div class="tfb"><button class="d ${x.c === true ? 'sel' : ''}" data-k="${k}" data-v="1" ${x.done ? 'disabled' : ''}>Đúng</button><button class="s ${x.c === false ? 'sel' : ''}" data-k="${k}" data-v="0" ${x.done ? 'disabled' : ''}>Sai</button></div>
+        ${x.done ? `<p class="why g">Đúng rồi. Ý này ${it.v ? 'ĐÚNG' : 'SAI'}. ${esc(it.h)}</p>` : x.bad ? `<p class="why h"><b>Chưa đúng, chọn lại.</b> Gợi ý: ${esc(it.h)}</p>` : ''}</div>`; }).join('')}
+      <div id="msg"></div><div class="row" style="margin-top:8px"><button class="btn main" id="chk" style="--acc:var(--c2)" ${all ? 'disabled' : ''}>Kiểm tra</button></div></div>
+      <div class="nav"><button class="btn" id="prev" ${qi === 0 ? 'disabled' : ''}>← Câu trước</button><button class="btn main" id="next" style="--acc:var(--c2)" ${all ? '' : 'disabled'}>${qi === 2 ? 'Xem kết quả' : 'Câu tiếp theo →'}</button></div></div>`;
+    $('#back').onclick = () => { ex = null; pick(); };
+    $('#prev').onclick = () => { qi--; show(); };
+    $('#next').onclick = () => { if (qi === 2) result(); else { qi++; show(); } };
+    $$('.tfb button').forEach(b => b.onclick = () => { const x = s[+b.dataset.k]; x.c = b.dataset.v === '1'; x.bad = false; show(); });
+    $('#chk').onclick = () => {
+      if (s.some(x => !x.done && x.c === null)) { $('#msg').innerHTML = '<div class="fb bad">Hãy chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra.</div>'; return; }
+      s.forEach((x, k) => { if (x.done) return; if (x.c === g.items[k].v) { x.done = true; if (x.first === null) x.first = true; } else { x.bad = true; x.first = false; x.c = null; } });
+      show();
+    };
+  };
+  const result = () => {
+    const first = st.flat().filter(x => x.first).length; store.set('ds' + ex, first);
+    const miss = []; st.forEach((s, q) => s.forEach((x, k) => { if (!x.first) miss.push([q, k]); }));
+    app.innerHTML = `<div class="a2x"><div class="result"><div class="qno">KẾT QUẢ ĐỀ ${ex + 1}</div><div class="score">${first}<small>/12 ý</small></div>
+      <p>${first === 12 ? 'Hoàn hảo! Đúng ngay lần đầu cả 12 ý.' : 'Xem lại các ý bạn từng chọn sai ở dưới.'}</p>
+      ${miss.length ? `<div class="rlist"><b>Ý cần xem lại:</b>${miss.map(([q, k]) => { const it = deck[q].items[k]; return `<div><b>Câu ${q + 1}${'abcd'[k]})</b> ${esc(it.t)}<br><span class="muted">Đáp án: ${it.v ? 'ĐÚNG' : 'SAI'}. ${esc(it.h)}</span></div>`; }).join('')}</div>` : ''}
+      <div class="row" style="justify-content:center;margin-top:20px"><button class="btn main" id="again" style="--acc:var(--c2)">Làm lại (xáo thứ tự)</button><button class="btn" id="others">Chọn đề khác</button><button class="btn ghost" data-go="home">Trang chủ</button></div></div></div>`;
+    $('#again').onclick = () => { qi = 0; st = fresh(); show(); };
+    $('#others').onclick = () => { ex = null; pick(); };
+  };
+  pick();
+}
+
+/* ---------- Thẻ từ khóa: kéo thả (chuột, cảm ứng) và bấm ---------- */
+const TT = { drag: null, sel: null };
+function seedShuffle(arr, seed) {
+  const a = arr.slice(); let s = (seed >>> 0) * 9301 + 49297;
+  for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const hashStr = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('.kw'); if (!c || !c._inst || c._inst.locked || c.classList.contains('ok')) return;
+  TT.drag = { c, x: e.clientX, y: e.clientY, moved: false, g: null };
+});
+document.addEventListener('pointermove', e => {
+  const d = TT.drag; if (!d) return;
+  if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) {
+    d.moved = true; const g = d.c.cloneNode(true); g.className = 'kw ghost'; document.body.appendChild(g); d.g = g; d.c.classList.add('dragging');
+  }
+  if (d.moved) {
+    d.g.style.left = e.clientX + 'px'; d.g.style.top = e.clientY + 'px';
+    $$('.drop.over').forEach(x => x.classList.remove('over'));
+    d.g.style.display = 'none'; const el = document.elementFromPoint(e.clientX, e.clientY); d.g.style.display = '';
+    const t = el && el.closest('.drop'); if (t && t._inst === d.c._inst) t.classList.add('over');
+  }
+});
+function endDrag(e, cancel) {
+  const d = TT.drag; if (!d) return; TT.drag = null;
+  $$('.drop.over').forEach(x => x.classList.remove('over'));
+  if (d.moved) {
+    d.g.style.display = 'none'; const el = cancel ? null : document.elementFromPoint(e.clientX, e.clientY); d.g.remove(); d.c.classList.remove('dragging');
+    const t = el && el.closest('.drop'); if (t && t._inst === d.c._inst) d.c._inst.drop(d.c, t);
+  } else if (!cancel) d.c._inst.click(d.c);
+}
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+
+/* Điền khuyết: gõ vào ô hoặc kéo thẻ vào ô */
+function mountFill(root, task, uid) {
+  const inst = { locked: false, kind: 'fill' };
+  const parts = parseText(task.s), blanks = parts.filter(p => p.alts);
+  const texts = [], seen = new Set(), add = a => { const k = strip(a); if (!seen.has(k)) { seen.add(k); texts.push(a); } };
+  blanks.forEach(p => (p.g ? p.alts : [p.alts[0]]).forEach(add)); (task.bank || []).forEach(add);
+  root.innerHTML = `<div class="sent">${sentenceHTML(parts, uid)}</div><div class="bank-l">KHO TỪ KHÓA · kéo thẻ vào ô vàng, hoặc bấm thẻ để điền vào ô trống</div><div class="bank">${shuf(texts).map(t => `<span class="kw" data-t="${esc(t)}">${esc(t)}</span>`).join('')}</div>`;
+  const inputs = $$('.blank', root), kws = $$('.kw', root);
+  const vals = () => inputs.map(i => i.value);
+  const refresh = () => { const v = vals(); kws.forEach(k => k.classList.toggle('used', v.some(x => same(x, k.dataset.t)))); };
+  kws.forEach(k => k._inst = inst);
+  inputs.forEach(i => { i._inst = inst; i.classList.add('drop'); i.addEventListener('input', refresh); i.addEventListener('focus', () => inst.focused = i); });
+  inst.drop = (c, t) => { if (inst.locked || t.readOnly) return; t.value = c.dataset.t; refresh(); };
+  inst.click = c => { if (inst.locked) return; const t = (inst.focused && !inst.focused.readOnly && !inst.focused.value) ? inst.focused : inputs.find(i => !i.value && !i.readOnly); if (t) { t.value = c.dataset.t; refresh(); } };
+  inst.score = () => { const r = gradeBlanks(parts, vals()); return { good: r.filter(Boolean).length, total: r.length, r }; };
+  inst.check = () => { const s = inst.score(); inputs.forEach((i, k) => { i.classList.toggle('ok', s.r[k]); i.classList.toggle('no', !s.r[k]); if (s.r[k]) i.readOnly = true; }); return s; };
+  inst.hint = () => { const s = inst.score(); let n = 0; blanks.forEach((p, k) => { if (!s.r[k]) { n++; inputs[k].placeholder = p.alts[0][0] + '…'; } }); return n ? 'Chữ cái đầu của từ khóa còn thiếu đã hiện trong ô.' : ''; };
+  inst.reveal = () => { const cnt = {}; blanks.forEach((p, k) => { let a = p.alts[0]; if (p.g) { cnt[p.g] = cnt[p.g] || 0; a = p.alts[cnt[p.g]++ % p.alts.length]; } inputs[k].value = a; inputs[k].readOnly = true; inputs[k].classList.add('ok'); inputs[k].classList.remove('no'); }); refresh(); };
+  inst.finish = () => { inst.locked = true; const s = inst.score(); inputs.forEach((i, k) => { i.readOnly = true; i.classList.add(s.r[k] ? 'ok' : 'no'); }); return s; };
+  inst.model = () => modelHTML(parts);
+  return inst;
+}
+
+/* Ghép nối / phân loại: kéo thẻ vào ô đích */
+function mountPut(root, task, uid) {
+  const inst = { locked: false, kind: 'put' };
+  root.innerHTML = `<div class="tgts">${task.targets.map((t, i) => `<div class="tgt"><div class="tl">${esc(t)}</div><div class="drop" data-ti="${i}"></div></div>`).join('')}</div><div class="bank-l">KHO THẺ · kéo thẻ vào ô đúng, hoặc bấm thẻ rồi bấm ô muốn đặt${task.chips.some(c => c.to < 0) ? ' (có thẻ nhiễu, không dùng đến)' : ''}</div><div class="bank drop" data-ti="-1"></div>`;
+  const bank = $('.bank', root), drops = $$('.tgt .drop', root), all = [bank, ...drops];
+  const els = shuf(task.chips).map(c => { const e = document.createElement('span'); e.className = 'kw'; e.textContent = c.t; e._c = c; e._inst = inst; bank.appendChild(e); return e; });
+  const ti = e => { const d = e.parentElement; return +d.dataset.ti; };
+  all.forEach(d => { d._inst = inst; d.addEventListener('click', ev => { if (ev.target.closest('.kw')) return; if (TT.sel && TT.sel._inst === inst) inst.drop(TT.sel, d); }); });
+  const unsel = () => { if (TT.sel) TT.sel.classList.remove('sel'); TT.sel = null; };
+  inst.drop = (c, d) => {
+    if (inst.locked || c.classList.contains('ok')) return; const t = +d.dataset.ti;
+    if (t >= 0 && task.cap === 1) { if ([...d.children].some(x => x !== c && x.classList.contains('ok'))) return; [...d.children].forEach(x => { if (x !== c) bank.appendChild(x); }); }
+    d.appendChild(c); c.classList.remove('bad'); unsel();
+  };
+  inst.click = c => { if (inst.locked) return; if (ti(c) >= 0) { bank.appendChild(c); unsel(); return; } if (TT.sel === c) { unsel(); return; } unsel(); TT.sel = c; c.classList.add('sel'); };
+  const total = task.chips.filter(c => c.to >= 0).length;
+  inst.score = () => ({ good: els.filter(e => e._c.to >= 0 && ti(e) === e._c.to).length, total });
+  inst.check = () => {
+    els.forEach(e => { const t = ti(e); if (t < 0 || e.classList.contains('ok')) return; if (e._c.to === t) e.classList.add('ok'); else { e.classList.add('bad', 'shake'); setTimeout(() => { e.classList.remove('bad', 'shake'); bank.appendChild(e); }, 650); } });
+    const good = els.filter(e => e.classList.contains('ok')).length; return { good, total };
+  };
+  inst.hint = () => { const e = els.find(x => x._c.to >= 0 && ti(x) !== x._c.to && !x.classList.contains('ok')); if (!e) return ''; const d = drops[e._c.to]; d.classList.add('over'); setTimeout(() => d.classList.remove('over'), 1800); return `Thẻ “${e._c.t}” thuộc ô “${task.targets[e._c.to]}”.`; };
+  inst.reveal = () => { els.forEach(e => { if (e._c.to >= 0) { drops[e._c.to].appendChild(e); e.classList.add('ok'); e.classList.remove('bad'); } else bank.appendChild(e); }); unsel(); };
+  inst.finish = () => { inst.locked = true; unsel(); els.forEach(e => { const t = ti(e); if (t >= 0) e.classList.add(e._c.to === t ? 'ok' : 'bad'); }); return inst.score(); };
+  inst.model = () => task.targets.map((t, i) => `<b>${esc(t)}:</b> ${task.chips.filter(c => c.to === i).map(c => esc(c.t)).join('; ')}`).join('<br>');
+  return inst;
+}
+const mountTask = (root, task, uid) => task.k === 'fill' ? mountFill(root, task, uid) : mountPut(root, task, uid);
+const taskHelp = t => t.k === 'fill' ? 'Điền khuyết' : t.mode === 'match' ? 'Ghép nối' : 'Phân loại';
+
+/* ---------- Phần 3: Tự luận theo chủ đề ---------- */
+function viewES() {
+  const groups = [1, 2, 3, 4].map(cd => D.es.filter(e => e.cd === cd));
+  const doneSet = new Set(); let cur = null;
+  const list = () => {
+    TT.sel = null;
+    app.innerHTML = head(3, 'Tự luận', 'Chọn một chủ đề. Mỗi chủ đề tổng hợp các câu tự luận, làm bằng cách kéo thả thẻ từ khóa hoặc gõ vào ô trống.', 'a3x') +
+      `<div class="a3x picks">${groups.map((g, i) => `<button class="pick" data-i="${i}"><span class="big-n">Chủ đề ${i + 1}</span><small>${esc(D.cd[i + 1].replace(/^Chủ đề \d\. /, ''))}</small><span class="best">${g.length} câu · ${[...new Set(g.flatMap(e => e.tasks.map(taskHelp)))].join(', ').toLowerCase()}${doneSet.has(i) ? ' · ✔ đã đúng' : ''}</span></button>`).join('')}</div>`;
+    $$('.pick').forEach(b => b.onclick = () => { cur = +b.dataset.i; one(); });
+  };
+  const one = () => {
+    TT.sel = null; const qs = shuf(groups[cur]);
+    app.innerHTML = `<div class="a3x"><div class="crumb"><button class="btn ghost" id="back">← Chọn chủ đề khác</button><span class="chip">Chủ đề ${cur + 1}/4</span></div>
+      <div class="esq"><div class="qno">${esc(D.cd[cur + 1].toUpperCase())}</div><p>Làm lần lượt ${qs.length} câu dưới đây. Kéo thẻ vào ô đúng (hoặc bấm thẻ rồi bấm ô). Ô điền khuyết có thể gõ trực tiếp, không cần viết hoa hay chừa khoảng cách.</p></div>
+      ${qs.map((e, q) => `<div class="esq"><div class="qno">CÂU ${q + 1}</div><p>${esc(e.p)}</p></div>${e.tasks.map((t, j) => `<div class="ans task"><h4>${esc(t.lab)}<span class="tag">${taskHelp(t)}</span></h4><div id="tk${q}-${j}"></div></div>`).join('')}`).join('')}
+      <div id="msg"></div>
+      <div class="row" style="margin-top:12px"><button class="btn main" id="chk" style="--acc:var(--c3)">Kiểm tra</button><button class="btn" id="hint">Gợi ý</button><button class="btn ghost" id="show">Xem đáp án mẫu</button></div>
+      <div class="nav"><button class="btn" id="prev" ${cur === 0 ? 'disabled' : ''}>← Chủ đề trước</button><button class="btn main" id="next" style="--acc:var(--c3)">${cur === 3 ? 'Về danh sách' : 'Chủ đề tiếp theo →'}</button></div></div>`;
+    const insts = qs.map((e, q) => e.tasks.map((t, j) => mountTask($(`#tk${q}-${j}`), t, `c${cur}-${q}-${j}`)));
+    const flat = insts.flat();
+    $('#chk').onclick = () => {
+      const rs = flat.map(x => x.check()), good = rs.reduce((a, r) => a + r.good, 0), tot = rs.reduce((a, r) => a + r.total, 0);
+      if (good === tot) { doneSet.add(cur); store.set('tl2', doneSet.size); $('#msg').innerHTML = `<div class="fb good"><b>Chính xác!</b> Bạn làm đúng ${tot}/${tot} ý nhỏ của chủ đề này.</div>`; }
+      else $('#msg').innerHTML = `<div class="fb bad"><b>Đúng ${good}/${tot}.</b> Thẻ sai đã quay về kho, ô đỏ cần sửa. Làm lại rồi bấm Kiểm tra. Cần giúp thì bấm Gợi ý.</div>`;
+    };
+    $('#hint').onclick = () => { const h = flat.map(x => x.hint()).filter(Boolean)[0]; $('#msg').innerHTML = h ? `<div class="fb hint"><b>Gợi ý:</b> ${esc(h)}</div>` : '<div class="fb good">Bạn đã làm đúng hết rồi.</div>'; };
+    $('#show').onclick = () => { flat.forEach(x => x.reveal()); $('#msg').innerHTML = `<div class="model"><b>Đáp án mẫu:</b><br>${qs.map((e, q) => '<br><b>Câu ' + (q + 1) + '.</b><br>' + insts[q].map((x, j) => '<i>' + esc(e.tasks[j].lab) + '</i><br>' + x.model()).join('<br>')).join('<br>')}</div>`; };
+    $('#back').onclick = list;
+    $('#prev').onclick = () => { cur--; one(); };
+    $('#next').onclick = () => { if (cur === 3) list(); else { cur++; one(); } };
+  };
+  list();
+}
+
+/* ---------- Phần 4: Minitest ---------- */
+const MINI_ES = [[0, 3, 8], [1, 5, 10], [2, 6, 11]];
+function buildMini(k) {
+  const mcq = [];
+  D.mcq.forEach((ex, e) => ex.forEach((q, i) => { if (i % 3 === (k + e) % 3) mcq.push(q); }));
+  return { mcq, tf: [k, k + 3, k + 6].map(j => D.tf.flat()[j]), es: MINI_ES[k].map(j => D.es[j]) };
+}
+function viewMini() {
+  let timer = null; cleanup = () => { if (timer) clearInterval(timer); TT.sel = null; };
+  const menu = () => {
+    app.innerHTML = head(4, 'Minitest 30 phút', 'Đề tổng hợp theo cấu trúc đề kiểm tra. Mỗi lần làm, thứ tự câu được xáo lại. Nộp bài xong mới thấy đáp án.', 'a4x') +
+      `<div class="a4x picks">${[0, 1, 2].map(i => `<button class="pick" data-k="${i}"><span class="big-n">Đề ${i + 1}</span><small>16 trắc nghiệm · 3 đúng sai · ${buildMini(i).es.length} tự luận</small><span class="best">${bestTxt('mt' + i, 10, ' điểm')}</span></button>`).join('')}</div>`;
+    $$('.pick').forEach(b => b.onclick = () => intro(+b.dataset.k));
+  };
+  const intro = k => {
+    const T = buildMini(k);
+    app.innerHTML = `<div class="a4x"><div class="crumb"><button class="btn ghost" id="back">← Chọn đề khác</button></div><div class="intro"><h3 style="font-size:30px">Minitest · Đề ${k + 1}</h3>
+      <ul><li>Thời gian: <b>30 phút</b>, đồng hồ đếm ngược. Hết giờ hệ thống tự nộp bài.</li><li>${T.mcq.length} câu trắc nghiệm (4 điểm), 3 câu đúng sai (3 điểm), ${T.es.length} câu tự luận gồm ghép nối, phân loại, điền khuyết (3 điểm).</li><li>Không có gợi ý và không báo đúng sai trong lúc làm. Đáp án hiện sau khi nộp bài.</li></ul>
+      <button class="btn main" id="start" style="--acc:var(--c4)">Bắt đầu làm bài</button></div></div>`;
+    $('#back').onclick = menu; $('#start').onclick = () => test(k);
+  };
+  const test = k => {
+    const B = buildMini(k); const T = { mcq: shuf(B.mcq).map(dealQ), tf: shuf(B.tf).map(dealTF), es: shuf(B.es) };
+    const ans = { m: T.mcq.map(() => null), t: T.tf.map(g => g.items.map(() => null)) };
+    const end = Date.now() + 30 * 60 * 1000; let submitted = false, n = 0;
+    app.innerHTML = `<div class="a4x"><div class="timer" id="tm"><div><div style="font-size:13px;font-weight:700">Còn lại</div><div class="t" id="clock">30:00</div></div><div id="cnt" style="font-weight:700"></div><button class="btn" id="sub">Nộp bài</button></div>
+      <div class="sec">Phần I. Trắc nghiệm <span>${T.mcq.length} câu · 0,25 điểm/câu</span></div>
+      ${T.mcq.map((q, i) => `<div class="mq" id="mq${i}"><div class="qno">CÂU ${++n}</div><div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}"><span class="L">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="rev" id="rv${i}"></div></div>`).join('')}
+      <div class="sec">Phần II. Đúng – Sai <span>3 câu · 0,25 điểm/ý</span></div>
+      ${T.tf.map((g, i) => `<div class="mq" id="tq${i}"><div class="qno">CÂU ${++n}</div><div class="stem">${esc(g.stem)}</div>${g.items.map((it, k2) => `<div class="stm" id="ts${i}-${k2}"><div><span class="lab">${'abcd'[k2]})</span>${esc(it.t)}</div><div class="tfb"><button class="d" data-t="${i}" data-s="${k2}" data-v="1">Đúng</button><button class="s" data-t="${i}" data-s="${k2}" data-v="0">Sai</button></div><p class="why" id="tw${i}-${k2}" style="display:none"></p></div>`).join('')}</div>`).join('')}
+      <div class="sec">Phần III. Tự luận <span>${T.es.length} câu · kéo thả, điền khuyết · tổng 3 điểm</span></div>
+      ${T.es.map((e, i) => `<div class="mq" id="eq${i}"><div class="qno">CÂU ${++n}</div><p style="white-space:pre-line;margin:6px 0 10px;font-weight:600">${esc(e.p)}</p>${e.tasks.map((t, j) => `<div class="ans task" style="--acc:var(--c4)"><h4>${esc(t.lab)}<span class="tag">${taskHelp(t)}</span></h4><div id="tk${i}-${j}"></div></div>`).join('')}<div id="em${i}"></div></div>`).join('')}
+      <div class="row" style="justify-content:center;margin-top:24px"><button class="btn main" id="sub2" style="--acc:var(--c4)">Nộp bài</button></div></div>`;
+    const insts = T.es.map((e, i) => e.tasks.map((t, j) => mountTask($(`#tk${i}-${j}`), t, `m${k}-${i}-${j}`)));
+    const upd = () => { const a = ans.m.filter(x => x !== null).length + ans.t.flat().filter(x => x !== null).length; $('#cnt').textContent = `Đã trả lời ${a}/${T.mcq.length + 12}`; };
+    upd();
+    $$('.mq .opt').forEach(b => b.onclick = () => { if (submitted) return; const i = +b.dataset.q; ans.m[i] = +b.dataset.o; $$(`.opt[data-q="${i}"]`).forEach(x => x.classList.toggle('sel', x === b)); upd(); });
+    $$('.tfb button').forEach(b => b.onclick = () => { if (submitted) return; const i = +b.dataset.t, s = +b.dataset.s; ans.t[i][s] = b.dataset.v === '1'; $$(`[data-t="${i}"][data-s="${s}"]`).forEach(x => x.classList.toggle('sel', x === b)); upd(); });
+    const tick = () => {
+      const left = Math.max(0, end - Date.now()), s = Math.ceil(left / 1000);
+      $('#clock').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      $('#tm').classList.toggle('low', s <= 300);
+      if (left <= 0) finish(true);
+    };
+    timer = setInterval(tick, 500); tick();
+    const confirmSubmit = () => {
+      if (submitted) return;
+      const un = T.mcq.length + 12 - (ans.m.filter(x => x !== null).length + ans.t.flat().filter(x => x !== null).length);
+      const m = document.createElement('div'); m.className = 'modal';
+      m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">Nộp bài?</h3><p>${un ? `Bạn còn <b>${un}</b> câu/ý chưa trả lời. ` : 'Bạn đã trả lời hết. '}Sau khi nộp, bạn không sửa được nữa.</p><div class="row"><button class="btn main" id="yes" style="--acc:var(--c4)">Nộp bài</button><button class="btn" id="no">Làm tiếp</button></div></div>`;
+      document.body.appendChild(m); $('#no', m).focus();
+      $('#no', m).onclick = () => m.remove(); $('#yes', m).onclick = () => { m.remove(); finish(false); };
+    };
+    $('#sub').onclick = confirmSubmit; $('#sub2').onclick = confirmSubmit;
+    function finish(auto) {
+      if (submitted) return; submitted = true; clearInterval(timer);
+      let sm = 0, st2 = 0, se = 0;
+      T.mcq.forEach((q, i) => {
+        const ok = ans.m[i] === q.a; if (ok) sm += .25;
+        $('#mq' + i).classList.add(ok ? 'ok' : 'no');
+        $$(`.opt[data-q="${i}"]`).forEach(b => { b.disabled = true; const j = +b.dataset.o; if (j === q.a) b.classList.add('right'); else if (j === ans.m[i]) b.classList.add('wrong'); });
+        $('#rv' + i).innerHTML = (ok ? '✔ Đúng. ' : (ans.m[i] === null ? '✘ Chưa trả lời. ' : '✘ Chưa đúng. ')) + 'Đáp án: ' + LET[q.a] + '. ' + esc(q.h);
+      });
+      T.tf.forEach((g, i) => g.items.forEach((it, k2) => {
+        const ok = ans.t[i][k2] === it.v; if (ok) st2 += .25;
+        $(`#ts${i}-${k2}`).classList.add(ok ? 'okk' : 'nok');
+        $$(`[data-t="${i}"][data-s="${k2}"]`).forEach(b => b.disabled = true);
+        const w = $(`#tw${i}-${k2}`); w.style.display = ''; w.className = 'why ' + (ok ? 'g' : 'h');
+        w.textContent = (ok ? 'Đúng. ' : 'Chưa đúng. ') + 'Ý này ' + (it.v ? 'ĐÚNG' : 'SAI') + '. ' + it.h;
+      }));
+      T.es.forEach((e, i) => {
+        const rs = insts[i].map(x => x.finish()), good = rs.reduce((a, r) => a + r.good, 0), tot = rs.reduce((a, r) => a + r.total, 0);
+        se += good / tot * (3 / T.es.length);
+        $('#em' + i).innerHTML = `<div class="model"><b>Đúng ${good}/${tot} ý nhỏ.</b> Đáp án mẫu:<br>${insts[i].map((x, j) => '<i>' + esc(e.tasks[j].lab) + '</i><br>' + x.model()).join('<br>')}</div>`;
+      });
+      const total = sm + st2 + se;
+      if (window.parent !== window) window.parent.postMessage({type:'ics-score',activity:'tin9-cuoi-ki-1',score:Math.round(total*100)/100}, window.location.origin); store.set('mt' + k, Math.round(total * 100) / 100);
+      const box = document.createElement('div'); box.className = 'result'; box.style.marginBottom = '20px'; box.id = 'res';
+      box.innerHTML = `<div class="qno">${auto ? 'HẾT GIỜ · ĐÃ TỰ NỘP BÀI' : 'ĐÃ NỘP BÀI'}</div><div class="score">${fmt(total)}<small>/10</small></div>
+        <div class="parts"><div><b>${fmt(sm)}/4</b><small>Trắc nghiệm</small></div><div><b>${fmt(st2)}/3</b><small>Đúng – Sai</small></div><div><b>${fmt(se)}/3</b><small>Tự luận</small></div></div>
+        <p class="muted">Cuộn xuống xem đáp án từng câu. Câu xanh là đúng, câu đỏ cần xem lại.</p>
+        <div class="row" style="justify-content:center"><button class="btn main" id="again" style="--acc:var(--c4)">Làm lại (xáo thứ tự)</button><button class="btn" id="others">Chọn đề khác</button><button class="btn ghost" data-go="home">Trang chủ</button></div>`;
+      const wrap = $('.a4x'); wrap.insertBefore(box, wrap.firstChild);
+      $('#tm').remove(); window.scrollTo({ top: 0 });
+      $('#again').onclick = () => test(k); $('#others').onclick = menu;
+    }
+  };
+  menu();
+}
+
+render();
+</script>
+</body>
+</html>

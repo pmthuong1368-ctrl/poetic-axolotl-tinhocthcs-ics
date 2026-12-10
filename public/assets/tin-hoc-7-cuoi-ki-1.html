@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập cuối kì I Tin học 7</title>
+<meta name="claude:search" content="Website ôn tập cuối học kì I môn Tin học lớp 7, bài 1 đến bài 7. Học sinh chọn một trong bốn phần: trắc nghiệm, đúng sai, tự luận với trang tính mô phỏng để gõ công thức và điền từ khoá, và mini test có đồng hồ đếm ngược 30 phút. Giao diện nhiều màu, nút lớn, giống một bảng tính.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for 12-year-olds: bright, friendly, very clear buttons
+   IDEA a spreadsheet workbook: grid-paper ground, cells, name box and fx bar
+   PICTURE four big coloured part cards on the home screen; a live spreadsheet in Phần 3
+   COLOUR white grid paper, ink navy; part colours blue, orange, green, pink; yellow hints
+   TYPE Be Vietnam Pro 800 display + Be Vietnam Pro text
+   LAYOUT laptop: title across top, 2×2 cards; phone: one column, sticky timer in test */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141b3d,#eef1ff);--mute:light-dark(#555e82,#aab1d8);--pane:light-dark(#f3f6ff,#182046);--line:light-dark(#d9e0f2,#2d3768);--grid:light-dark(#edf1fb,#161d44);--ok:#0c9a55;--bad:#e5362f;--okbg:light-dark(#e2f6eb,#113b29);--badbg:light-dark(#ffeae8,#47201f);--hintbg:light-dark(#fff4cc,#3b3214);--hintln:#f2b705;--c:#2f5bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 32px,96px 100%}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw) 48px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.band{padding:clamp(24px,4vw,48px) 0 clamp(18px,3vw,28px)}
+.band h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+.band h1 span{background:linear-gradient(transparent 62%,#ffd84d 62%);padding:0 4px}
+.band p{margin:0;color:var(--mute);font-size:17px}
+.band.slim{padding:14px 0 6px}.band.slim h1{font-size:22px;margin:0}.band.slim p{display:none}
+</style>
+<div class="wrap">
+<header class="band" id="band"><h1>Ôn tập cuối kì I – <span>Tin học 7</span></h1><p>Bài 1 đến bài 7 · Chọn một phần để bắt đầu ôn luyện.</p></header>
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--c);color:#fff;border-radius:22px;padding:22px 22px 20px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 14px;min-height:210px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 9px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.card:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.card:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.card small{font-weight:600;opacity:.9;font-size:15px}
+.card h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
+.card p{margin:4px 0 0;font-size:15.5px;opacity:.95}
+.card svg{grid-row:1/4;grid-column:2;width:92px;height:92px;align-self:start}
+.card .go{grid-column:1/3;justify-self:start;align-self:end;background:#fff;color:var(--c);font-weight:800;border-radius:999px;padding:9px 18px;margin-top:10px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.card{min-height:0;grid-template-columns:minmax(0,1fr) 70px}.card svg{width:70px;height:70px}.card h2{font-size:26px}}
+.foot{margin-top:28px;color:var(--mute);font-size:14px}
+</style>
+<main id="app"></main>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 16px}
+.top h2{flex:1 1 220px;margin:0;font-size:clamp(22px,3.4vw,30px);line-height:1.15;font-weight:800;color:var(--c)}
+.back{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 14px;font-weight:600;cursor:pointer}
+.back:hover{border-color:var(--c)}
+.chip{background:var(--pane);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.btn{min-height:48px;border:0;border-radius:14px;padding:10px 22px;font-weight:800;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 68%,#000);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.back:focus-visible,.opt:focus-visible,.tf:focus-visible,.dot:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.navrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:18px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk{all:unset;box-sizing:border-box;cursor:pointer;border:3px solid var(--c);background:var(--bg);border-radius:20px;padding:20px;display:grid;gap:4px;transition:background .15s}
+.pk:hover{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.pk:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.pk b{font-size:28px;font-weight:800;color:var(--c);line-height:1.1}
+.pk span{color:var(--mute);font-size:15px}
+.pk i{font-style:normal;font-weight:800;margin-top:8px;color:var(--c)}
+.howto{background:var(--pane);border-radius:16px;padding:14px 18px;margin:0 0 18px;border-left:6px solid var(--c)}
+.howto ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:720px){.pick{grid-template-columns:1fr}}
+</style>
+<style>
+.prog{height:12px;background:var(--pane);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--c);transition:width .3s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.dot{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;font-size:14px}
+.dot.cur{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.dot.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.y{background:#f2b705;border-color:#f2b705;color:#141b3d}
+.qcard{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qn{font-weight:800;color:var(--c)}
+.qt{font-size:clamp(19px,2.4vw,23px);line-height:1.35;margin:4px 0 16px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;border:2px solid var(--line);background:var(--pane);border-radius:14px;padding:10px 14px;cursor:pointer;font-size:16.5px;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line)}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.opt.sel b{background:var(--c);color:#fff;border-color:var(--c)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);cursor:default}
+.opt.wrong b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.right{border-color:var(--ok);background:var(--okbg);cursor:default}
+.opt.right b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt:disabled{opacity:1;color:inherit}
+.new{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{background:var(--hintbg);border-left:6px solid var(--hintln);border-radius:12px;padding:10px 14px;margin-top:12px}
+.fb{margin-top:12px;font-weight:700;border-radius:12px;padding:10px 14px}
+.fb.good{background:var(--okbg);color:var(--ok)}
+.fb.badt{background:var(--badbg);color:var(--bad)}
+.fb:empty{display:none}
+@media(max-width:720px){.opts{grid-template-columns:1fr}}
+</style>
+<style>
+.ctx{background:var(--pane);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-weight:600}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}
+.st .hint,.st .fb{grid-column:1/-1;margin-top:0}
+.tfs{display:flex;gap:8px}
+.tf{min-width:76px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+.tf:hover:not(:disabled){border-color:var(--c)}
+.tf.sel{background:var(--c);border-color:var(--c);color:#fff}
+.tf.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.tf.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.tf:disabled{cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tab{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:6px 16px;font-weight:700;cursor:pointer}
+.tab.cur{border-color:var(--c);background:var(--c);color:#fff}
+.tab.done::after{content:" ✓"}
+@media(max-width:520px){.st{grid-template-columns:1fr}}
+</style>
+<style>
+.task-card{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);margin-bottom:18px}
+.task-card h3{margin:0 0 4px;font-size:21px;color:var(--c)}
+.task-card>p{margin:0 0 12px;color:var(--mute)}
+.xl{border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 14px;background:var(--bg)}
+.xlbar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:2px solid var(--line);background:var(--pane);font-size:15px}
+.nb{flex:none;min-width:64px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;font-weight:700;text-align:center}
+.fxl{flex:none;font-style:italic;font-weight:700;color:var(--ok)}
+.fbar{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 8px;min-height:28px;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+table.sheet{border-collapse:collapse;font-size:15px;min-width:100%}
+.sheet th{background:var(--pane);color:var(--mute);font-weight:600;font-size:13px;border:1px solid var(--line);padding:3px 8px;min-width:34px}
+.sheet td{border:1px solid var(--line);padding:4px 10px;height:32px;min-width:74px;white-space:nowrap}
+.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}
+.sheet td.ctr{text-align:center}
+.sheet td.hd{font-weight:700;text-align:center;background:color-mix(in srgb,#ffd84d 35%,var(--bg))}
+.sheet td.ttl{text-align:center;font-weight:800}
+.sheet td.calc{background:var(--okbg);font-weight:800;color:var(--ok)}
+.sheet td.sel{outline:3px solid var(--ok);outline-offset:-3px}
+.sheet td.hl{background:color-mix(in srgb,#2f5bff 18%,var(--bg))}
+.sheet td.flash{animation:fl 1.2s}
+@keyframes fl{0%,40%{background:#ffd84d;color:#141b3d}}
+.tk{padding:12px 0;border-top:1px dashed var(--line)}
+.tk label,.tk .lb{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.ans{flex:1 1 220px;font-size:17px;min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-family:ui-monospace,Consolas,monospace}
+.ans:focus,.gap:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.ans.ok,.gap.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:700}
+.ans.no,.gap.no{border-color:var(--bad);background:var(--badbg)}
+.cloze{line-height:2.6;font-size:17px}
+.gap{font-size:16px;min-height:40px;border:2px solid var(--line);border-bottom-width:3px;background:var(--pane);border-radius:10px;padding:2px 8px;margin:0 2px;text-align:center}
+.gnum{font-size:12px;font-weight:800;color:var(--c);vertical-align:super}
+.hint ol{margin:4px 0 0;padding-left:20px}
+</style>
+<style>
+.timer{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--bg);border:2px solid var(--c);border-radius:16px;padding:10px 14px;margin:0 0 18px;box-shadow:0 6px 18px rgb(0 0 0 / .08)}
+.clock{display:flex;align-items:center;gap:8px;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--c)}
+.clock svg{width:30px;height:30px}
+.timer.warn{border-color:var(--bad)}.timer.warn .clock{color:var(--bad)}
+.timer .cnt{color:var(--mute);font-weight:600;flex:1}
+.sec{font-size:20px;margin:26px 0 10px;font-weight:800}
+.mq{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.mq .qt{font-size:17.5px;margin:0 0 10px}
+.res{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.big{font-size:clamp(56px,10vw,88px);font-weight:800;line-height:1;color:var(--c)}
+.big small{font-size:.4em;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.parts div{background:var(--pane);border-radius:14px;padding:12px 14px}
+.parts b{display:block;font-size:24px}
+.rv{border-left:6px solid var(--ok);padding:8px 12px;margin:8px 0;background:var(--pane);border-radius:0 12px 12px 0}
+.rv.x{border-color:var(--bad)}
+.rv small{display:block;color:var(--mute)}
+.mk{font-weight:800}.mk.y{color:var(--ok)}.mk.n{color:var(--bad)}
+@media(max-width:600px){.parts{grid-template-columns:1fr}.clock{font-size:24px}}
+.modal{position:fixed;inset:0;background:rgb(10 15 40 / .55);display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}
+.modal div{background:var(--bg);border-radius:20px;padding:24px;max-width:420px;width:100%;border:2px solid var(--line)}
+.modal p{font-size:18px;font-weight:600;margin:0 0 18px}
+.modal .navrow{margin:0}
+</style>
+<p class="foot">Nội dung theo đề cương ôn tập cuối học kì I, Tin học 7, năm học 2026–2027. Các câu điền chữ không phân biệt chữ hoa, chữ thường hay khoảng cách.</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div><p id="mmsg"></p><div class="navrow"><button class="btn ghost" id="mno">Ở lại</button><button class="btn" id="myes">Đồng ý</button></div></div></div>
+<script>
+{
+const MC=[
+[{q:"Thiết bị nào sau đây là thiết bị vào?",o:["Màn hình","Loa","Máy quét (scanner)","Máy in"],a:2,h:"Thiết bị vào đưa thông tin VÀO máy tính. Thiết bị nào “đọc” giấy tờ, ảnh rồi chuyển vào máy?"},
+{q:"Tai nghe có gắn micro dùng cho máy tính là loại thiết bị nào?",o:["Thiết bị vào","Thiết bị ra","Thiết bị vừa vào vừa ra","Không phải thiết bị vào – ra"],a:2,h:"Tai nghe phát âm thanh ra, còn micro thu âm thanh vào – thiết bị này làm cả hai việc."},
+{q:"Phần mềm nào sau đây KHÔNG phải là hệ điều hành?",o:["Windows 10","Android","Windows Explorer","iOS"],a:2,h:"Có một đáp án chỉ là công cụ quản lí tệp chạy bên trong Windows, tên có chữ “Explorer”."},
+{q:"Phần mềm máy tính gồm hai loại chính là:",o:["Phần mềm hệ thống và phần mềm học tập","Phần mềm hệ thống và phần mềm ứng dụng","Phần mềm ứng dụng và phần mềm giải trí","Phần mềm học tập và phần mềm giải trí"],a:1,h:"Một loại điều khiển cả máy (hệ thống), loại kia giúp làm công việc cụ thể (ứng dụng)."},
+{q:"Việc nào sau đây KHÔNG thuộc chức năng của hệ điều hành?",o:["Quản lí tệp và thư mục","Soạn thảo nội dung bài trình chiếu","Điều khiển các thiết bị vào – ra","Khởi động phần mềm ứng dụng"],a:1,h:"Hệ điều hành quản lí máy; còn soạn nội dung là việc của phần mềm ứng dụng như PowerPoint."},
+{q:"Tệp có phần mở rộng .exe thuộc loại tệp nào?",o:["Tệp văn bản","Tệp chương trình máy tính","Tệp dữ liệu video","Tệp hình ảnh"],a:1,h:".exe là viết tắt của “executable” – tệp có thể chạy được."},
+{q:"Để việc tìm kiếm dữ liệu trong máy tính được dễ dàng, khi đặt tên thư mục và tệp em nên:",o:["Đặt tên dễ nhớ và cho biết bên trong chứa gì","Đặt tên theo tên thú cưng","Đặt tên giống ví dụ trong sách giáo khoa","Đặt tên tuỳ ý, không cần quy tắc"],a:0,h:"Tên tốt giúp nhìn vào là biết bên trong có gì."},
+{q:"Phần mềm nào sau đây là mạng xã hội?",o:["Facebook","Google Chrome","Microsoft Word","Windows"],a:0,h:"Nơi em đăng bài, kết bạn, bình luận – biểu tượng chữ f màu xanh."},
+{q:"Phương thức giao tiếp qua mạng phổ biến hiện nay là:",o:["Nói chuyện trực tiếp","Nhắn tin và trò chuyện qua mạng xã hội","Gửi thư chuyển phát nhanh qua bưu điện","Viết thư tay"],a:1,h:"“Qua mạng” nghĩa là cần Internet, như Zalo, Messenger."},
+{q:"Khi bị bắt nạt trên mạng, em nên làm gì?",o:["Im lặng chịu đựng","Nhắn tin xúc phạm lại người đó","Báo cho bố mẹ, thầy cô hoặc người lớn tin cậy","Chia sẻ chuyện đó lên mạng để mọi người bình luận"],a:2,h:"Hãy tìm người có thể giúp em – người lớn đáng tin."},
+{q:"Khi giao tiếp qua mạng, điều nào sau đây cần TRÁNH?",o:["Tôn trọng người đang giao tiếp với mình","Gửi thông tin, hình ảnh của người khác khi chưa được họ cho phép","Sử dụng ngôn ngữ lịch sự, văn minh","Bảo vệ thông tin cá nhân của mình"],a:1,h:"Điều cần tránh liên quan đến quyền riêng tư của NGƯỜI KHÁC."},
+{q:"Trong phần mềm bảng tính, địa chỉ của ô đang được chọn hiển thị ở đâu?",o:["Thanh công thức","Hộp tên (Name Box)","Hàng tên cột","Thanh trạng thái"],a:1,h:"Ô nhỏ nằm bên trái thanh công thức, ghi ví dụ “A1”."},
+{q:"Sheet1, Sheet2, Sheet3, … là:",o:["Tên của tệp bảng tính","Tên của các cột","Tên của các trang tính","Tên của các hàng"],a:2,h:"Các thẻ ở góc dưới màn hình bảng tính, mỗi thẻ là một trang."},
+{q:"Vùng dữ liệu gồm các ô từ cột B đến cột D và từ hàng 5 đến hàng 10 có địa chỉ là:",o:["D10:B5","B5-D10","B5:D10","B10:D5"],a:2,h:"Địa chỉ vùng = ô trên cùng bên trái, dấu hai chấm, ô dưới cùng bên phải."},
+{q:"Khi nhập công thức vào một ô, kí tự đầu tiên phải là:",o:["Dấu nháy đơn (')","Dấu bằng (=)","Dấu hai chấm (:)","Dấu cộng (+)"],a:1,h:"Dấu này cũng có trong mọi phép tính: 2 + 3 _ 5."},
+{q:"Công thức =MIN(5,9,-3,6) cho kết quả là:",o:["9","-3","5","6"],a:1,h:"MIN tìm số nhỏ nhất – chú ý số âm nhỏ hơn mọi số dương."}],
+[{q:"Thiết bị vào nào được dùng thay ngón tay để chọn đối tượng trên màn hình cảm ứng?",o:["Bàn phím","Bút cảm ứng","Nút cuộn chuột","Màn hình"],a:1,h:"Thiết bị có hình cây bút, chạm lên màn hình."},
+{q:"Thiết bị nào sau đây là thiết bị ra?",o:["Bàn phím","Chuột","Micro","Loa"],a:3,h:"Thiết bị ra đưa thông tin từ máy ra ngoài – thứ phát ra âm thanh."},
+{q:"Thao tác nào sau đây tắt máy tính một cách an toàn?",o:["Chọn lệnh Restart của Windows","Chọn lệnh Shut down của Windows","Nhấn giữ công tắc nguồn vài giây","Rút dây điện khỏi ổ cắm"],a:1,h:"Lệnh có nghĩa là “tắt máy” trong menu Start."},
+{q:"Phần mềm nào sau đây là hệ điều hành dùng cho điện thoại thông minh?",o:["Microsoft Word","Android","Microsoft Excel","Paint"],a:1,h:"Hệ điều hành của Google, biểu tượng chú robot màu xanh lá."},
+{q:"Vì sao không nên tắt máy tính bằng cách rút dây điện?",o:["Vì lần sau máy sẽ khởi động chậm hơn một chút","Vì có thể làm mất dữ liệu chưa lưu và gây lỗi hệ thống, hỏng phần cứng","Vì màn hình sẽ bị đổi màu","Vì máy sẽ tự động bật lại"],a:1,h:"Nghĩ đến những tệp em chưa kịp lưu khi máy đột ngột mất điện."},
+{q:"Tệp baihat.mp3 thuộc loại tệp nào?",o:["Tệp văn bản","Tệp âm thanh","Tệp hình ảnh","Tệp chương trình"],a:1,h:".mp3 là định dạng của những bài hát em hay nghe."},
+{q:"Biện pháp nào sau đây giúp bảo vệ dữ liệu hiệu quả?",o:["Sao lưu dữ liệu định kì sang thiết bị lưu trữ khác","Chỉ lưu một bản duy nhất trên máy tính","Cho bạn bè biết mật khẩu máy tính","Tắt phần mềm diệt virus cho máy chạy nhanh"],a:0,h:"Có thêm một bản dự phòng ở nơi khác thì mất bản này vẫn còn bản kia."},
+{q:"Đâu KHÔNG phải là điểm tích cực khi tham gia mạng xã hội?",o:["Bày tỏ quan niệm cá nhân","Giới thiệu bản thân với mọi người","Kết nối bạn bè","Chia sẻ mọi thông tin cá nhân"],a:3,h:"Điểm KHÔNG tích cực là việc có thể gây nguy hiểm cho chính em."},
+{q:"Kênh trao đổi thông tin nào cho phép gửi thư kèm tệp đến một địa chỉ người nhận cụ thể?",o:["Thư điện tử (email)","Diễn đàn","Trang tin tức","Máy tìm kiếm"],a:0,h:"Kênh này có địa chỉ dạng ten@gmail.com."},
+{q:"Học sinh có thể bị đình chỉ thi và bị xử lí vì hành vi nào sau đây?",o:["Nhắn tin hỏi bạn bài tập về nhà","Chụp đề thi trong giờ thi và chia sẻ lên mạng xã hội nhờ làm hộ","Tham gia nhóm học tập trực tuyến của lớp","Xem video bài giảng trên mạng"],a:1,h:"Hành vi gian lận trong giờ thi và nhờ người khác làm hộ."},
+{q:"Em nhận được tin nhắn từ người lạ: “Chúc mừng bạn trúng thưởng, nháy vào đường link để nhận quà”. Em nên làm gì?",o:["Nháy ngay vào đường link","Nhập họ tên, số điện thoại để nhận quà","Không nháy vào đường link và báo cho người lớn tin cậy","Chia sẻ tin nhắn cho bạn bè cùng nhận"],a:2,h:"Đường link lạ có thể là lừa đảo – đừng nháy, hãy hỏi người lớn."},
+{q:"Đâu là tên của phần mềm bảng tính?",o:["Word","Python","PowerPoint","Excel"],a:3,h:"Phần mềm của Microsoft có biểu tượng chữ X màu xanh lá."},
+{q:"Địa chỉ ô nào dưới đây viết đúng?",o:["E6","6","6E","E"],a:0,h:"Địa chỉ ô = tên cột (chữ cái) đứng trước, số hàng đứng sau."},
+{q:"Khi nhập vào ô tính, dữ liệu nào sau đây được hiểu là dữ liệu số và tự động căn phải?",o:["Lớp 7A","7A1","2026","Tin học"],a:2,h:"Dữ liệu số chỉ gồm các chữ số, không có chữ cái."},
+{q:"Kí hiệu của phép chia trong phần mềm bảng tính là:",o:["+","*","/","^"],a:2,h:"Dấu gạch chéo, giống khi viết phân số 1_2."},
+{q:"Các ô A1, A2, A3 lần lượt chứa 10, 20, 6. Công thức =MAX(A1:A3)-MIN(A1:A3) cho kết quả là:",o:["14","20","6","36"],a:0,h:"MAX là 20, MIN là 6 – lấy số lớn trừ số nhỏ."}],
+[{q:"Màn hình cảm ứng của điện thoại thông minh là loại thiết bị nào?",o:["Thiết bị vào","Thiết bị ra","Thiết bị vừa vào vừa ra","Không phải thiết bị vào – ra"],a:2,h:"Màn hình cảm ứng vừa hiển thị hình ảnh, vừa nhận thao tác chạm của ngón tay."},
+{q:"Thiết bị nào dùng để đưa âm thanh vào máy tính?",o:["Loa","Micro","Máy in","Màn hình"],a:1,h:"Thiết bị em nói vào khi họp, học trực tuyến."},
+{q:"Phần mềm nào sau đây là phần mềm ứng dụng?",o:["Windows 11","Microsoft Excel","Android","iOS"],a:1,h:"Phần mềm ứng dụng giúp làm một công việc cụ thể – ví dụ lập bảng tính."},
+{q:"Phần mềm nào được khởi động đầu tiên khi bật máy tính và quản lí toàn bộ hoạt động của máy?",o:["Hệ điều hành","Phần mềm soạn thảo văn bản","Trình duyệt web","Phần mềm trò chơi"],a:0,h:"Phần mềm quan trọng nhất, quản lí mọi phần mềm khác – ví dụ Windows."},
+{q:"Tệp nào sau đây là tệp chương trình (có thể chạy để cài đặt hoặc mở phần mềm)?",o:["baitap.docx","setup.exe","anh.jpg","nhac.mp3"],a:1,h:"Tệp chương trình có phần mở rộng .exe."},
+{q:"Khi đặt tên tệp và thư mục, em nên:",o:["Đặt tên càng dài càng tốt","Đặt tên tuỳ ý","Đặt mọi tệp cùng một tên","Đặt tên ngắn gọn, dễ nhớ, thể hiện nội dung"],a:3,h:"Tên tốt: ngắn, dễ nhớ, nhìn vào là biết nội dung."},
+{q:"Tệp BaoCao.docx thường được tạo bởi phần mềm nào?",o:["Microsoft PowerPoint","Microsoft Excel","Microsoft Word","Paint"],a:2,h:".docx là phần mở rộng của tệp văn bản – phần mềm soạn thảo văn bản."},
+{q:"Chúng ta nên chia sẻ thông tin trên mạng xã hội như thế nào?",o:["Hợp lí, phù hợp","Đăng mọi thông tin cá nhân","Thích đăng thế nào thì đăng","Đăng càng nhiều càng tốt"],a:0,h:"Chỉ đăng những gì cần thiết và phù hợp."},
+{q:"Mục đích chính của mạng xã hội là gì?",o:["Soạn thảo văn bản","Diệt virus máy tính","Kết nối, giao lưu và chia sẻ thông tin","Tính toán số liệu"],a:2,h:"Chữ “xã hội” gợi ý: nối mọi người với nhau."},
+{q:"Biểu hiện nào sau đây cho thấy một người có thể đang nghiện Internet?",o:["Tìm kiếm tài liệu học tập phong phú","Việc học bị gián đoạn, sao nhãng vì dành quá nhiều thời gian cho thiết bị điện tử","Gửi thư điện tử cho bạn bè","Đọc tin tức buổi sáng trong 15 phút"],a:1,h:"Nghiện là khi Internet làm ảnh hưởng xấu đến việc học và cuộc sống."},
+{q:"Hành vi nào sau đây vi phạm pháp luật?",o:["Đăng ảnh phong cảnh do mình chụp","Chúc mừng sinh nhật bạn","Chia sẻ một bài học hay","Dùng mạng xã hội để đe doạ, tống tiền người khác"],a:3,h:"Hành vi gây sợ hãi và thiệt hại cho người khác."},
+{q:"Trong phần mềm bảng tính, thanh công thức dùng để:",o:["Hiển thị tên trang tính","Hiển thị dữ liệu hoặc công thức của ô đang được chọn","Hiển thị số thứ tự hàng","Lưu tệp bảng tính"],a:1,h:"Thanh có kí hiệu fx, hiện nội dung của ô đang chọn."},
+{q:"Để nhập dữ liệu vào một ô của trang tính, ta thực hiện:",o:["Nháy đúp chuột vào ô đó, gõ dữ liệu, rồi nhấn phím Enter","Nháy chuột vào ô đó, gõ dữ liệu, rồi nháy chuột vào thanh công thức","Nháy chuột vào ô đó, gõ dữ liệu, rồi nhấn phím Enter","Nhấn phím Enter, gõ dữ liệu, rồi nháy chuột vào hộp tên"],a:2,h:"Chỉ cần nháy một lần (không nháy đúp) và kết thúc bằng phím Enter."},
+{q:"Vùng dữ liệu C3:E6 gồm bao nhiêu ô?",o:["9","12","16","18"],a:1,h:"Từ C đến E là 3 cột, từ hàng 3 đến hàng 6 là 4 hàng; nhân lại."},
+{q:"Cú pháp chung để sử dụng một hàm trong bảng tính là:",o:["=<tên hàm>","<tên hàm>(<các tham số>)","<tên hàm>=<các tham số>","=<tên hàm>(<các tham số>)"],a:3,h:"Bắt đầu bằng dấu = và các tham số nằm trong ngoặc."},
+{q:"Công thức =SUM(4,6)+AVERAGE(2,4) cho kết quả là:",o:["10","12","13","16"],a:2,h:"SUM(4,6) = 10; AVERAGE(2,4) là trung bình cộng của 2 và 4."}]];
+
+const DS=[
+[{c:"Bạn An rút ra một số nhận định sau khi sử dụng mạng xã hội:",s:[
+ {t:"a) Mạng xã hội là cộng đồng trực tuyến để mọi người tương tác, chia sẻ thông tin với nhau.",a:true,h:"Mạng xã hội là nơi mọi người kết nối, trao đổi trực tuyến."},
+ {t:"b) Zalo, Facebook, TikTok là các mạng xã hội.",a:true,h:"Đây đều là ứng dụng để kết bạn, nhắn tin, đăng bài."},
+ {t:"c) Đặt mật khẩu mạng xã hội là ngày sinh cho dễ nhớ là cách bảo vệ tài khoản tốt.",a:false,h:"Ngày sinh nhiều người biết – kẻ xấu dễ đoán ra."},
+ {t:"d) Một người lạ kết bạn và hỏi địa chỉ nhà, số điện thoại để “gửi quà tặng”; An nên cung cấp để nhận quà.",a:false,h:"Không bao giờ đưa địa chỉ, số điện thoại cho người lạ trên mạng."}]},
+ {c:"Các nhận định về ứng xử trên mạng:",s:[
+ {t:"a) Cần sử dụng ngôn ngữ lịch sự, tôn trọng người khác khi giao tiếp qua mạng.",a:true,h:"Lịch sự trên mạng cũng như ngoài đời."},
+ {t:"b) Đọc thư điện tử của bạn khi bạn quên đăng xuất là không sai vì không ai biết.",a:false,h:"Thư của người khác là thông tin riêng tư, dù không ai biết."},
+ {t:"c) Khi bị bắt nạt trên mạng, nên giấu bố mẹ, thầy cô để tự giải quyết.",a:false,h:"Gặp chuyện khó cần tìm người lớn đáng tin giúp đỡ."},
+ {t:"d) Bình nhận tin nhắn đe doạ từ tài khoản lạ. Bình nên chụp màn hình lưu bằng chứng, không trả lời và báo cho người lớn tin cậy.",a:true,h:"Lưu bằng chứng, không đáp trả, báo người lớn là cách xử lí an toàn."}]},
+ {c:"Trang tính: A2 chứa “Nguyễn An”; B2 = 8 (Toán), C2 = 7 (Ngữ văn), D2 = 9 (Tin học); ô E2 dùng để tính điểm trung bình.",s:[
+ {t:"a) Ô E2 nằm ở cột E, hàng 2.",a:true,h:"Tên ô = tên cột + số hàng."},
+ {t:"b) Dữ liệu “Nguyễn An” trong ô A2 được tự động căn trái.",a:true,h:"Văn bản căn trái, số căn phải."},
+ {t:"c) Nhập tại E2 công thức =AVERAGE(B2:D2) thì kết quả là 8.",a:true,h:"Tính (8 + 7 + 9) : 3."},
+ {t:"d) Nhập tại E2 công thức =B2+C2+D2/3 thì được đúng điểm trung bình của An.",a:false,h:"Phép chia được làm trước phép cộng – công thức đang thiếu dấu ngoặc."}]}],
+[{c:"Các nhận định về mạng xã hội:",s:[
+ {t:"a) Facebook, Zalo, Instagram là những mạng xã hội phổ biến.",a:true,h:"Đều là nơi đăng bài, kết bạn, nhắn tin."},
+ {t:"b) Mọi thông tin đăng trên mạng xã hội đều chính xác, có thể tin tưởng hoàn toàn.",a:false,h:"Trên mạng có cả tin giả, tin chưa kiểm chứng."},
+ {t:"c) Dành quá nhiều thời gian cho mạng xã hội có thể khiến em sao nhãng học tập và ngắt kết nối với thế giới thực.",a:true,h:"Nghĩ về thời gian dành cho bài vở và gia đình."},
+ {t:"d) Hoa đọc được bài đăng “Toàn thành phố nghỉ học cả tuần” từ một trang lạ; Hoa nên chia sẻ ngay cho cả lớp.",a:false,h:"Trang lạ chưa chắc đúng – cần kiểm tra nguồn chính thống trước khi chia sẻ."}]},
+ {c:"Những điều nên và không nên khi giao tiếp qua mạng:",s:[
+ {t:"a) Cần sử dụng ngôn ngữ, hình ảnh, biểu tượng văn minh, lịch sự khi giao tiếp qua mạng.",a:true,h:"Văn minh, lịch sự luôn là điều nên làm."},
+ {t:"b) Đưa ảnh của bạn lên mạng khi chưa được bạn đồng ý là chấp nhận được nếu bức ảnh vui.",a:false,h:"Ảnh của bạn thuộc quyền riêng của bạn – phải hỏi trước."},
+ {t:"c) Tự chủ, sắp xếp thời gian dùng mạng hợp lí giúp tránh nghiện Internet.",a:true,h:"Sử dụng có kế hoạch giúp tránh nghiện."},
+ {t:"d) Nam bị một nhóm bạn lập trang để chế giễu; Nam nên lập một trang khác để chế giễu lại.",a:false,h:"Đáp trả bằng chế giễu chỉ làm mọi chuyện tệ hơn."}]},
+ {c:"Trang tính: A1 “Mặt hàng”, B1 “Số lượng”, C1 “Đơn giá”, D1 “Thành tiền”; hàng 2: Vở – 10 – 8000; hàng 3: Bút – 5 – 5000.",s:[
+ {t:"a) Ô D2 là ô nằm ở giao của cột D và hàng 2.",a:true,h:"Tên ô = tên cột + số hàng."},
+ {t:"b) Gõ B2*C2 (không có dấu =) vào ô D2 thì phần mềm vẫn tính ra 80000.",a:false,h:"Thiếu dấu = ở đầu thì phần mềm coi là văn bản."},
+ {t:"c) Công thức =B2*C2 tại ô D2 cho kết quả 80000.",a:true,h:"Tính 10 × 8000."},
+ {t:"d) Sao chép công thức từ D2 sang D3 thì D3 có công thức =B3*C3 và kết quả là 25000.",a:true,h:"Sao chép xuống một hàng thì số hàng trong địa chỉ ô tăng 1: 5 × 5000."}]}],
+[{c:"Các nhận định về mạng xã hội và kênh trao đổi thông tin:",s:[
+ {t:"a) Thư điện tử, mạng xã hội, diễn đàn là những kênh trao đổi thông tin thông dụng trên Internet.",a:true,h:"Ba kênh quen thuộc trên Internet."},
+ {t:"b) Tham gia mạng xã hội giúp gắn kết bạn bè và cập nhật các vấn đề văn hoá, xã hội.",a:true,h:"Đây là lợi ích của mạng xã hội."},
+ {t:"c) Có thể tuỳ ý chia sẻ thông tin cá nhân (địa chỉ, số điện thoại…) nếu người đối thoại có vẻ thân thiện.",a:false,h:"Người “có vẻ” thân thiện vẫn có thể là kẻ xấu."},
+ {t:"d) Mai 12 tuổi muốn lập tài khoản Facebook (quy định từ 13 tuổi trở lên) nên khai sai năm sinh; việc này là hợp lí.",a:false,h:"Khai sai tuổi là vi phạm quy định của mạng xã hội."}]},
+ {c:"Các nhận định về ứng xử trên mạng:",s:[
+ {t:"a) Bắt nạt trên mạng là dùng Internet để đe doạ, làm nhục hoặc gây tổn thương người khác.",a:true,h:"Đây là định nghĩa bắt nạt trên mạng."},
+ {t:"b) Chia sẻ tin đồn chưa kiểm chứng về một bạn trong nhóm chat của lớp là vô hại vì chỉ trong nhóm nhỏ.",a:false,h:"Tin đồn vẫn làm tổn thương bạn, dù chỉ trong nhóm nhỏ."},
+ {t:"c) Nên kiểm tra lại nội dung trước khi đăng hoặc gửi để tránh hiểu lầm.",a:true,h:"Đọc lại trước khi gửi luôn là việc nên làm."},
+ {t:"d) Tuấn nhận tin nhắn “Bạn trúng thưởng điện thoại, hãy gửi mã OTP để nhận quà”, Tuấn không gửi mã, không nháy vào đường link và báo cho bố mẹ; Tuấn xử lí như vậy là đúng.",a:true,h:"Mã OTP tuyệt đối không đưa cho ai."}]},
+ {c:"Trang tính ghi nhiệt độ 5 ngày tại các ô B2, C2, D2, E2, F2 lần lượt là 30, 32, 28, 31, 29.",s:[
+ {t:"a) Vùng B2:F2 gồm 5 ô.",a:true,h:"Đếm các cột B, C, D, E, F."},
+ {t:"b) Các số nhiệt độ được tự động căn phải trong ô.",a:true,h:"Dữ liệu số căn phải."},
+ {t:"c) Công thức =MAX(B2:F2) cho kết quả 32.",a:true,h:"Tìm số lớn nhất trong 30, 32, 28, 31, 29."},
+ {t:"d) Công thức =AVERAGE(B2:F2) cho kết quả 31.",a:false,h:"Tổng là 150, chia cho 5."}]}]];
+
+const SHEETS={
+s1:{title:"Số sách quyên góp của các lớp",cols:"ABCDEF",r0:3,r1:7,hdr:3,cells:{A3:"STT",B3:"Loại sách",C3:"7A1",D3:"7A2",E3:"7A3",F3:"7A4",A4:1,B4:"Sách giáo khoa",C4:12,D4:15,E4:9,F4:20,A5:2,B5:"Truyện thiếu nhi",C5:8,D5:6,E5:14,F5:10,A6:3,B6:"Sách tham khảo",C6:5,D6:9,E6:7,F6:6,B7:"Tổng"}},
+s2:{title:"Dự kiến phân bố cây hoa cho các lớp",cols:"ABCDEF",r0:3,r1:7,hdr:3,cells:{A3:"STT",B3:"Tên cây",C3:"71",D3:"72",E3:"73",F3:"74",A4:1,B4:"Hoa mười giờ",C4:10,D4:6,E4:16,F4:8,A5:2,B5:"Hoa dạ yến thảo",C5:4,D5:12,E5:12,F5:11,A6:3,B6:"Hoa dừa cạn",C6:16,D6:7,E6:12,F6:10,B7:"Tổng"}},
+s3:{title:"Bảng điểm",cols:"ABCDEF",r0:3,r1:7,hdr:3,cells:{A3:"STT",B3:"Họ tên",C3:"Toán",D3:"Ngữ văn",E3:"Tin học",F3:"Điểm TB",A4:1,B4:"An",C4:8,D4:7,E4:9,A5:2,B5:"Bình",C5:6,D5:8,E5:7,A6:3,B6:"Chi",C6:9,D6:9,E6:10,A7:4,B7:"Dũng",C7:7,D7:6,E7:8}},
+s4:{cols:"ABC",r0:1,r1:2,cells:{A1:{v:"12/5/2024",al:"r"},A2:{v:"15/12/2024",al:"l"}},sel:"A1"},
+s5:{cols:"ABCDE",r0:1,r1:9,cells:{}},
+s6:{cols:"ABC",r0:1,r1:2,cells:{A1:{v:912345678,al:"r",raw:"0912345678"}},sel:"A1"}};
+
+const EXPL=[["có"],["địa chỉ"],["tính lại","tính toán lại","cập nhật","tính toán","tự tính lại"]];
+const TL=[
+[{t:"Câu 1 (1,5 điểm) – Tính tổng số sách",p:"Trang tính thống kê số sách quyên góp của 4 lớp. Gõ công thức vào ô trả lời rồi bấm Kiểm tra; kết quả sẽ hiện ngay trên trang tính.",sh:"s1",k:[
+ {y:"f",cell:"C7",exp:25,l:"a) Công thức tại ô C7 (tổng số sách lớp 7A1):",h:"Lớp 7A1 nằm ở cột C. Hãy cộng 3 ô từ C4 đến C6, hoặc dùng hàm SUM với vùng C4:C6.",sm:"=C4+C5+C6 hoặc =SUM(C4:C6)"},
+ {y:"f",cell:"F7",exp:36,l:"a) Sao chép công thức từ C7 sang F7. Ô F7 sẽ chứa công thức gì?",h:"Sao chép sang phải thì tên cột thay đổi: C → F, số hàng giữ nguyên.",sm:"=F4+F5+F6 hoặc =SUM(F4:F6)"},
+ {y:"n",l:"b) Nếu ô C5 đổi từ 8 thành 10 thì ô C7 bằng bao nhiêu?",ans:"27",h:"Tổng cũ là 25; ô C5 tăng thêm 2.",ok:s=>{s.cells.C5=10;s.f.C7=s.f.C7||"=C4+C5+C6";s.sel="C7";s.flash="C5"}},
+ {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL}]},
+ {t:"Câu 2 (1,0 điểm) – Lợi ích và rủi ro của mạng xã hội",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
+ {y:"c",x:"Lợi ích: giúp {0} với bạn bè; {1} các vấn đề văn hoá, xã hội mới. Rủi ro: là nạn nhân của {2} trực tuyến; thông tin {3} có thể bị đánh cắp và lợi dụng.",ans:[["gắn kết","kết nối"],["cập nhật","hiểu biết"],["bắt nạt"],["cá nhân"]]}]},
+ {t:"Câu 3 (0,5 điểm) – Vì sao ngày tháng căn phải, căn trái?",p:"Quan sát trang tính: 12/5/2024 được căn phải, còn 15/12/2024 bị căn trái.",sh:"s4",k:[
+ {y:"c",x:"Máy tính đang dùng định dạng {0}/{1}/năm. 12/5/2024 hợp lệ nên được hiểu là dữ liệu {2} (một dạng số) và căn {3}. 15/12/2024 không có tháng 15 nên bị hiểu là dữ liệu {4} và căn {5}.",ans:[["tháng"],["ngày"],["ngày tháng","ngày","số"],["phải"],["văn bản","chữ","kí tự","ký tự"],["trái"]]}]}],
+[{t:"Câu 1 (1,5 điểm) – Tính tổng số cây hoa",p:"Trang tính dự kiến phân bố cây hoa cho 4 lớp 71, 72, 73, 74.",sh:"s2",k:[
+ {y:"f",cell:"C7",exp:30,l:"a) Công thức tại ô C7 (tổng số cây lớp 71):",h:"Lớp 71 nằm ở cột C: cộng C4, C5, C6 hoặc dùng SUM(C4:C6).",sm:"=C4+C5+C6 hoặc =SUM(C4:C6)"},
+ {y:"f",cell:"E7",exp:40,l:"a) Công thức tại ô E7 (tổng số cây lớp 73):",h:"Lớp 73 nằm ở cột E: cộng các ô từ E4 đến E6.",sm:"=E4+E5+E6 hoặc =SUM(E4:E6)"},
+ {y:"n",l:"b) Nếu ô C4 đổi từ 10 thành 15 thì ô C7 bằng bao nhiêu?",ans:"35",h:"Tổng cũ là 30; ô C4 tăng thêm 5.",ok:s=>{s.cells.C4=15;s.f.C7=s.f.C7||"=C4+C5+C6";s.sel="C7";s.flash="C4"}},
+ {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi theo. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL}]},
+ {t:"Câu 2 (1,0 điểm) – Rủi ro và cách phòng tránh",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
+ {y:"c",x:"Rủi ro: dành quá nhiều {0} trực tuyến, ngắt kết nối với thế giới thực; là nạn nhân của {1} trực tuyến. Biện pháp: không chia sẻ thông tin {2} lên mạng; đặt mật khẩu {3} và không kết bạn với người lạ.",ans:[["thời gian"],["lừa đảo","bắt nạt","quấy rối"],["cá nhân"],["mạnh","khó đoán"]]}]},
+ {t:"Câu 3 (0,5 điểm) – Chọn vùng dữ liệu",p:"Bạn Lan muốn chọn khối ô từ A2 đến D8 để định dạng. Gõ địa chỉ vùng – vùng sẽ được tô màu trên trang tính.",sh:"s5",k:[
+ {y:"r",l:"Địa chỉ vùng từ ô A2 đến ô D8:",ans:"A2:D8",h:"Viết ô trên cùng bên trái, dấu hai chấm, rồi ô dưới cùng bên phải."},
+ {y:"n",l:"Vùng đó gồm bao nhiêu ô?",ans:"28",h:"Đếm số cột (A → D) nhân với số hàng (2 → 8)."},
+ {y:"c",l:"Cách chọn vùng:",x:"Nháy chuột vào ô {0} rồi {1} chuột đến ô {2}.",ans:[["A2"],["kéo thả","kéo","kéo rê","rê"],["D8"]]}]}],
+[{t:"Câu 1 (1,5 điểm) – Tính điểm trung bình",p:"Dùng hàm để tính điểm trung bình của từng bạn.",sh:"s3",k:[
+ {y:"f",cell:"F4",exp:8,req:"AVERAGE",l:"a) Công thức dùng hàm tại ô F4 (điểm TB của An):",h:"Điểm của An nằm ở vùng C4:E4. Dùng hàm tính trung bình cộng.",sm:"=AVERAGE(C4:E4)"},
+ {y:"f",cell:"F6",exp:28/3,req:"AVERAGE",l:"a) Công thức dùng hàm tại ô F6 (điểm TB của Chi):",h:"Bạn Chi ở hàng 6: vùng C6:E6.",sm:"=AVERAGE(C6:E6)"},
+ {y:"c",l:"b) Các bước sao chép công thức từ ô F4:",x:"Bước 1: chọn ô {0} chứa công thức. Bước 2: nhấn Ctrl + {1} để sao chép. Bước 3: chọn vùng {2}. Bước 4: nhấn Ctrl + {3} để dán.",ans:[["F4"],["C"],["F5:F7"],["V"]],ok:s=>{for(const r of [4,5,6,7])s.f["F"+r]=`=AVERAGE(C${r}:E${r})`;s.sel="F7";s.flash="F5"}}]},
+ {t:"Câu 2 (1,0 điểm) – Bảo vệ thông tin cá nhân",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
+ {y:"c",x:"Không nên đăng thông tin cá nhân vì kẻ xấu có thể {0} để {1}, mạo danh hoặc theo dõi, gây nguy hiểm cho em và gia đình. Biện pháp: đặt {2} mạnh, không dùng ngày sinh; không chia sẻ mã {3} cho bất kì ai.",ans:[["lợi dụng"],["lừa đảo","đe doạ","tống tiền"],["mật khẩu"],["OTP"]]}]},
+ {t:"Câu 3 (0,5 điểm) – Số điện thoại mất số 0",p:"Bạn Hùng nhập 0912345678 vào ô A1 nhưng ô chỉ hiện 912345678.",sh:"s6",k:[
+ {y:"live",l:"Thử gõ vào ô A1 (gõ 0912345678, rồi thử thêm dấu ' ở đầu):",def:"0912345678"},
+ {y:"c",x:"Phần mềm hiểu 0912345678 là dữ liệu {0} nên bỏ chữ số {1} ở đầu và căn phải. Khắc phục: gõ dấu {2} trước số, khi đó dữ liệu được hiểu là {3}.",ans:[["số"],["0","không"],["nháy đơn","'","nháy"],["văn bản","chữ"]]}]}]];
+
+const PART={mcq:{n:"Phần 1",t:"Trắc nghiệm",c:"#2f5bff"},ds:{n:"Phần 2",t:"Đúng – Sai",c:"#f26a10"},tl:{n:"Phần 3",t:"Tự luận",c:"#0c9a55"},mini:{n:"Phần 4",t:"Mini test",c:"#e8336f"}};
+
+const app=document.getElementById("app"),band=document.getElementById("band");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+const norm=s=>String(s).normalize("NFC").toLowerCase().replace(/[\s.,;!?…"“”]+/g,"");
+const same=(inp,list)=>{const a=norm(inp);if(!a)return false;return list.some(x=>{const b=norm(x);return a===b||deacc(a)===deacc(b)})};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fmt=v=>Number.isInteger(v)?String(v):(Math.round(v*100)/100).toFixed(2).replace(/0$/,"").replace(".",",");
+const L="ABCD";
+let timer=null,live=false,M=null,Q=null,D=null,T=null,cur="";
+
+/* ---------- formula engine ---------- */
+const cn=c=>[...c].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0);
+const cs=n=>{let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26}return s};
+const RX=/^([A-Z]{1,2})(\d+)$/;
+function expand(a,b){const[,c1,r1]=a.match(RX),[,c2,r2]=b.match(RX),o=[];for(let c=Math.min(cn(c1),cn(c2));c<=Math.max(cn(c1),cn(c2));c++)for(let r=Math.min(+r1,+r2);r<=Math.max(+r1,+r2);r++)o.push(cs(c)+r);return o}
+function raw(sh,ref){const c=sh.cells[ref];return c&&typeof c==="object"?c.v:c}
+function cval(sh,ref,seen){if(sh.f&&sh.f[ref]){if(seen.has(ref))throw"cyc";seen.add(ref);const v=run(sh.f[ref],sh,seen).v;seen.delete(ref);return v}const v=raw(sh,ref);return typeof v==="number"?v:null}
+function run(src,sh,seen=new Set()){
+ let s=src.replace(/\s+/g,"").toUpperCase().replace(/;/g,",");
+ if(s[0]!=="=")throw"eq";s=s.slice(1);let i=0;const refs=[],fns=[];const pk=()=>s[i];
+ const expr=()=>{let v=term();while(pk()==="+"||pk()==="-"){const o=s[i++],r=term();v=o==="+"?v+r:v-r}return v};
+ const term=()=>{let v=pw();while(pk()==="*"||pk()==="/"){const o=s[i++],r=pw();if(o==="/"){if(r===0)throw"div0";v=v/r}else v=v*r}return v};
+ const pw=()=>{let v=un();if(pk()==="^"){i++;v=Math.pow(v,pw())}return v};
+ const un=()=>{if(pk()==="-"){i++;return -un()}if(pk()==="+"){i++;return un()}return prim()};
+ const agg=(f,l)=>{const n=l.filter(x=>typeof x==="number");if(f==="SUM")return n.reduce((a,b)=>a+b,0);if(f==="COUNT")return n.length;if(!n.length){if(f==="AVERAGE")throw"div0";return 0}if(f==="AVERAGE")return n.reduce((a,b)=>a+b,0)/n.length;return f==="MAX"?Math.max(...n):Math.min(...n)};
+ const arg=()=>{let m=s.slice(i).match(/^([A-Z]{1,2}\d+):([A-Z]{1,2}\d+)/);if(m){i+=m[0].length;const c=expand(m[1],m[2]);refs.push(...c);return c.map(x=>cval(sh,x,seen))}return[expr()]};
+ const prim=()=>{let m;const r=s.slice(i);
+  if(pk()==="("){i++;const v=expr();if(s[i++]!==")")throw"syn";return v}
+  if(m=r.match(/^(SUM|AVERAGE|MAX|MIN|COUNT)\(/)){i+=m[0].length;fns.push(m[1]);const l=[];if(pk()!==")"){l.push(...arg());while(pk()===","){i++;l.push(...arg())}}if(s[i++]!==")")throw"syn";return agg(m[1],l)}
+  if(m=r.match(/^[A-Z]{1,2}\d+/)){i+=m[0].length;if(pk()===":")throw"syn";refs.push(m[0]);return cval(sh,m[0],seen)??0}
+  if(m=r.match(/^\d+(\.\d+)?/)){i+=m[0].length;return+m[0]}
+  throw"syn"};
+ const v=expr();if(i<s.length)throw"syn";return{v,refs,fns,s:"="+s}}
+function checkF(inp,k,sh){
+ const t=inp.trim();if(!t)return{ok:false,m:"Hãy nhập công thức vào ô trả lời."};
+ const s=t.replace(/\s+/g,"").toUpperCase();
+ if(s[0]!=="=")return{ok:false,m:"Công thức phải bắt đầu bằng dấu = ."};
+ let r;try{r=run(s,sh)}catch(e){return{ok:false,m:e==="div0"?"Công thức đang chia cho 0 hoặc tính trên vùng trống.":"Công thức chưa đúng cú pháp. Kiểm tra dấu ngoặc ( ), dấu hai chấm : và tên hàm."}}
+ if(!r.refs.length)return{ok:false,m:"Hãy dùng địa chỉ ô (ví dụ C4) thay vì gõ số trực tiếp, để kết quả tự cập nhật khi dữ liệu thay đổi."};
+ if(r.refs.includes(k.cell))return{ok:false,m:`Công thức không được chứa chính ô ${k.cell}.`};
+ if(k.req&&!r.fns.includes(k.req))return{ok:false,m:`Câu này yêu cầu dùng hàm ${k.req}.`,h:1};
+ if(Math.abs(r.v-k.exp)>0.01)return{ok:false,m:`Công thức của em cho kết quả ${fmt(r.v)} – chưa đúng.`,h:1};
+ return{ok:true,m:`Chính xác! ${k.cell} = ${fmt(r.v)}`,f:r.s}}
+
+/* ---------- spreadsheet view ---------- */
+function sheetHTML(sh){
+ const cols=[...sh.cols],sel=sh.sel||"",hl=sh.hl?new Set(expand(...sh.hl)):null;
+ const fbar=sel?(sh.f&&sh.f[sel])||((c=>c&&typeof c==="object"?(c.raw??c.v):c)(sh.cells[sel])??""):"";
+ let h=`<div class="xl"><div class="xlbar"><span class="nb">${esc(sel||cols[0]+sh.r0)}</span><span class="fxl">fx</span><span class="fbar">${esc(fbar)}</span></div><div class="scroll"><table class="sheet"><thead><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+ if(sh.title)h+=`<tr><th>1</th><td colspan="${cols.length}" class="ttl">${esc(sh.title)}</td></tr><tr><th>2</th>${cols.map(()=>"<td></td>").join("")}</tr>`;
+ for(let r=sh.r0;r<=sh.r1;r++){h+=`<tr><th>${r}</th>`+cols.map(c=>{const ref=c+r;let cls=[],txt="";
+  if(sh.f&&sh.f[ref]){try{txt=fmt(run(sh.f[ref],sh).v)}catch(e){txt="#LỖI"}cls.push("num","calc")}
+  else{const c0=sh.cells[ref];if(c0!=null){const v=typeof c0==="object"?c0.v:c0;txt=typeof v==="number"?fmt(v):v;if(typeof c0==="object"&&c0.al)cls.push(c0.al==="r"?"num":"");else if(typeof v==="number")cls.push("num");if(r===sh.hdr)cls.push("hd")}}
+  if(ref===sel)cls.push("sel");if(hl&&hl.has(ref))cls.push("hl");if(ref===sh.flash)cls.push("flash");
+  return`<td class="${cls.join(" ")}">${esc(txt)}</td>`}).join("")+"</tr>"}
+ return h+"</tbody></table></div></div>"}
+
+/* ---------- navigation ---------- */
+function go(fn){clearInterval(timer);timer=null;window.scrollTo(0,0);fn()}
+function leave(fn){if(live)modal("Em đang làm bài. Thoát ra sẽ mất toàn bộ bài làm này.","Thoát",()=>{live=false;go(fn)});else go(fn)}
+function setC(p){document.documentElement.style.setProperty("--c",PART[p]?PART[p].c:"#2f5bff");band.classList.toggle("slim",!!p);cur=p||""}
+function top(p,title,right){return`<div class="top"><button class="back" data-act="home">← Trang chủ</button><button class="back" data-act="part" data-p="${p}">${PART[p].t}</button><h2>${esc(title)}</h2>${right?`<span class="chip" id="chip">${right}</span>`:""}</div>`}
+const ICON={
+mcq:`<svg viewBox="0 0 64 64"><rect x="8" y="5" width="48" height="54" rx="9" fill="#fff"/><g stroke="#2f5bff" stroke-width="3.5" fill="none"><circle cx="20" cy="19" r="5"/><circle cx="20" cy="32" r="5" fill="#2f5bff"/><circle cx="20" cy="45" r="5"/></g><path d="M31 19h15M31 32h17M31 45h11" stroke="#c7d3ff" stroke-width="5" stroke-linecap="round"/></svg>`,
+ds:`<svg viewBox="0 0 64 64"><rect x="4" y="9" width="56" height="20" rx="10" fill="#fff"/><path d="M14 19l5 5 9-10" stroke="#0c9a55" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 19h16" stroke="#ffd3b5" stroke-width="5" stroke-linecap="round"/><rect x="4" y="35" width="56" height="20" rx="10" fill="#fff"/><path d="M15 40l10 10M25 40l-10 10" stroke="#e5362f" stroke-width="4" stroke-linecap="round"/><path d="M36 45h12" stroke="#ffd3b5" stroke-width="5" stroke-linecap="round"/></svg>`,
+tl:`<svg viewBox="0 0 64 64"><rect x="5" y="6" width="54" height="52" rx="8" fill="#fff"/><text x="12" y="23" font-size="13" font-weight="800" font-style="italic" fill="#0c9a55" font-family="sans-serif">fx</text><path d="M28 19h24" stroke="#bfe8d2" stroke-width="5" stroke-linecap="round"/><g stroke="#bfe8d2" stroke-width="2"><path d="M5 30h54M5 44h54M23 30v28M41 30v28"/></g><rect x="23" y="30" width="18" height="14" fill="none" stroke="#0c9a55" stroke-width="3.5"/></svg>`,
+mini:`<svg viewBox="0 0 64 64"><rect x="26" y="3" width="12" height="8" rx="3" fill="#fff"/><circle cx="32" cy="37" r="23" fill="#fff"/><circle cx="32" cy="37" r="17" fill="none" stroke="#ffc2d6" stroke-width="4"/><path d="M32 20a17 17 0 0 1 16 11" fill="none" stroke="#e8336f" stroke-width="4" stroke-linecap="round"/><path d="M32 37V25M32 37l8 6" stroke="#141b3d" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="37" r="3.5" fill="#e8336f"/></svg>`};
+function home(){setC("");live=false;
+ const D0=[["mcq","3 đề · 16 câu mỗi đề. Chọn sai được làm lại, có gợi ý sát đáp án."],["ds","3 đề · 3 câu × 4 ý. Sai thì xem gợi ý rồi chọn lại."],["tl","Trang tính mô phỏng: gõ công thức, điền từ khoá còn thiếu."],["mini","3 đề tổng hợp, đếm ngược 30 phút. Nộp bài mới hiện đáp án."]];
+ app.innerHTML=`<div class="cards">${D0.map(([p,d])=>`<button class="card" style="--c:${PART[p].c}" data-act="part" data-p="${p}"><small>${PART[p].n}</small><h2>${PART[p].t}</h2><p>${d}</p>${ICON[p]}<span class="go">Bắt đầu →</span></button>`).join("")}</div>`}
+function choose(p){setC(p);
+ const how={mcq:["Mỗi câu chọn một đáp án.","Chọn sai: đáp án đó chuyển đỏ và hiện gợi ý – em chọn lại đến khi đúng.","Ô số màu xanh: đúng ngay lần đầu; màu vàng: đúng sau khi làm lại."],ds:["Mỗi ý bấm Đúng hoặc Sai.","Chọn sai sẽ hiện gợi ý, em chọn lại.","Cuối đề có điểm tính theo lần chọn đầu tiên."],tl:["Ô có dạng công thức: gõ công thức bắt đầu bằng dấu =, kết quả hiện trên trang tính.","Câu lí thuyết: điền từ khoá còn thiếu.","Không phân biệt chữ hoa, chữ thường hay khoảng cách. Nhấn Enter để kiểm tra nhanh."],mini:["Mỗi đề gồm 16 câu trắc nghiệm, 3 câu đúng/sai và 6 ô tự luận.","Đồng hồ đếm ngược 30 phút; hết giờ bài tự nộp.","Đáp án chỉ hiện sau khi bấm Nộp bài."]}[p];
+ const sub=p==="mini"?["Trộn câu từ đề 1, 2, 3","Trộn câu từ đề 2, 3, 1","Trộn câu từ đề 3, 1, 2"]:p==="mcq"?["16 câu","16 câu","16 câu"]:p==="ds"?["3 câu · 12 ý","3 câu · 12 ý","3 câu · 12 ý"]:["3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng"];
+ app.innerHTML=`<div class="top"><button class="back" data-act="home">← Trang chủ</button><h2>${PART[p].n} · ${PART[p].t}</h2></div><div class="howto"><b>Cách làm</b><ul>${how.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="pick">${[0,1,2].map(d=>`<button class="pk" data-act="open" data-p="${p}" data-d="${d}"><b>${p==="mini"?"Mini test":"Đề"} ${d+1}</b><span>${sub[d]}${p==="mini"?" · 30 phút":""}</span><i>Vào làm →</i></button>`).join("")}</div>`}
+
+/* ---------- Phần 1 ---------- */
+function startMcq(d){Q={d,i:0,st:MC[d].map(()=>({bad:[],ok:false,first:null})),last:-1};renderMcq()}
+function renderMcq(){const q=MC[Q.d][Q.i],s=Q.st[Q.i],dn=Q.st.filter(x=>x.ok).length;
+ app.innerHTML=top("mcq",`Trắc nghiệm · Đề ${Q.d+1}`,`${dn}/16 câu xong`)+`<div class="prog"><i style="width:${dn/16*100}%"></i></div>
+ <div class="dots">${Q.st.map((x,i)=>`<button class="dot ${x.ok?(x.first?"g":"y"):""} ${i===Q.i?"cur":""}" data-act="nav" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join("")}</div>
+ <article class="qcard"><div class="qn">Câu ${Q.i+1}/16</div><h3 class="qt">${esc(q.q)}</h3>
+ <div class="opts">${q.o.map((o,k)=>{const c=s.ok&&k===q.a?"right":s.bad.includes(k)?"wrong"+(k===Q.last?" new":""):"";return`<button class="opt ${c}" data-act="opt" data-k="${k}" ${s.ok||s.bad.includes(k)?"disabled":""}><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>
+ ${s.ok?`<div class="fb good">${s.first?"Chính xác ngay lần đầu!":"Đúng rồi!"} Đáp án ${L[q.a]}.</div>`:s.bad.length?`<div class="fb badt">Chưa đúng – em đọc gợi ý rồi chọn lại nhé.</div><div class="hint"><b>Gợi ý:</b> ${esc(q.h)}</div>`:""}</article>
+ <div class="navrow"><button class="btn ghost" data-act="prev" ${Q.i?"":"disabled"}>← Câu trước</button><button class="btn" data-act="next">${Q.i<15?"Câu tiếp →":"Xem kết quả"}</button></div>`;Q.last=-1}
+function pickMcq(k){const q=MC[Q.d][Q.i],s=Q.st[Q.i];if(s.ok||s.bad.includes(k))return;if(k===q.a){s.ok=true;if(s.first===null)s.first=true}else{s.bad.push(k);s.first=false;Q.last=k}renderMcq()}
+function resMcq(){const f=Q.st.filter(x=>x.first===true).length,dn=Q.st.filter(x=>x.ok).length,rv=Q.st.map((x,i)=>x.first!==true?i+1:0).filter(Boolean);
+ app.innerHTML=top("mcq",`Kết quả · Trắc nghiệm Đề ${Q.d+1}`)+`<section class="res"><div class="big">${f}<small>/16</small></div><p>câu đúng ngay lần đầu · ${dn}/16 câu đã hoàn thành · điểm quy đổi ${fmt(f*0.25)}/4</p>${rv.length?`<div class="hint"><b>Nên xem lại:</b> Câu ${rv.join(", ")}</div>`:`<div class="fb good">Xuất sắc! Em đúng tất cả ngay lần đầu.</div>`}<div class="navrow"><button class="btn ghost" data-act="part" data-p="mcq">Chọn đề khác</button><button class="btn" data-act="open" data-p="mcq" data-d="${Q.d}">Làm lại đề này</button></div></section>`}
+
+/* ---------- Phần 2 ---------- */
+function startDs(d){D={d,j:0,st:DS[d].map(c=>c.s.map(()=>({bad:null,ok:false,first:null}))),last:""};renderDs()}
+function renderDs(){const C=DS[D.d][D.j],S=D.st[D.j],all=D.st.flat(),dn=all.filter(x=>x.ok).length;
+ app.innerHTML=top("ds",`Đúng – Sai · Đề ${D.d+1}`,`${dn}/12 ý xong`)+`<div class="prog"><i style="width:${dn/12*100}%"></i></div>
+ <div class="tabs">${DS[D.d].map((_,j)=>`<button class="tab ${j===D.j?"cur":""} ${D.st[j].every(x=>x.ok)?"done":""}" data-act="dsj" data-j="${j}">Câu ${j+1}</button>`).join("")}</div>
+ <article class="qcard"><div class="qn">Câu ${D.j+1}/3</div><p class="ctx">${esc(C.c)}</p>
+ ${C.s.map((x,k)=>{const s=S[k];const b=v=>{const c=s.ok&&v===x.a?"right":s.bad===v&&!s.ok?"wrong"+(D.last===k+""+v?" new":""):"";return`<button class="tf ${c}" data-act="dsp" data-k="${k}" data-v="${v?1:0}" ${s.ok||s.bad===v?"disabled":""}>${v?"Đúng":"Sai"}</button>`};
+ return`<div class="st"><div>${esc(x.t)}</div><div class="tfs">${b(true)}${b(false)}</div>${s.ok?`<div class="fb good">${s.first?"Chính xác!":"Đúng rồi!"} Ý này ${x.a?"ĐÚNG":"SAI"}.</div>`:s.bad!==null?`<div class="hint"><b>Gợi ý:</b> ${esc(x.h)}</div>`:""}</div>`}).join("")}</article>
+ <div class="navrow"><button class="btn ghost" data-act="dsj" data-j="${D.j-1}" ${D.j?"":"disabled"}>← Câu trước</button>${D.j<2?`<button class="btn" data-act="dsj" data-j="${D.j+1}">Câu tiếp →</button>`:`<button class="btn" data-act="dsres">Xem kết quả</button>`}</div>`;D.last=""}
+function pickDs(k,v){const s=D.st[D.j][k],a=DS[D.d][D.j].s[k].a;if(s.ok)return;if(v===a){s.ok=true;if(s.first===null)s.first=true}else{s.bad=v;s.first=false;D.last=k+""+v}renderDs()}
+const DSP=[0,0.1,0.25,0.5,1];
+function resDs(){const per=D.st.map(c=>c.filter(x=>x.first===true).length),pts=per.reduce((a,n)=>a+DSP[n],0);
+ app.innerHTML=top("ds",`Kết quả · Đúng – Sai Đề ${D.d+1}`)+`<section class="res"><div class="big">${fmt(pts)}<small>/3 điểm</small></div><p>Tính theo lần chọn đầu tiên, thang điểm Công văn 7991 (đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0).</p><div class="parts">${per.map((n,j)=>`<div>Câu ${j+1}<b>${n}/4 ý</b>${fmt(DSP[n])} điểm</div>`).join("")}</div><div class="navrow"><button class="btn ghost" data-act="part" data-p="ds">Chọn đề khác</button><button class="btn" data-act="open" data-p="ds" data-d="${D.d}">Làm lại đề này</button></div></section>`}
+
+/* ---------- Phần 3 ---------- */
+const gapW=a=>Math.max(5,...a.map(x=>x.length))+3;
+function clozeHTML(k,id,dis){return`<p class="cloze">${esc(k.x).replace(/\{(\d)\}/g,(_,b)=>`<input class="gap" id="in-${id}-${b}" data-id="${id}" style="width:${gapW(k.ans[b])}ch" autocomplete="off" aria-label="Chỗ trống ${+b+1}" ${dis||""}><span class="gnum">${+b+1}</span>`)}</p>`}
+function taskHTML(k,id){const b=`<button class="btn" data-act="chk" data-id="${id}">Kiểm tra</button>`;
+ if(k.y==="f")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" placeholder="=..." autocomplete="off" spellcheck="false">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
+ if(k.y==="n"||k.y==="r")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" ${k.y==="r"?'data-rng="1" placeholder="Ví dụ: B2:C5"':'inputmode="decimal"'} autocomplete="off" spellcheck="false">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
+ if(k.y==="live")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-live="${id}" value="${esc(k.def)}" autocomplete="off"></div></div>`;
+ return`<div class="tk">${k.l?`<span class="lb">${esc(k.l)}</span>`:""}${clozeHTML(k,id)}<div class="row">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`}
+function startTl(d){T={d,sh:{},done:new Set()};TL[d].forEach((c,ci)=>{if(c.sh){T.sh[ci]=clone(SHEETS[c.sh]);T.sh[ci].f={}}});
+ const tot=TL[d].reduce((a,c)=>a+c.k.filter(k=>k.y!=="live").length,0);T.tot=tot;
+ app.innerHTML=top("tl",`Tự luận · Đề ${d+1}`,`0/${tot} ý xong`)+TL[d].map((c,ci)=>`<section class="task-card"><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p>${c.sh?`<div id="sh-${ci}">${sheetHTML(T.sh[ci])}</div>`:""}${c.k.map((k,ti)=>taskHTML(k,ci+"-"+ti)).join("")}</section>`).join("")+`<div class="navrow"><button class="btn ghost" data-act="part" data-p="tl">Chọn đề khác</button><button class="btn" data-act="open" data-p="tl" data-d="${d}">Làm lại từ đầu</button></div>`}
+function redraw(ci){const el=document.getElementById("sh-"+ci);if(el)el.innerHTML=sheetHTML(T.sh[ci]);T.sh[ci].flash=null}
+function lockIn(el){el.classList.remove("no");el.classList.add("ok");el.disabled=true}
+function hintBox(id,html){document.getElementById("h-"+id).innerHTML=html?`<div class="hint"><b>Gợi ý:</b> ${html}</div>`:""}
+function gapHint(a){const w=a[0],n=w.split(" ").length;return`bắt đầu bằng “${esc(w[0])}”, gồm ${n} ${n>1?"tiếng":"từ"}`}
+function done(id){T.done.add(id);const c=document.getElementById("chip");if(c)c.textContent=`${T.done.size}/${T.tot} ý xong`}
+function checkTask(id){if(T.done.has(id))return;const[ci,ti]=id.split("-").map(Number),k=TL[T.d][ci].k[ti],sh=T.sh[ci],fb=document.getElementById("fb-"+id);
+ const ok=()=>{fb.className="fb good";hintBox(id,"");done(id);if(k.ok&&sh){k.ok(sh)}if(sh)redraw(ci)};
+ const no=(m,h)=>{fb.className="fb badt";fb.textContent=m;hintBox(id,h?esc(h):"")};
+ if(k.y==="c"){let all=true,hs=[];k.ans.forEach((a,b)=>{const el=document.getElementById(`in-${id}-${b}`);if(el.disabled)return;if(same(el.value,a))lockIn(el);else{all=false;el.classList.add("no");hs.push(`<li>Chỗ trống ${b+1}: ${gapHint(a)}</li>`)}});
+  if(all){fb.textContent="Chính xác! Em đã điền đúng tất cả từ khoá.";ok()}else no("Còn chỗ trống chưa đúng (ô viền đỏ). Sửa lại rồi bấm Kiểm tra.",null),document.getElementById("h-"+id).innerHTML=`<div class="hint"><b>Gợi ý:</b><ol>${hs.join("")}</ol></div>`;return}
+ const el=document.getElementById("in-"+id);
+ if(k.y==="f"){const r=checkF(el.value,k,sh);if(r.ok){lockIn(el);sh.f[k.cell]=r.f;sh.sel=k.cell;sh.flash=k.cell;fb.textContent=r.m;ok()}else{el.classList.add("no");no(r.m,r.h?k.h:null)}return}
+ if(k.y==="r"){const v=el.value.replace(/\s+/g,"").toUpperCase();if(v===k.ans){lockIn(el);sh.hl=k.ans.split(":");fb.textContent=`Chính xác! Vùng ${k.ans}.`;ok()}else{el.classList.add("no");no(v?"Chưa đúng địa chỉ vùng.":"Hãy nhập địa chỉ vùng.",k.h)}return}
+ if(same(el.value.replace(",","."),[k.ans])){lockIn(el);fb.textContent=`Chính xác! Đáp án: ${k.ans}.`;ok()}else{el.classList.add("no");no(el.value.trim()?"Chưa đúng, em tính lại nhé.":"Hãy nhập câu trả lời.",k.h)}}
+function liveCell(el){const[ci]=el.dataset.live.split("-").map(Number),sh=T.sh[ci],v=el.value;
+ if(v.startsWith("'"))sh.cells.A1={v:v.slice(1),al:"l",raw:v};else if(/^-?\d+([.,]\d+)?$/.test(v.trim()))sh.cells.A1={v:parseFloat(v.trim().replace(",",".")),al:"r",raw:v};else sh.cells.A1={v:v,al:"l"};sh.sel="A1";redraw(ci)}
+function liveRange(el){const[ci]=el.dataset.id.split("-").map(Number),sh=T.sh[ci],v=el.value.replace(/\s+/g,"").toUpperCase(),m=v.match(/^([A-E][1-9]):([A-E][1-9])$/);sh.hl=m?[m[1],m[2]]:null;sh.sel=m?m[1]:"";redraw(ci)}
+
+/* ---------- Phần 4 ---------- */
+function startMini(k){const mc=MC[0].map((_,n)=>MC[(n+k)%3][n]),ds=[0,1,2].map(j=>DS[(j+k)%3][j]),c1=TL[k][0],sh=clone(SHEETS[c1.sh]);sh.f={};
+ M={k,mc,ds,sh,fs:c1.k.filter(x=>x.y==="f"),cz:TL[(k+1)%3][1].k[0],czt:TL[(k+1)%3][1].t,amc:Array(16).fill(null),ads:ds.map(()=>[null,null,null,null]),end:Date.now()+30*60e3};
+ live=true;
+ app.innerHTML=top("mini",`Mini test ${k+1}`)+`<div class="timer" id="tm"><span class="clock"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18v-7M13 3h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span id="clk">30:00</span></span><span class="cnt" id="cnt"></span><button class="btn" data-act="submit">Nộp bài</button></div>
+ <h3 class="sec">Phần I. Trắc nghiệm (4,0 điểm)</h3>${M.mc.map((q,n)=>`<div class="mq" id="mq-${n}"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-act="mo" data-n="${n}" data-k="${j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}
+ <h3 class="sec">Phần II. Đúng – Sai (3,0 điểm)</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="st" id="md-${j}-${i}"><div>${esc(x.t)}</div><div class="tfs"><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="1">Đúng</button><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="0">Sai</button></div></div>`).join("")}</div>`).join("")}
+ <h3 class="sec">Phần III. Tự luận (3,0 điểm)</h3><div class="mq"><p class="ctx"><b>Câu 1.</b> ${esc(c1.p)}</p>${sheetHTML(M.sh)}${M.fs.map((f,i)=>`<div class="tk"><label for="mf-${i}">${esc(f.l)}</label><input class="ans" id="mf-${i}" placeholder="=..." autocomplete="off" spellcheck="false"></div>`).join("")}</div>
+ <div class="mq"><p class="ctx"><b>Câu 2.</b> ${esc(M.czt.replace(/^Câu \d \([^)]*\) – /,""))}: điền từ khoá còn thiếu.</p>${clozeHTML(M.cz,"m")}</div>
+ <div class="navrow"><span></span><button class="btn" data-act="submit">Nộp bài</button></div>`;
+ count();timer=setInterval(tick,1000);tick()}
+function count(){if(!M)return;let n=M.amc.filter(x=>x!==null).length+M.ads.flat().filter(x=>x!==null).length;M.fs.forEach((_,i)=>{const e=document.getElementById("mf-"+i);if(e&&e.value.trim())n++});M.cz.ans.forEach((_,b)=>{const e=document.getElementById("in-m-"+b);if(e&&e.value.trim())n++});M.tot=16+12+M.fs.length+M.cz.ans.length;M.n=n;const c=document.getElementById("cnt");if(c)c.textContent=`Đã làm ${n}/${M.tot} câu/ý`}
+function tick(){const r=M.end-Date.now(),el=document.getElementById("clk");if(!el)return;if(r<=0){el.textContent="00:00";submit(true);return}const s=Math.ceil(r/1000);el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;document.getElementById("tm").classList.toggle("warn",s<=300)}
+function submit(auto){if(!live)return;if(auto){finish(true);return}count();const u=M.tot-M.n;modal(u?`Em còn ${u} câu/ý chưa làm. Vẫn nộp bài?`:"Em đã làm hết. Nộp bài ngay?","Nộp bài",()=>finish(false))}
+function finish(auto){clearInterval(timer);timer=null;live=false;
+ const fv=M.fs.map((_,i)=>document.getElementById("mf-"+i).value),cv=M.cz.ans.map((_,b)=>document.getElementById("in-m-"+b).value);
+ const mcOK=M.mc.map((q,n)=>M.amc[n]===q.a),p1=mcOK.filter(Boolean).length*0.25;
+ const dsOK=M.ds.map((c,j)=>c.s.map((x,i)=>M.ads[j][i]===x.a)),p2=dsOK.reduce((a,r)=>a+DSP[r.filter(Boolean).length],0);
+ const fresh=clone(SHEETS[TL[M.k][0].sh]);fresh.f={};
+ const fOK=M.fs.map((f,i)=>checkF(fv[i],f,fresh).ok),cOK=M.cz.ans.map((a,b)=>same(cv[b],a)),per=3/(fOK.length+cOK.length),p3=(fOK.filter(Boolean).length+cOK.filter(Boolean).length)*per;
+ const tot=Math.round((p1+p2+p3)*100)/100;
+ if(window.parent!==window){window.parent.postMessage({type:'ics-score',activity:'tin7-cuoi-ki-1',score:tot},window.location.origin)}window.scrollTo(0,0);
+ const mk=b=>`<span class="mk ${b?"y":"n"}">${b?"Đúng":"Sai"}</span>`;
+ app.innerHTML=top("mini",`Kết quả · Mini test ${M.k+1}`)+`<section class="res">${auto?`<div class="fb badt">Hết giờ – bài làm đã được tự động nộp.</div>`:""}<div class="big">${fmt(tot)}<small>/10 điểm</small></div><div class="parts"><div>Trắc nghiệm<b>${fmt(p1)}/4</b>${mcOK.filter(Boolean).length}/16 câu đúng</div><div>Đúng – Sai<b>${fmt(p2)}/3</b>${dsOK.flat().filter(Boolean).length}/12 ý đúng</div><div>Tự luận<b>${fmt(p3)}/3</b>${fOK.filter(Boolean).length+cOK.filter(Boolean).length}/${fOK.length+cOK.length} ô đúng</div></div><div class="navrow"><button class="btn ghost" data-act="part" data-p="mini">Chọn đề khác</button><button class="btn" data-act="open" data-p="mini" data-d="${M.k}">Làm lại đề này</button></div></section>
+ <h3 class="sec">Đáp án Phần I</h3>${M.mc.map((q,n)=>`<div class="mq"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)} ${mk(mcOK[n])}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt ${j===q.a?"right":j===M.amc[n]?"wrong":""}" disabled><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div>${M.amc[n]===null?`<small>Em chưa chọn đáp án.</small>`:""}</div>`).join("")}
+ <h3 class="sec">Đáp án Phần II</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="rv ${dsOK[j][i]?"":"x"}">${esc(x.t)}<small>Em chọn: ${M.ads[j][i]===null?"chưa chọn":M.ads[j][i]?"Đúng":"Sai"} · Đáp án: <b>${x.a?"Đúng":"Sai"}</b></small></div>`).join("")}</div>`).join("")}
+ <h3 class="sec">Đáp án Phần III</h3><div class="mq">${M.fs.map((f,i)=>`<div class="rv ${fOK[i]?"":"x"}">${esc(f.l)}<small>Em nhập: ${esc(fv[i].trim()||"(để trống)")} · Đáp án: <b>${esc(f.sm)}</b></small></div>`).join("")}${M.cz.ans.map((a,b)=>`<div class="rv ${cOK[b]?"":"x"}">Câu 2 – chỗ trống ${b+1}<small>Em điền: ${esc(cv[b].trim()||"(để trống)")} · Đáp án: <b>${esc(a.join(" / "))}</b></small></div>`).join("")}<p class="cloze">${esc(M.cz.x).replace(/\{(\d)\}/g,(_,b)=>`<b>${esc(M.cz.ans[b][0])}</b>`)}</p></div>`}
+function markMini(sel,btn){document.querySelectorAll(sel).forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");count()}
+
+/* ---------- modal & events ---------- */
+const mo=document.getElementById("modal");let mfn=null;
+function modal(msg,yes,fn){document.getElementById("mmsg").textContent=msg;document.getElementById("myes").textContent=yes;mfn=fn;mo.classList.add("on");document.getElementById("myes").focus()}
+document.getElementById("mno").onclick=()=>{mo.classList.remove("on");mfn=null};
+document.getElementById("myes").onclick=()=>{mo.classList.remove("on");const f=mfn;mfn=null;f&&f()};
+const START={mcq:startMcq,ds:startDs,tl:startTl,mini:startMini};
+const ACT={
+ home:()=>leave(home),part:d=>leave(()=>choose(d.p)),open:d=>leave(()=>{setC(d.p);START[d.p](+d.d)}),
+ opt:d=>pickMcq(+d.k),nav:d=>{Q.i=+d.i;renderMcq()},prev:()=>{Q.i--;renderMcq()},next:()=>{if(Q.i<15){Q.i++;renderMcq()}else resMcq();window.scrollTo(0,0)},
+ dsp:d=>pickDs(+d.k,d.v==="1"),dsj:d=>{D.j=+d.j;renderDs();window.scrollTo(0,0)},dsres:()=>resDs(),
+ chk:d=>checkTask(d.id),
+ mo:(d,b)=>{if(!live)return;M.amc[+d.n]=+d.k;markMini(`#mq-${d.n} .opt`,b)},
+ md:(d,b)=>{if(!live)return;M.ads[+d.j][+d.i]=d.v==="1";markMini(`#md-${d.j}-${d.i} .tf`,b)},
+ submit:()=>submit(false)};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act]?.(b.dataset,b)});
+app.addEventListener("input",e=>{const el=e.target;if(el.dataset.live)liveCell(el);else if(el.dataset.rng&&!el.disabled)liveRange(el);if(el.classList.contains("no"))el.classList.remove("no");if(live)count()});
+app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.id&&e.target.dataset.id!=="m"&&T&&!live){e.preventDefault();checkTask(e.target.dataset.id)}});
+document.addEventListener("keydown",e=>{if(mo.classList.contains("on")){if(e.key==="Escape")document.getElementById("mno").click();return}if(cur==="mcq"&&Q&&document.querySelector(".qcard")&&!/INPUT/.test(e.target.tagName)){const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0)pickMcq(k%4)}});
+home();
+}
+</script>
+</body>
+</html>

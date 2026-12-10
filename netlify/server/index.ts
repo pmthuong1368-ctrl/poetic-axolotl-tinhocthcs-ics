@@ -11,7 +11,9 @@ const ACTIVITIES = new Set([
   "tin6-cuoi-ki-1-de2",
   "tin7-chuong4",
   "tin7-bang-tinh",
+  "tin7-cuoi-ki-1",
   "tin8-cuoi-ki-1",
+  "tin9-cuoi-ki-1",
 ]);
 
 const json = (data: unknown, status = 200) =>
@@ -42,11 +44,12 @@ async function leaderboard() {
   const result = await db.execute(sql`
     SELECT s.full_name AS "fullName", s.class_name AS "className",
            COUNT(*)::int AS "attempts",
-           SUM(ROUND(result.score::numeric, 2))::float AS "total"
+           SUM(ROUND(result.score::numeric, 2))::float AS "total",
+           AVG(ROUND(result.score::numeric, 2)) AS "average"
     FROM ${scores} result
     JOIN ${students} s ON s.id = result.student_id
     GROUP BY s.id, s.full_name, s.class_name, s.created_at
-    ORDER BY "attempts" DESC, "total" DESC, s.created_at ASC, s.id ASC
+    ORDER BY "average" DESC, "attempts" DESC, "total" DESC, s.created_at ASC, s.id ASC
     LIMIT 40
   `);
   return ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as unknown[];

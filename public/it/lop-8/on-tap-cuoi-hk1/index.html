@@ -200,15 +200,17 @@ function mini(k){const P=`Phần 4 › Minitest ${k+1}`,M=[],D=[];
  body.append(c3);
  const msg=el("div"),sb=el("button","btn","Nộp bài");body.append(msg,el("div","row"));body.lastChild.append(sb);
  function finish(){if(sub)return;sub=true;clearInterval(timer);sb.remove();let s=0,det=[];
+  const durationMs=Math.max(1,Math.round(performance.now()-honorStartedAt));
   M.forEach((q,i)=>{const cs=body.querySelectorAll(".card")[i],bs=cs.querySelectorAll(".opt");bs.forEach((b,j)=>{b.disabled=true;if(L[j]===q.a)b.classList.add("ok");else if(sel[i]===L[j])b.classList.add("bad")});if(sel[i]===q.a)s+=.5});
   D.forEach((q,i)=>{const cs=body.querySelectorAll(".card")[12+i];[...cs.querySelectorAll(".ds")].forEach((r,j)=>{const bs=r.querySelectorAll("button"),v=dv[i+"-"+j],c=q.items[j][1];bs.forEach((b,z)=>{b.disabled=true;if((z==0)===c)b.classList.add("ok");else if(v!==undefined&&(z==0)===v)b.classList.add("bad")});if(v===c)s+=.25})});
   F.forEach((f,i)=>{const o=okF(fv[i].value,f.a);fv[i].readOnly=true;fv[i].className="f "+(o?"ok":"bad");if(o)s+=1;else fv[i].parentNode.append(el("div","bw","Đáp án: "+f.a[0]))});
   tm.remove();const r=el("div","card",`<p class="score">${s.toFixed(2).replace(/\.?0+$/,"")}/10</p><h2>Kết quả minitest ${k+1}</h2><p>Đáp án đúng được tô xanh, lựa chọn sai của bạn tô đỏ. Cuộn xuống để xem lại từng câu.</p>`);
   const rr=el("div","row"),a=el("button","btn","Làm lại"),h=el("button","btn ghost","Về trang chủ");a.onclick=()=>mini(k);h.onclick=home;rr.append(a,h);r.append(rr);msg.replaceChildren();w.insertBefore(r,body);window.scrollTo(0,0);
-  if(window.parent!==window)window.parent.postMessage({type:"ics-score",activity:"tin8-cuoi-ki-1",score:s},location.origin)}
+  if(window.parent!==window)window.parent.postMessage({type:"ics-score",activity:`tin8-cuoi-ki-1-de${k+1}`,score:s,durationMs},location.origin)}
  sb.onclick=()=>{const miss=M.length-Object.keys(sel).length+D.reduce((a,q,i)=>a+q.items.length,0)-Object.keys(dv).length+fv.filter(x=>!x.value.trim()).length;
   if(miss&&!warn){warn=true;msg.replaceChildren(el("div","hint",`Bạn còn ${miss} ý chưa làm. Bấm “Nộp bài” lần nữa nếu muốn nộp ngay.`));return}finish()};
  show(P,w);const tt=document.getElementById("tt");
+ const honorStartedAt=performance.now();
  timer=setInterval(()=>{left--;tt.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(left<=300)tm.classList.add("low");if(left<=0)finish()},1000)}
 home();
 </script></body></html>

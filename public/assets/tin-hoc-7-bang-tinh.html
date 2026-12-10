@@ -116,10 +116,11 @@ const START={
  B8:'Cao nhất',B9:'Thấp nhất',B10:'Số học sinh'
 };
 let cells={}; // addr -> {raw, bold, italic, align}
+let honorStartedAt;
 let sel={r:1,c:5},anchor={r:1,c:5},editing=null,clip=null,tab='home',dragging=false,submitted=false;
 const $=s=>document.querySelector(s);
 
-function reset(){cells={};for(const k in START)cells[k]={raw:START[k]};sel={r:1,c:5};anchor={...sel};clip=null;submitted=false;$('#result').classList.remove('show');buildGrid();refresh()}
+function reset(){cells={};for(const k in START)cells[k]={raw:START[k]};sel={r:1,c:5};anchor={...sel};clip=null;submitted=false;$('#result').classList.remove('show');buildGrid();refresh();honorStartedAt=performance.now()}
 
 /* ---------- Formula engine ---------- */
 function parseRef(s){const m=/^([A-Z])(\d+)$/.exec(s);if(!m)return null;return{r:Number(m[2])-1,c:m[1].charCodeAt(0)-65}}
@@ -407,7 +408,8 @@ $('#submitBtn').onclick=()=>{
  const score=Math.round(done/TASKS.length*10*100)/100;
  $('#result').innerHTML=`<b>${score.toFixed(2)}/10</b>Hoàn thành ${done}/${TASKS.length} nhiệm vụ. ${done===TASKS.length?'Xuất sắc! 🏆':'Bấm “Làm lại từ đầu” để luyện thêm.'}`;
  $('#result').classList.add('show');
- try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-bang-tinh',score},location.origin==='null'?'*':location.origin)}catch(e){}
+ const durationMs=Math.max(1,Math.round(performance.now()-honorStartedAt));
+ try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-bang-tinh',score,durationMs},location.origin==='null'?'*':location.origin)}catch(e){}
 };
 $('#resetBtn').onclick=()=>{if(confirm('Xoá toàn bộ bài làm và bắt đầu lại?'))reset()};
 reset();

@@ -855,6 +855,7 @@ function startExam(id){
 }
 function startExamClock(id){
  const state=examState[id];clearInterval(state.timer);updateExamClock(id);
+ state.honorStartedAt=performance.now();
  state.timer=setInterval(()=>{state.remaining--;updateExamClock(id);if(state.remaining<=0){clearInterval(state.timer);finishExam(id,true)}},1000);
 }
 function updateExamClock(id){
@@ -865,6 +866,7 @@ function updateExamClock(id){
 }
 function finishExam(id,auto){
  const state=examState[id];if(!state.started||state.finished)return;
+ const durationMs=Math.max(1,Math.round(performance.now()-state.honorStartedAt));
  state.finished=true;clearInterval(state.timer);
  const data=examAttemptData[id]||examData[id];let mcqCorrect=0,tfCorrect=0,essayCorrect=0;const review=[];
  if(id==='a'){checkE1B1();checkDrops('bank-e1');checkOrder();}
@@ -899,7 +901,7 @@ function finishExam(id,auto){
  document.getElementById(`exam-${id}-work`).style.display='none';
  restoreExamEssay(id);
  document.getElementById(`exam-${id}-result`).style.display='block';
- if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:id==='a'?'tin6-cuoi-ki-1-de1':'tin6-cuoi-ki-1-de2',score:scaled},location.origin);
+ if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:id==='a'?'tin6-cuoi-ki-1-de1':'tin6-cuoi-ki-1-de2',score:scaled,durationMs},location.origin);
 }
 
 </script>

@@ -28,6 +28,7 @@ export const scores = pgTable(
     studentId: integer("student_id").notNull().references(() => students.id),
     activity: text().notNull(),
     score: real().notNull(),
+    durationMs: integer("duration_ms"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (t) => [index("scores_student_idx").on(t.studentId)],

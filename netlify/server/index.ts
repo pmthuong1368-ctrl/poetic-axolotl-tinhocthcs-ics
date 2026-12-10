@@ -12,9 +12,20 @@ const ACTIVITIES = new Set([
   "tin7-chuong4",
   "tin7-bang-tinh",
   "tin7-cuoi-ki-1",
+  "tin7-cuoi-ki-1-de1",
+  "tin7-cuoi-ki-1-de2",
+  "tin7-cuoi-ki-1-de3",
   "tin8-cuoi-ki-1",
+  "tin8-cuoi-ki-1-de1",
+  "tin8-cuoi-ki-1-de2",
+  "tin8-cuoi-ki-1-de3",
   "tin9-cuoi-ki-1",
+  "tin9-cuoi-ki-1-de1",
+  "tin9-cuoi-ki-1-de2",
+  "tin9-cuoi-ki-1-de3",
 ]);
+
+const COMPLETION_THRESHOLD = 6;
 
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -42,14 +53,24 @@ async function stats() {
 
 async function leaderboard() {
   const result = await db.execute(sql`
+    WITH qualified AS (
+      SELECT student_id, activity, duration_ms, ROUND(score::numeric, 2) AS grade
+      FROM ${scores}
+      WHERE ROUND(score::numeric, 2) > ${COMPLETION_THRESHOLD}
+    ), activity_totals AS (
+      SELECT student_id, activity, COUNT(*) AS attempts, MIN(duration_ms) AS fastest_ms,
+             SUM(10 + ROUND(3 * grade / 10, 2)) AS points
+      FROM qualified
+      GROUP BY student_id, activity
+    )
     SELECT s.full_name AS "fullName", s.class_name AS "className",
-           COUNT(*)::int AS "attempts",
-           SUM(ROUND(result.score::numeric, 2))::float AS "total",
-           AVG(ROUND(result.score::numeric, 2)) AS "average"
-    FROM ${scores} result
+           SUM(result.attempts) AS "attempts",
+           MIN(result.fastest_ms) AS "fastestMs",
+           SUM(result.points + COALESCE(ROUND(300000::numeric / (60000 + result.fastest_ms::numeric), 2), 0)) AS "total"
+    FROM activity_totals result
     JOIN ${students} s ON s.id = result.student_id
     GROUP BY s.id, s.full_name, s.class_name, s.created_at
-    ORDER BY "average" DESC, "attempts" DESC, "total" DESC, s.created_at ASC, s.id ASC
+    ORDER BY "total" DESC, "attempts" DESC, s.created_at ASC, s.id ASC
     LIMIT 40
   `);
   return ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as unknown[];
@@ -88,16 +109,21 @@ export default async (req: Request) => {
       const studentId = Number(body.studentId);
       const activity = clean(body.activity, 40);
       const score = body.score;
+      const durationMs = body.durationMs ?? null;
       if (!Number.isInteger(studentId) || studentId <= 0 || !ACTIVITIES.has(activity)) {
         return json({ error: "Dữ liệu không hợp lệ." }, 400);
       }
       if (typeof score !== "number" || !Number.isFinite(score) || score < 0 || score > 10) {
         return json({ error: "Điểm không hợp lệ." }, 400);
       }
+      if (durationMs !== null && (typeof durationMs !== "number" || !Number.isInteger(durationMs) || durationMs < 1 || durationMs > 2147483647)) {
+        return json({ error: "Thời gian làm bài không hợp lệ." }, 400);
+      }
       const [exists] = await db.select({ id: students.id }).from(students).where(eq(students.id, studentId));
       if (!exists) return json({ error: "Không tìm thấy học sinh." }, 404);
-      await db.insert(scores).values({ studentId, activity, score: Math.round(score * 100) / 100 });
-      return json({ ok: true });
+      const grade = Math.round(score * 100) / 100;
+      await db.insert(scores).values({ studentId, activity, score: grade, durationMs });
+      return json({ ok: true, completed: grade > COMPLETION_THRESHOLD });
     }
 
     if (path === "/api/honor" && req.method === "GET") {

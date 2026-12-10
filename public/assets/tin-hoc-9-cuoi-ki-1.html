@@ -591,7 +591,7 @@ function viewMini() {
   const test = k => {
     const B = buildMini(k); const T = { mcq: shuf(B.mcq).map(dealQ), tf: shuf(B.tf).map(dealTF), es: shuf(B.es) };
     const ans = { m: T.mcq.map(() => null), t: T.tf.map(g => g.items.map(() => null)) };
-    const end = Date.now() + 30 * 60 * 1000; let submitted = false, n = 0;
+    const end = Date.now() + 30 * 60 * 1000, honorStartedAt = performance.now(); let submitted = false, n = 0;
     app.innerHTML = `<div class="a4x"><div class="timer" id="tm"><div><div style="font-size:13px;font-weight:700">Còn lại</div><div class="t" id="clock">30:00</div></div><div id="cnt" style="font-weight:700"></div><button class="btn" id="sub">Nộp bài</button></div>
       <div class="sec">Phần I. Trắc nghiệm <span>${T.mcq.length} câu · 0,25 điểm/câu</span></div>
       ${T.mcq.map((q, i) => `<div class="mq" id="mq${i}"><div class="qno">CÂU ${++n}</div><div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o, j) => `<button class="opt" data-q="${i}" data-o="${j}"><span class="L">${LET[j]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="rev" id="rv${i}"></div></div>`).join('')}
@@ -623,6 +623,7 @@ function viewMini() {
     $('#sub').onclick = confirmSubmit; $('#sub2').onclick = confirmSubmit;
     function finish(auto) {
       if (submitted) return; submitted = true; clearInterval(timer);
+      const durationMs = Math.max(1, Math.round(performance.now() - honorStartedAt));
       let sm = 0, st2 = 0, se = 0;
       T.mcq.forEach((q, i) => {
         const ok = ans.m[i] === q.a; if (ok) sm += .25;
@@ -643,7 +644,7 @@ function viewMini() {
         $('#em' + i).innerHTML = `<div class="model"><b>Đúng ${good}/${tot} ý nhỏ.</b> Đáp án mẫu:<br>${insts[i].map((x, j) => '<i>' + esc(e.tasks[j].lab) + '</i><br>' + x.model()).join('<br>')}</div>`;
       });
       const total = sm + st2 + se;
-      if (window.parent !== window) window.parent.postMessage({type:'ics-score',activity:'tin9-cuoi-ki-1',score:Math.round(total*100)/100}, window.location.origin); store.set('mt' + k, Math.round(total * 100) / 100);
+      if (window.parent !== window) window.parent.postMessage({type:'ics-score',activity:`tin9-cuoi-ki-1-de${k+1}`,score:Math.round(total*100)/100,durationMs}, window.location.origin); store.set('mt' + k, Math.round(total * 100) / 100);
       const box = document.createElement('div'); box.className = 'result'; box.style.marginBottom = '20px'; box.id = 'res';
       box.innerHTML = `<div class="qno">${auto ? 'HẾT GIỜ · ĐÃ TỰ NỘP BÀI' : 'ĐÃ NỘP BÀI'}</div><div class="score">${fmt(total)}<small>/10</small></div>
         <div class="parts"><div><b>${fmt(sm)}/4</b><small>Trắc nghiệm</small></div><div><b>${fmt(st2)}/3</b><small>Đúng – Sai</small></div><div><b>${fmt(se)}/3</b><small>Tự luận</small></div></div>

@@ -458,7 +458,7 @@ function liveRange(el){const[ci]=el.dataset.id.split("-").map(Number),sh=T.sh[ci
 
 /* ---------- Phần 4 ---------- */
 function startMini(k){const mc=MC[0].map((_,n)=>MC[(n+k)%3][n]),ds=[0,1,2].map(j=>DS[(j+k)%3][j]),c1=TL[k][0],sh=clone(SHEETS[c1.sh]);sh.f={};
- M={k,mc,ds,sh,fs:c1.k.filter(x=>x.y==="f"),cz:TL[(k+1)%3][1].k[0],czt:TL[(k+1)%3][1].t,amc:Array(16).fill(null),ads:ds.map(()=>[null,null,null,null]),end:Date.now()+30*60e3};
+ M={k,mc,ds,sh,fs:c1.k.filter(x=>x.y==="f"),cz:TL[(k+1)%3][1].k[0],czt:TL[(k+1)%3][1].t,amc:Array(16).fill(null),ads:ds.map(()=>[null,null,null,null]),end:Date.now()+30*60e3,honorStartedAt:performance.now()};
  live=true;
  app.innerHTML=top("mini",`Mini test ${k+1}`)+`<div class="timer" id="tm"><span class="clock"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18v-7M13 3h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span id="clk">30:00</span></span><span class="cnt" id="cnt"></span><button class="btn" data-act="submit">Nộp bài</button></div>
  <h3 class="sec">Phần I. Trắc nghiệm (4,0 điểm)</h3>${M.mc.map((q,n)=>`<div class="mq" id="mq-${n}"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-act="mo" data-n="${n}" data-k="${j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}
@@ -470,14 +470,15 @@ function startMini(k){const mc=MC[0].map((_,n)=>MC[(n+k)%3][n]),ds=[0,1,2].map(j
 function count(){if(!M)return;let n=M.amc.filter(x=>x!==null).length+M.ads.flat().filter(x=>x!==null).length;M.fs.forEach((_,i)=>{const e=document.getElementById("mf-"+i);if(e&&e.value.trim())n++});M.cz.ans.forEach((_,b)=>{const e=document.getElementById("in-m-"+b);if(e&&e.value.trim())n++});M.tot=16+12+M.fs.length+M.cz.ans.length;M.n=n;const c=document.getElementById("cnt");if(c)c.textContent=`Đã làm ${n}/${M.tot} câu/ý`}
 function tick(){const r=M.end-Date.now(),el=document.getElementById("clk");if(!el)return;if(r<=0){el.textContent="00:00";submit(true);return}const s=Math.ceil(r/1000);el.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;document.getElementById("tm").classList.toggle("warn",s<=300)}
 function submit(auto){if(!live)return;if(auto){finish(true);return}count();const u=M.tot-M.n;modal(u?`Em còn ${u} câu/ý chưa làm. Vẫn nộp bài?`:"Em đã làm hết. Nộp bài ngay?","Nộp bài",()=>finish(false))}
-function finish(auto){clearInterval(timer);timer=null;live=false;
+function finish(auto){if(!live)return;clearInterval(timer);timer=null;live=false;
+ const durationMs=Math.max(1,Math.round(performance.now()-M.honorStartedAt));
  const fv=M.fs.map((_,i)=>document.getElementById("mf-"+i).value),cv=M.cz.ans.map((_,b)=>document.getElementById("in-m-"+b).value);
  const mcOK=M.mc.map((q,n)=>M.amc[n]===q.a),p1=mcOK.filter(Boolean).length*0.25;
  const dsOK=M.ds.map((c,j)=>c.s.map((x,i)=>M.ads[j][i]===x.a)),p2=dsOK.reduce((a,r)=>a+DSP[r.filter(Boolean).length],0);
  const fresh=clone(SHEETS[TL[M.k][0].sh]);fresh.f={};
  const fOK=M.fs.map((f,i)=>checkF(fv[i],f,fresh).ok),cOK=M.cz.ans.map((a,b)=>same(cv[b],a)),per=3/(fOK.length+cOK.length),p3=(fOK.filter(Boolean).length+cOK.filter(Boolean).length)*per;
  const tot=Math.round((p1+p2+p3)*100)/100;
- if(window.parent!==window){window.parent.postMessage({type:'ics-score',activity:'tin7-cuoi-ki-1',score:tot},window.location.origin)}window.scrollTo(0,0);
+ if(window.parent!==window){window.parent.postMessage({type:'ics-score',activity:`tin7-cuoi-ki-1-de${M.k+1}`,score:tot,durationMs},window.location.origin)}window.scrollTo(0,0);
  const mk=b=>`<span class="mk ${b?"y":"n"}">${b?"Đúng":"Sai"}</span>`;
  app.innerHTML=top("mini",`Kết quả · Mini test ${M.k+1}`)+`<section class="res">${auto?`<div class="fb badt">Hết giờ – bài làm đã được tự động nộp.</div>`:""}<div class="big">${fmt(tot)}<small>/10 điểm</small></div><div class="parts"><div>Trắc nghiệm<b>${fmt(p1)}/4</b>${mcOK.filter(Boolean).length}/16 câu đúng</div><div>Đúng – Sai<b>${fmt(p2)}/3</b>${dsOK.flat().filter(Boolean).length}/12 ý đúng</div><div>Tự luận<b>${fmt(p3)}/3</b>${fOK.filter(Boolean).length+cOK.filter(Boolean).length}/${fOK.length+cOK.length} ô đúng</div></div><div class="navrow"><button class="btn ghost" data-act="part" data-p="mini">Chọn đề khác</button><button class="btn" data-act="open" data-p="mini" data-d="${M.k}">Làm lại đề này</button></div></section>
  <h3 class="sec">Đáp án Phần I</h3>${M.mc.map((q,n)=>`<div class="mq"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)} ${mk(mcOK[n])}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt ${j===q.a?"right":j===M.amc[n]?"wrong":""}" disabled><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div>${M.amc[n]===null?`<small>Em chưa chọn đáp án.</small>`:""}</div>`).join("")}

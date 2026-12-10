@@ -210,6 +210,7 @@ function submit(){
  let missing=0;for(let n=0;n<TOTAL;n++)if(!answered(n))missing++;
  if(missing&&!confirm(`Em còn ${missing} câu chưa làm xong. Em vẫn muốn nộp bài?`))return;
  submitted=true;
+ const durationMs=Math.max(1,Math.round(performance.now()-honorStartedAt));
  const g=grade();
  document.body.classList.add('show-why');
  document.querySelectorAll('#quiz input').forEach(i=>i.disabled=true);
@@ -223,10 +224,11 @@ function submit(){
  <div class="actions"><button class="btn primary" onclick="location.reload()">↻ Làm lại</button><button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Xem lại bài làm</button></div>`;
  r.classList.add('show');
  r.scrollIntoView({behavior:'smooth',block:'center'});
- try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-chuong4',score:g.score},location.origin==='null'?'*':location.origin)}catch(e){}
+ try{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-chuong4',score:g.score,durationMs},location.origin==='null'?'*':location.origin)}catch(e){}
 }
 $('#submitBtn').onclick=submit;
 render();
+const honorStartedAt=performance.now();
 </script>
 </body>
 </html>

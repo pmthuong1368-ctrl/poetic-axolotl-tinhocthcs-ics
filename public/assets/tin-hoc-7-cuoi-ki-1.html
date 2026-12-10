@@ -102,6 +102,8 @@ button,input{font:inherit;color:inherit}
 .fb.good{background:var(--okbg);color:var(--ok)}
 .fb.badt{background:var(--badbg);color:var(--bad)}
 .fb:empty{display:none}
+.chkrow{margin-top:16px;align-items:center}
+.pkmsg{color:var(--mute);font-weight:600}
 @media(max-width:720px){.opts{grid-template-columns:1fr}}
 </style>
 <style>
@@ -154,6 +156,16 @@ table.sheet{border-collapse:collapse;font-size:15px;min-width:100%}
 .gap{font-size:16px;min-height:40px;border:2px solid var(--line);border-bottom-width:3px;background:var(--pane);border-radius:10px;padding:2px 8px;margin:0 2px;text-align:center}
 .gnum{font-size:12px;font-weight:800;color:var(--c);vertical-align:super}
 .hint ol{margin:4px 0 0;padding-left:20px}
+.opth{color:var(--mute);font-size:14.5px;font-style:italic;margin:0 4px 0 2px;white-space:nowrap}
+.bank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--pane);border:2px dashed var(--line);border-radius:14px;padding:10px 12px;margin:4px 0 10px}
+.bk{flex-basis:100%;font-size:14px;color:var(--mute);font-weight:600}
+.chipw{min-height:40px;border-radius:999px;border:2px solid var(--c);background:var(--bg);color:var(--ink);padding:4px 14px;font-weight:700;cursor:grab}
+.chipw:hover{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.chipw:active{cursor:grabbing}
+.gap.over{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.tip{margin-top:8px}
+.tip summary{cursor:pointer;font-weight:700;color:var(--c);min-height:32px}
+.tip code{display:inline-block;background:var(--hintbg);border-radius:8px;padding:4px 10px;margin:4px 0;font-size:15.5px;overflow-wrap:anywhere}
 </style>
 <style>
 .timer{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--bg);border:2px solid var(--c);border-radius:16px;padding:10px 14px;margin:0 0 18px;box-shadow:0 6px 18px rgb(0 0 0 / .08)}
@@ -291,38 +303,40 @@ s4:{cols:"ABC",r0:1,r1:2,cells:{A1:{v:"12/5/2024",al:"r"},A2:{v:"15/12/2024",al:
 s5:{cols:"ABCDE",r0:1,r1:9,cells:{}},
 s6:{cols:"ABC",r0:1,r1:2,cells:{A1:{v:912345678,al:"r",raw:"0912345678"}},sel:"A1"}};
 
+const EXPLO=[["có","không"],["địa chỉ","giá trị"],["tính lại","xoá dữ liệu"]];
 const EXPL=[["có"],["địa chỉ"],["tính lại","tính toán lại","cập nhật","tính toán","tự tính lại"]];
 const TL=[
 [{t:"Câu 1 (1,5 điểm) – Tính tổng số sách",p:"Trang tính thống kê số sách quyên góp của 4 lớp. Gõ công thức vào ô trả lời rồi bấm Kiểm tra; kết quả sẽ hiện ngay trên trang tính.",sh:"s1",k:[
  {y:"f",cell:"C7",exp:25,l:"a) Công thức tại ô C7 (tổng số sách lớp 7A1):",h:"Lớp 7A1 nằm ở cột C. Hãy cộng 3 ô từ C4 đến C6, hoặc dùng hàm SUM với vùng C4:C6.",sm:"=C4+C5+C6 hoặc =SUM(C4:C6)"},
  {y:"f",cell:"F7",exp:36,l:"a) Sao chép công thức từ C7 sang F7. Ô F7 sẽ chứa công thức gì?",h:"Sao chép sang phải thì tên cột thay đổi: C → F, số hàng giữ nguyên.",sm:"=F4+F5+F6 hoặc =SUM(F4:F6)"},
  {y:"n",l:"b) Nếu ô C5 đổi từ 8 thành 10 thì ô C7 bằng bao nhiêu?",ans:"27",h:"Tổng cũ là 25; ô C5 tăng thêm 2.",ok:s=>{s.cells.C5=10;s.f.C7=s.f.C7||"=C4+C5+C6";s.sel="C7";s.flash="C5"}},
- {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL}]},
+ {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL,o:EXPLO}]},
  {t:"Câu 2 (1,0 điểm) – Lợi ích và rủi ro của mạng xã hội",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
- {y:"c",x:"Lợi ích: giúp {0} với bạn bè; {1} các vấn đề văn hoá, xã hội mới. Rủi ro: là nạn nhân của {2} trực tuyến; thông tin {3} có thể bị đánh cắp và lợi dụng.",ans:[["gắn kết","kết nối"],["cập nhật","hiểu biết"],["bắt nạt"],["cá nhân"]]}]},
+ {y:"c",x:"Lợi ích: giúp {0} với bạn bè; {1} các vấn đề văn hoá, xã hội mới. Rủi ro: là nạn nhân của {2} trực tuyến; thông tin {3} có thể bị đánh cắp và lợi dụng.",ans:[["gắn kết","kết nối"],["cập nhật","hiểu biết"],["bắt nạt"],["cá nhân"]],o:[["gắn kết","xa cách"],["cập nhật","bỏ qua"],["bắt nạt","học tập"],["cá nhân","công khai"]]}]},
  {t:"Câu 3 (0,5 điểm) – Vì sao ngày tháng căn phải, căn trái?",p:"Quan sát trang tính: 12/5/2024 được căn phải, còn 15/12/2024 bị căn trái.",sh:"s4",k:[
- {y:"c",x:"Máy tính đang dùng định dạng {0}/{1}/năm. 12/5/2024 hợp lệ nên được hiểu là dữ liệu {2} (một dạng số) và căn {3}. 15/12/2024 không có tháng 15 nên bị hiểu là dữ liệu {4} và căn {5}.",ans:[["tháng"],["ngày"],["ngày tháng","ngày","số"],["phải"],["văn bản","chữ","kí tự","ký tự"],["trái"]]}]}],
+ {y:"c",x:"Máy tính đang dùng định dạng {0}/{1}/năm. 12/5/2024 hợp lệ nên được hiểu là dữ liệu {2} (một dạng số) và căn {3}. 15/12/2024 không có tháng 15 nên bị hiểu là dữ liệu {4} và căn {5}.",ans:[["tháng"],["ngày"],["ngày tháng","ngày","số"],["phải"],["văn bản","chữ","kí tự","ký tự"],["trái"]],o:[["tháng","năm"],["ngày","giờ"],["ngày tháng","văn bản"],["phải","trái"],["văn bản","ngày tháng"],["trái","phải"]]}]}],
 [{t:"Câu 1 (1,5 điểm) – Tính tổng số cây hoa",p:"Trang tính dự kiến phân bố cây hoa cho 4 lớp 71, 72, 73, 74.",sh:"s2",k:[
  {y:"f",cell:"C7",exp:30,l:"a) Công thức tại ô C7 (tổng số cây lớp 71):",h:"Lớp 71 nằm ở cột C: cộng C4, C5, C6 hoặc dùng SUM(C4:C6).",sm:"=C4+C5+C6 hoặc =SUM(C4:C6)"},
  {y:"f",cell:"E7",exp:40,l:"a) Công thức tại ô E7 (tổng số cây lớp 73):",h:"Lớp 73 nằm ở cột E: cộng các ô từ E4 đến E6.",sm:"=E4+E5+E6 hoặc =SUM(E4:E6)"},
  {y:"n",l:"b) Nếu ô C4 đổi từ 10 thành 15 thì ô C7 bằng bao nhiêu?",ans:"35",h:"Tổng cũ là 30; ô C4 tăng thêm 5.",ok:s=>{s.cells.C4=15;s.f.C7=s.f.C7||"=C4+C5+C6";s.sel="C7";s.flash="C4"}},
- {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi theo. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL}]},
+ {y:"c",l:"b) Giải thích:",x:"Giá trị ô C7 {0} thay đổi theo. Vì công thức có chứa {1} ô, khi dữ liệu trong ô thay đổi thì công thức sẽ tự động {2}.",ans:EXPL,o:EXPLO}]},
  {t:"Câu 2 (1,0 điểm) – Rủi ro và cách phòng tránh",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
- {y:"c",x:"Rủi ro: dành quá nhiều {0} trực tuyến, ngắt kết nối với thế giới thực; là nạn nhân của {1} trực tuyến. Biện pháp: không chia sẻ thông tin {2} lên mạng; đặt mật khẩu {3} và không kết bạn với người lạ.",ans:[["thời gian"],["lừa đảo","bắt nạt","quấy rối"],["cá nhân"],["mạnh","khó đoán"]]}]},
+ {y:"c",x:"Rủi ro: dành quá nhiều {0} trực tuyến, ngắt kết nối với thế giới thực; là nạn nhân của {1} trực tuyến. Biện pháp: không chia sẻ thông tin {2} lên mạng; đặt mật khẩu {3} và không kết bạn với người lạ.",ans:[["thời gian"],["lừa đảo","bắt nạt","quấy rối"],["cá nhân"],["mạnh","khó đoán"]],o:[["thời gian","tiền bạc"],["lừa đảo","khen ngợi"],["cá nhân","chung"],["mạnh","là ngày sinh"]]}]},
  {t:"Câu 3 (0,5 điểm) – Chọn vùng dữ liệu",p:"Bạn Lan muốn chọn khối ô từ A2 đến D8 để định dạng. Gõ địa chỉ vùng – vùng sẽ được tô màu trên trang tính.",sh:"s5",k:[
  {y:"r",l:"Địa chỉ vùng từ ô A2 đến ô D8:",ans:"A2:D8",h:"Viết ô trên cùng bên trái, dấu hai chấm, rồi ô dưới cùng bên phải."},
  {y:"n",l:"Vùng đó gồm bao nhiêu ô?",ans:"28",h:"Đếm số cột (A → D) nhân với số hàng (2 → 8)."},
- {y:"c",l:"Cách chọn vùng:",x:"Nháy chuột vào ô {0} rồi {1} chuột đến ô {2}.",ans:[["A2"],["kéo thả","kéo","kéo rê","rê"],["D8"]]}]}],
+ {y:"c",l:"Cách chọn vùng:",x:"Nháy chuột vào ô {0} rồi {1} chuột đến ô {2}.",ans:[["A2"],["kéo thả","kéo","kéo rê","rê"],["D8"]],o:[["A2","D8"],["kéo thả","nháy đúp"],["D8","A2"]]}]}],
 [{t:"Câu 1 (1,5 điểm) – Tính điểm trung bình",p:"Dùng hàm để tính điểm trung bình của từng bạn.",sh:"s3",k:[
  {y:"f",cell:"F4",exp:8,req:"AVERAGE",l:"a) Công thức dùng hàm tại ô F4 (điểm TB của An):",h:"Điểm của An nằm ở vùng C4:E4. Dùng hàm tính trung bình cộng.",sm:"=AVERAGE(C4:E4)"},
  {y:"f",cell:"F6",exp:28/3,req:"AVERAGE",l:"a) Công thức dùng hàm tại ô F6 (điểm TB của Chi):",h:"Bạn Chi ở hàng 6: vùng C6:E6.",sm:"=AVERAGE(C6:E6)"},
- {y:"c",l:"b) Các bước sao chép công thức từ ô F4:",x:"Bước 1: chọn ô {0} chứa công thức. Bước 2: nhấn Ctrl + {1} để sao chép. Bước 3: chọn vùng {2}. Bước 4: nhấn Ctrl + {3} để dán.",ans:[["F4"],["C"],["F5:F7"],["V"]],ok:s=>{for(const r of [4,5,6,7])s.f["F"+r]=`=AVERAGE(C${r}:E${r})`;s.sel="F7";s.flash="F5"}}]},
+ {y:"c",l:"b) Các bước sao chép công thức từ ô F4:",x:"Bước 1: chọn ô {0} chứa công thức. Bước 2: nhấn Ctrl + {1} để sao chép. Bước 3: chọn vùng {2}. Bước 4: nhấn Ctrl + {3} để dán.",ans:[["F4"],["C"],["F5:F7"],["V"]],o:[["F4","F5"],["C","V"],["F5:F7","F4:F7"],["V","C"]],ok:s=>{for(const r of [4,5,6,7])s.f["F"+r]=`=AVERAGE(C${r}:E${r})`;s.sel="F7";s.flash="F5"}}]},
  {t:"Câu 2 (1,0 điểm) – Bảo vệ thông tin cá nhân",p:"Điền từ khoá còn thiếu vào chỗ trống.",k:[
- {y:"c",x:"Không nên đăng thông tin cá nhân vì kẻ xấu có thể {0} để {1}, mạo danh hoặc theo dõi, gây nguy hiểm cho em và gia đình. Biện pháp: đặt {2} mạnh, không dùng ngày sinh; không chia sẻ mã {3} cho bất kì ai.",ans:[["lợi dụng"],["lừa đảo","đe doạ","tống tiền"],["mật khẩu"],["OTP"]]}]},
+ {y:"c",x:"Không nên đăng thông tin cá nhân vì kẻ xấu có thể {0} để {1}, mạo danh hoặc theo dõi, gây nguy hiểm cho em và gia đình. Biện pháp: đặt {2} mạnh, không dùng ngày sinh; không chia sẻ mã {3} cho bất kì ai.",ans:[["lợi dụng"],["lừa đảo","đe doạ","tống tiền"],["mật khẩu"],["OTP"]],o:[["lợi dụng","bảo vệ"],["lừa đảo","giúp đỡ"],["mật khẩu","tên đăng nhập"],["OTP","số báo danh"]]}]},
  {t:"Câu 3 (0,5 điểm) – Số điện thoại mất số 0",p:"Bạn Hùng nhập 0912345678 vào ô A1 nhưng ô chỉ hiện 912345678.",sh:"s6",k:[
  {y:"live",l:"Thử gõ vào ô A1 (gõ 0912345678, rồi thử thêm dấu ' ở đầu):",def:"0912345678"},
- {y:"c",x:"Phần mềm hiểu 0912345678 là dữ liệu {0} nên bỏ chữ số {1} ở đầu và căn phải. Khắc phục: gõ dấu {2} trước số, khi đó dữ liệu được hiểu là {3}.",ans:[["số"],["0","không"],["nháy đơn","'","nháy"],["văn bản","chữ"]]}]}]];
+ {y:"c",x:"Phần mềm hiểu 0912345678 là dữ liệu {0} nên bỏ chữ số {1} ở đầu và căn phải. Khắc phục: gõ dấu {2} trước số, khi đó dữ liệu được hiểu là {3}.",ans:[["số"],["0","không"],["nháy đơn","'","nháy"],["văn bản","chữ"]],o:[["số","văn bản"],["0","9"],["nháy đơn","bằng (=)"],["văn bản","số"]]}]}]];
 
+const SC={"0-0-0":"=C4+…+…  hoặc  =SUM(C4:…)","0-0-1":"=F4+…+…  hoặc  =SUM(F…:F…)","0-0-2":"25 – 8 + 10 = ?","1-0-0":"=C4+…+…  hoặc  =SUM(C4:…)","1-0-1":"=E…+E…+E…  hoặc  =SUM(E4:…)","1-0-2":"30 – 10 + 15 = ?","1-2-0":"ô đầu : ô cuối  →  A…:D…","1-2-1":"(số cột A→D) × (số hàng 2→8) = … × …","2-0-0":"=AVERAGE(…:…)  – vùng điểm của An từ cột C đến cột E, hàng 4","2-0-1":"=AVERAGE(C…:E…)  – bạn Chi ở hàng 6"};
 const PART={mcq:{n:"Phần 1",t:"Trắc nghiệm",c:"#2f5bff"},ds:{n:"Phần 2",t:"Đúng – Sai",c:"#f26a10"},tl:{n:"Phần 3",t:"Tự luận",c:"#0c9a55"},mini:{n:"Phần 4",t:"Mini test",c:"#e8336f"}};
 
 const app=document.getElementById("app"),band=document.getElementById("band");
@@ -333,6 +347,10 @@ const same=(inp,list)=>{const a=norm(inp);if(!a)return false;return list.some(x=
 const clone=o=>JSON.parse(JSON.stringify(o));
 const fmt=v=>Number.isInteger(v)?String(v):(Math.round(v*100)/100).toFixed(2).replace(/0$/,"").replace(".",",");
 const L="ABCD";
+const shuf=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const shufQ=q=>{const o=shuf([0,1,2,3]);return{...q,o:o.map(i=>q.o[i]),a:o.indexOf(q.a)}};
+const shufC=c=>({c:c.c,s:shuf(c.s)});
+const lab=(x,k)=>`${"abcd"[k]}) ${x.t.replace(/^[a-d]\)\s*/,"")}`;
 let timer=null,live=false,M=null,Q=null,D=null,T=null,cur="";
 
 /* ---------- formula engine ---------- */
@@ -396,45 +414,52 @@ function home(){setC("");live=false;
  const D0=[["mcq","3 đề · 16 câu mỗi đề. Chọn sai được làm lại, có gợi ý sát đáp án."],["ds","3 đề · 3 câu × 4 ý. Sai thì xem gợi ý rồi chọn lại."],["tl","Trang tính mô phỏng: gõ công thức, điền từ khoá còn thiếu."],["mini","3 đề tổng hợp, đếm ngược 30 phút. Nộp bài mới hiện đáp án."]];
  app.innerHTML=`<div class="cards">${D0.map(([p,d])=>`<button class="card" style="--c:${PART[p].c}" data-act="part" data-p="${p}"><small>${PART[p].n}</small><h2>${PART[p].t}</h2><p>${d}</p>${ICON[p]}<span class="go">Bắt đầu →</span></button>`).join("")}</div>`}
 function choose(p){setC(p);
- const how={mcq:["Mỗi câu chọn một đáp án.","Chọn sai: đáp án đó chuyển đỏ và hiện gợi ý – em chọn lại đến khi đúng.","Ô số màu xanh: đúng ngay lần đầu; màu vàng: đúng sau khi làm lại."],ds:["Mỗi ý bấm Đúng hoặc Sai.","Chọn sai sẽ hiện gợi ý, em chọn lại.","Cuối đề có điểm tính theo lần chọn đầu tiên."],tl:["Ô có dạng công thức: gõ công thức bắt đầu bằng dấu =, kết quả hiện trên trang tính.","Câu lí thuyết: điền từ khoá còn thiếu.","Không phân biệt chữ hoa, chữ thường hay khoảng cách. Nhấn Enter để kiểm tra nhanh."],mini:["Mỗi đề gồm 16 câu trắc nghiệm, 3 câu đúng/sai và 6 ô tự luận.","Đồng hồ đếm ngược 30 phút; hết giờ bài tự nộp.","Đáp án chỉ hiện sau khi bấm Nộp bài."]}[p];
+ const how={mcq:["Mỗi câu chọn một đáp án rồi bấm Kiểm tra (hoặc nhấn Enter).","Sai: đáp án đó chuyển đỏ và hiện gợi ý – em chọn lại rồi kiểm tra tiếp đến khi đúng.","Ô số màu xanh: đúng ngay lần đầu; màu vàng: đúng sau khi làm lại.","Mỗi lần làm, thứ tự câu hỏi và đáp án được xáo trộn mới."],ds:["Chọn Đúng hoặc Sai cho từng ý, rồi bấm Kiểm tra.","Ý nào sai sẽ hiện gợi ý; em chọn lại rồi kiểm tra tiếp.","Cuối đề có điểm tính theo lần chọn đầu tiên.","Mỗi lần làm, thứ tự các câu và các ý được xáo trộn mới."],tl:["Ô có dạng công thức: gõ công thức bắt đầu bằng dấu =, kết quả hiện trên trang tính.","Câu lí thuyết: điền từ khoá còn thiếu.","Câu điền khuyết có lựa chọn gợi ý bên cạnh và ngân hàng từ khoá để kéo thả hoặc bấm chọn; ô công thức có nút Xem gợi ý.","Không phân biệt chữ hoa, chữ thường hay khoảng cách. Nhấn Enter để kiểm tra nhanh."],mini:["Mỗi đề gồm 16 câu trắc nghiệm, 3 câu đúng/sai và 6 ô tự luận.","Đồng hồ đếm ngược 30 phút; hết giờ bài tự nộp.","Đáp án chỉ hiện sau khi bấm Nộp bài.","Mỗi lần làm, thứ tự câu hỏi, các ý và đáp án được xáo trộn mới."]}[p];
  const sub=p==="mini"?["Trộn câu từ đề 1, 2, 3","Trộn câu từ đề 2, 3, 1","Trộn câu từ đề 3, 1, 2"]:p==="mcq"?["16 câu","16 câu","16 câu"]:p==="ds"?["3 câu · 12 ý","3 câu · 12 ý","3 câu · 12 ý"]:["3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng"];
  app.innerHTML=`<div class="top"><button class="back" data-act="home">← Trang chủ</button><h2>${PART[p].n} · ${PART[p].t}</h2></div><div class="howto"><b>Cách làm</b><ul>${how.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="pick">${[0,1,2].map(d=>`<button class="pk" data-act="open" data-p="${p}" data-d="${d}"><b>${p==="mini"?"Mini test":"Đề"} ${d+1}</b><span>${sub[d]}${p==="mini"?" · 30 phút":""}</span><i>Vào làm →</i></button>`).join("")}</div>`}
 
 /* ---------- Phần 1 ---------- */
-function startMcq(d){Q={d,i:0,st:MC[d].map(()=>({bad:[],ok:false,first:null})),last:-1};renderMcq()}
-function renderMcq(){const q=MC[Q.d][Q.i],s=Q.st[Q.i],dn=Q.st.filter(x=>x.ok).length;
+function startMcq(d){Q={d,qs:shuf(MC[d]).map(shufQ),i:0,st:MC[d].map(()=>({bad:[],ok:false,first:null,pick:null})),last:-1};renderMcq()}
+function renderMcq(){const q=Q.qs[Q.i],s=Q.st[Q.i],dn=Q.st.filter(x=>x.ok).length;
  app.innerHTML=top("mcq",`Trắc nghiệm · Đề ${Q.d+1}`,`${dn}/16 câu xong`)+`<div class="prog"><i style="width:${dn/16*100}%"></i></div>
  <div class="dots">${Q.st.map((x,i)=>`<button class="dot ${x.ok?(x.first?"g":"y"):""} ${i===Q.i?"cur":""}" data-act="nav" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join("")}</div>
  <article class="qcard"><div class="qn">Câu ${Q.i+1}/16</div><h3 class="qt">${esc(q.q)}</h3>
- <div class="opts">${q.o.map((o,k)=>{const c=s.ok&&k===q.a?"right":s.bad.includes(k)?"wrong"+(k===Q.last?" new":""):"";return`<button class="opt ${c}" data-act="opt" data-k="${k}" ${s.ok||s.bad.includes(k)?"disabled":""}><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>
+ <div class="opts">${q.o.map((o,k)=>{const c=s.ok&&k===q.a?"right":s.bad.includes(k)?"wrong"+(k===Q.last?" new":""):s.pick===k?"sel":"";return`<button class="opt ${c}" data-act="opt" data-k="${k}" ${s.ok||s.bad.includes(k)?"disabled":""}><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>
+ ${s.ok?"":`<div class="row chkrow"><button class="btn" data-act="mchk" ${s.pick===null?"disabled":""}>Kiểm tra</button><span class="pkmsg">${s.pick===null?"Chọn một đáp án rồi bấm Kiểm tra.":`Em đang chọn ${L[s.pick]}.`}</span></div>`}
  ${s.ok?`<div class="fb good">${s.first?"Chính xác ngay lần đầu!":"Đúng rồi!"} Đáp án ${L[q.a]}.</div>`:s.bad.length?`<div class="fb badt">Chưa đúng – em đọc gợi ý rồi chọn lại nhé.</div><div class="hint"><b>Gợi ý:</b> ${esc(q.h)}</div>`:""}</article>
  <div class="navrow"><button class="btn ghost" data-act="prev" ${Q.i?"":"disabled"}>← Câu trước</button><button class="btn" data-act="next">${Q.i<15?"Câu tiếp →":"Xem kết quả"}</button></div>`;Q.last=-1}
-function pickMcq(k){const q=MC[Q.d][Q.i],s=Q.st[Q.i];if(s.ok||s.bad.includes(k))return;if(k===q.a){s.ok=true;if(s.first===null)s.first=true}else{s.bad.push(k);s.first=false;Q.last=k}renderMcq()}
+function pickMcq(k){const s=Q.st[Q.i];if(s.ok||s.bad.includes(k))return;s.pick=k;renderMcq()}
+function checkMcq(){const q=Q.qs[Q.i],s=Q.st[Q.i];if(s.ok||s.pick===null)return;const k=s.pick;s.pick=null;if(k===q.a){s.ok=true;if(s.first===null)s.first=true}else{s.bad.push(k);s.first=false;Q.last=k}renderMcq()}
 function resMcq(){const f=Q.st.filter(x=>x.first===true).length,dn=Q.st.filter(x=>x.ok).length,rv=Q.st.map((x,i)=>x.first!==true?i+1:0).filter(Boolean);
  app.innerHTML=top("mcq",`Kết quả · Trắc nghiệm Đề ${Q.d+1}`)+`<section class="res"><div class="big">${f}<small>/16</small></div><p>câu đúng ngay lần đầu · ${dn}/16 câu đã hoàn thành · điểm quy đổi ${fmt(f*0.25)}/4</p>${rv.length?`<div class="hint"><b>Nên xem lại:</b> Câu ${rv.join(", ")}</div>`:`<div class="fb good">Xuất sắc! Em đúng tất cả ngay lần đầu.</div>`}<div class="navrow"><button class="btn ghost" data-act="part" data-p="mcq">Chọn đề khác</button><button class="btn" data-act="open" data-p="mcq" data-d="${Q.d}">Làm lại đề này</button></div></section>`}
 
 /* ---------- Phần 2 ---------- */
-function startDs(d){D={d,j:0,st:DS[d].map(c=>c.s.map(()=>({bad:null,ok:false,first:null}))),last:""};renderDs()}
-function renderDs(){const C=DS[D.d][D.j],S=D.st[D.j],all=D.st.flat(),dn=all.filter(x=>x.ok).length;
+function startDs(d){D={d,cs:shuf(DS[d]).map(shufC),j:0,st:DS[d].map(c=>c.s.map(()=>({bad:null,ok:false,first:null,pick:null}))),last:[]};renderDs()}
+function renderDs(){const C=D.cs[D.j],S=D.st[D.j],all=D.st.flat(),dn=all.filter(x=>x.ok).length;
  app.innerHTML=top("ds",`Đúng – Sai · Đề ${D.d+1}`,`${dn}/12 ý xong`)+`<div class="prog"><i style="width:${dn/12*100}%"></i></div>
- <div class="tabs">${DS[D.d].map((_,j)=>`<button class="tab ${j===D.j?"cur":""} ${D.st[j].every(x=>x.ok)?"done":""}" data-act="dsj" data-j="${j}">Câu ${j+1}</button>`).join("")}</div>
+ <div class="tabs">${D.cs.map((_,j)=>`<button class="tab ${j===D.j?"cur":""} ${D.st[j].every(x=>x.ok)?"done":""}" data-act="dsj" data-j="${j}">Câu ${j+1}</button>`).join("")}</div>
  <article class="qcard"><div class="qn">Câu ${D.j+1}/3</div><p class="ctx">${esc(C.c)}</p>
- ${C.s.map((x,k)=>{const s=S[k];const b=v=>{const c=s.ok&&v===x.a?"right":s.bad===v&&!s.ok?"wrong"+(D.last===k+""+v?" new":""):"";return`<button class="tf ${c}" data-act="dsp" data-k="${k}" data-v="${v?1:0}" ${s.ok||s.bad===v?"disabled":""}>${v?"Đúng":"Sai"}</button>`};
- return`<div class="st"><div>${esc(x.t)}</div><div class="tfs">${b(true)}${b(false)}</div>${s.ok?`<div class="fb good">${s.first?"Chính xác!":"Đúng rồi!"} Ý này ${x.a?"ĐÚNG":"SAI"}.</div>`:s.bad!==null?`<div class="hint"><b>Gợi ý:</b> ${esc(x.h)}</div>`:""}</div>`}).join("")}</article>
- <div class="navrow"><button class="btn ghost" data-act="dsj" data-j="${D.j-1}" ${D.j?"":"disabled"}>← Câu trước</button>${D.j<2?`<button class="btn" data-act="dsj" data-j="${D.j+1}">Câu tiếp →</button>`:`<button class="btn" data-act="dsres">Xem kết quả</button>`}</div>`;D.last=""}
-function pickDs(k,v){const s=D.st[D.j][k],a=DS[D.d][D.j].s[k].a;if(s.ok)return;if(v===a){s.ok=true;if(s.first===null)s.first=true}else{s.bad=v;s.first=false;D.last=k+""+v}renderDs()}
+ ${C.s.map((x,k)=>{const s=S[k];const b=v=>{const c=s.ok&&v===x.a?"right":s.bad===v&&!s.ok?"wrong"+(D.last.includes(k)?" new":""):s.pick===v?"sel":"";return`<button class="tf ${c}" data-act="dsp" data-k="${k}" data-v="${v?1:0}" ${s.ok||s.bad===v?"disabled":""}>${v?"Đúng":"Sai"}</button>`};
+ return`<div class="st"><div>${esc(lab(x,k))}</div><div class="tfs">${b(true)}${b(false)}</div>${s.ok?`<div class="fb good">${s.first?"Chính xác!":"Đúng rồi!"} Ý này ${x.a?"ĐÚNG":"SAI"}.</div>`:s.bad!==null?`<div class="fb badt">Chưa đúng – đọc gợi ý rồi chọn lại.</div><div class="hint"><b>Gợi ý:</b> ${esc(x.h)}</div>`:""}</div>`}).join("")}
+ ${S.every(x=>x.ok)?"":(()=>{const n=S.filter(x=>!x.ok&&x.pick!==null).length,left=S.filter(x=>!x.ok).length;return`<div class="row chkrow"><button class="btn" data-act="dschk" ${n?"":"disabled"}>Kiểm tra</button><span class="pkmsg">Đã chọn ${n}/${left} ý chưa hoàn thành.</span></div>`})()}</article>
+ <div class="navrow"><button class="btn ghost" data-act="dsj" data-j="${D.j-1}" ${D.j?"":"disabled"}>← Câu trước</button>${D.j<2?`<button class="btn" data-act="dsj" data-j="${D.j+1}">Câu tiếp →</button>`:`<button class="btn" data-act="dsres">Xem kết quả</button>`}</div>`;D.last=[]}
+function pickDs(k,v){const s=D.st[D.j][k];if(s.ok||s.bad===v)return;s.pick=v;renderDs()}
+function checkDs(){D.last=[];D.st[D.j].forEach((s,k)=>{if(s.ok||s.pick===null)return;const v=s.pick,a=D.cs[D.j].s[k].a;s.pick=null;if(v===a){s.ok=true;if(s.first===null)s.first=true}else{s.bad=v;s.first=false;D.last.push(k)}});renderDs()}
 const DSP=[0,0.1,0.25,0.5,1];
 function resDs(){const per=D.st.map(c=>c.filter(x=>x.first===true).length),pts=per.reduce((a,n)=>a+DSP[n],0);
  app.innerHTML=top("ds",`Kết quả · Đúng – Sai Đề ${D.d+1}`)+`<section class="res"><div class="big">${fmt(pts)}<small>/3 điểm</small></div><p>Tính theo lần chọn đầu tiên, thang điểm Công văn 7991 (đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0).</p><div class="parts">${per.map((n,j)=>`<div>Câu ${j+1}<b>${n}/4 ý</b>${fmt(DSP[n])} điểm</div>`).join("")}</div><div class="navrow"><button class="btn ghost" data-act="part" data-p="ds">Chọn đề khác</button><button class="btn" data-act="open" data-p="ds" data-d="${D.d}">Làm lại đề này</button></div></section>`}
 
 /* ---------- Phần 3 ---------- */
 const gapW=a=>Math.max(5,...a.map(x=>x.length))+3;
-function clozeHTML(k,id,dis){return`<p class="cloze">${esc(k.x).replace(/\{(\d)\}/g,(_,b)=>`<input class="gap" id="in-${id}-${b}" data-id="${id}" style="width:${gapW(k.ans[b])}ch" autocomplete="off" aria-label="Chỗ trống ${+b+1}" ${dis||""}><span class="gnum">${+b+1}</span>`)}</p>`}
-function taskHTML(k,id){const b=`<button class="btn" data-act="chk" data-id="${id}">Kiểm tra</button>`;
- if(k.y==="f")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" placeholder="=..." autocomplete="off" spellcheck="false">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
- if(k.y==="n"||k.y==="r")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" ${k.y==="r"?'data-rng="1" placeholder="Ví dụ: B2:C5"':'inputmode="decimal"'} autocomplete="off" spellcheck="false">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
+function clozeHTML(k,id,help){const op=help&&k.o?k.o.map(x=>shuf(x)):null;
+ let h=`<p class="cloze">${esc(k.x).replace(/\{(\d)\}/g,(_,b)=>`<input class="gap" id="in-${id}-${b}" data-id="${id}" style="width:${gapW(k.ans[b])}ch" autocomplete="off" aria-label="Chỗ trống ${+b+1}"><span class="gnum">${+b+1}</span>${op?`<span class="opth">(${op[b].map(esc).join(" / ")})</span>`:""}`)}</p>`;
+ if(op){const w=shuf([...new Set(k.o.flat())]);h+=`<div class="bank"><span class="bk">Kéo thả hoặc bấm từ khoá để điền vào chỗ trống đang chọn:</span>${w.map(x=>`<button class="chipw" draggable="true" data-act="chip" data-id="${id}" data-w="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
+ return h}
+function taskHTML(k,id){const b=`<button class="btn" data-act="chk" data-id="${id}">Kiểm tra</button>`,sc=SC[T.d+"-"+id],tp=sc?`<details class="tip"><summary>Xem gợi ý</summary><code>${esc(sc)}</code>${k.h?`<div>${esc(k.h)}</div>`:""}</details>`:"";
+ if(k.y==="f")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" placeholder="=..." autocomplete="off" spellcheck="false">${b}</div>${tp}<div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
+ if(k.y==="n"||k.y==="r")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-id="${id}" ${k.y==="r"?'data-rng="1" placeholder="Ví dụ: B2:C5"':'inputmode="decimal"'} autocomplete="off" spellcheck="false">${b}</div>${tp}<div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`;
  if(k.y==="live")return`<div class="tk"><label for="in-${id}">${esc(k.l)}</label><div class="row"><input class="ans" id="in-${id}" data-live="${id}" value="${esc(k.def)}" autocomplete="off"></div></div>`;
- return`<div class="tk">${k.l?`<span class="lb">${esc(k.l)}</span>`:""}${clozeHTML(k,id)}<div class="row">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`}
+ return`<div class="tk">${k.l?`<span class="lb">${esc(k.l)}</span>`:""}${clozeHTML(k,id,true)}<div class="row">${b}</div><div class="fb" id="fb-${id}"></div><div id="h-${id}"></div></div>`}
 function startTl(d){T={d,sh:{},done:new Set()};TL[d].forEach((c,ci)=>{if(c.sh){T.sh[ci]=clone(SHEETS[c.sh]);T.sh[ci].f={}}});
  const tot=TL[d].reduce((a,c)=>a+c.k.filter(k=>k.y!=="live").length,0);T.tot=tot;
  app.innerHTML=top("tl",`Tự luận · Đề ${d+1}`,`0/${tot} ý xong`)+TL[d].map((c,ci)=>`<section class="task-card"><h3>${esc(c.t)}</h3><p>${esc(c.p)}</p>${c.sh?`<div id="sh-${ci}">${sheetHTML(T.sh[ci])}</div>`:""}${c.k.map((k,ti)=>taskHTML(k,ci+"-"+ti)).join("")}</section>`).join("")+`<div class="navrow"><button class="btn ghost" data-act="part" data-p="tl">Chọn đề khác</button><button class="btn" data-act="open" data-p="tl" data-d="${d}">Làm lại từ đầu</button></div>`}
@@ -457,14 +482,14 @@ function liveCell(el){const[ci]=el.dataset.live.split("-").map(Number),sh=T.sh[c
 function liveRange(el){const[ci]=el.dataset.id.split("-").map(Number),sh=T.sh[ci],v=el.value.replace(/\s+/g,"").toUpperCase(),m=v.match(/^([A-E][1-9]):([A-E][1-9])$/);sh.hl=m?[m[1],m[2]]:null;sh.sel=m?m[1]:"";redraw(ci)}
 
 /* ---------- Phần 4 ---------- */
-function startMini(k){const mc=MC[0].map((_,n)=>MC[(n+k)%3][n]),ds=[0,1,2].map(j=>DS[(j+k)%3][j]),c1=TL[k][0],sh=clone(SHEETS[c1.sh]);sh.f={};
+function startMini(k){const mc=shuf(MC[0].map((_,n)=>MC[(n+k)%3][n])).map(shufQ),ds=shuf([0,1,2].map(j=>DS[(j+k)%3][j])).map(shufC),c1=TL[k][0],sh=clone(SHEETS[c1.sh]);sh.f={};
  M={k,mc,ds,sh,fs:c1.k.filter(x=>x.y==="f"),cz:TL[(k+1)%3][1].k[0],czt:TL[(k+1)%3][1].t,amc:Array(16).fill(null),ads:ds.map(()=>[null,null,null,null]),end:Date.now()+30*60e3,honorStartedAt:performance.now()};
  live=true;
  app.innerHTML=top("mini",`Mini test ${k+1}`)+`<div class="timer" id="tm"><span class="clock"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18v-7M13 3h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span id="clk">30:00</span></span><span class="cnt" id="cnt"></span><button class="btn" data-act="submit">Nộp bài</button></div>
  <h3 class="sec">Phần I. Trắc nghiệm (4,0 điểm)</h3>${M.mc.map((q,n)=>`<div class="mq" id="mq-${n}"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-act="mo" data-n="${n}" data-k="${j}"><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div></div>`).join("")}
- <h3 class="sec">Phần II. Đúng – Sai (3,0 điểm)</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="st" id="md-${j}-${i}"><div>${esc(x.t)}</div><div class="tfs"><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="1">Đúng</button><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="0">Sai</button></div></div>`).join("")}</div>`).join("")}
+ <h3 class="sec">Phần II. Đúng – Sai (3,0 điểm)</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="st" id="md-${j}-${i}"><div>${esc(lab(x,i))}</div><div class="tfs"><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="1">Đúng</button><button class="tf" data-act="md" data-j="${j}" data-i="${i}" data-v="0">Sai</button></div></div>`).join("")}</div>`).join("")}
  <h3 class="sec">Phần III. Tự luận (3,0 điểm)</h3><div class="mq"><p class="ctx"><b>Câu 1.</b> ${esc(c1.p)}</p>${sheetHTML(M.sh)}${M.fs.map((f,i)=>`<div class="tk"><label for="mf-${i}">${esc(f.l)}</label><input class="ans" id="mf-${i}" placeholder="=..." autocomplete="off" spellcheck="false"></div>`).join("")}</div>
- <div class="mq"><p class="ctx"><b>Câu 2.</b> ${esc(M.czt.replace(/^Câu \d \([^)]*\) – /,""))}: điền từ khoá còn thiếu.</p>${clozeHTML(M.cz,"m")}</div>
+ <div class="mq"><p class="ctx"><b>Câu 2.</b> ${esc(M.czt.replace(/^Câu \d \([^)]*\) – /,""))}: điền từ khoá còn thiếu.</p>${clozeHTML(M.cz,"m",false)}</div>
  <div class="navrow"><span></span><button class="btn" data-act="submit">Nộp bài</button></div>`;
  count();timer=setInterval(tick,1000);tick()}
 function count(){if(!M)return;let n=M.amc.filter(x=>x!==null).length+M.ads.flat().filter(x=>x!==null).length;M.fs.forEach((_,i)=>{const e=document.getElementById("mf-"+i);if(e&&e.value.trim())n++});M.cz.ans.forEach((_,b)=>{const e=document.getElementById("in-m-"+b);if(e&&e.value.trim())n++});M.tot=16+12+M.fs.length+M.cz.ans.length;M.n=n;const c=document.getElementById("cnt");if(c)c.textContent=`Đã làm ${n}/${M.tot} câu/ý`}
@@ -482,10 +507,12 @@ function finish(auto){if(!live)return;clearInterval(timer);timer=null;live=false
  const mk=b=>`<span class="mk ${b?"y":"n"}">${b?"Đúng":"Sai"}</span>`;
  app.innerHTML=top("mini",`Kết quả · Mini test ${M.k+1}`)+`<section class="res">${auto?`<div class="fb badt">Hết giờ – bài làm đã được tự động nộp.</div>`:""}<div class="big">${fmt(tot)}<small>/10 điểm</small></div><div class="parts"><div>Trắc nghiệm<b>${fmt(p1)}/4</b>${mcOK.filter(Boolean).length}/16 câu đúng</div><div>Đúng – Sai<b>${fmt(p2)}/3</b>${dsOK.flat().filter(Boolean).length}/12 ý đúng</div><div>Tự luận<b>${fmt(p3)}/3</b>${fOK.filter(Boolean).length+cOK.filter(Boolean).length}/${fOK.length+cOK.length} ô đúng</div></div><div class="navrow"><button class="btn ghost" data-act="part" data-p="mini">Chọn đề khác</button><button class="btn" data-act="open" data-p="mini" data-d="${M.k}">Làm lại đề này</button></div></section>
  <h3 class="sec">Đáp án Phần I</h3>${M.mc.map((q,n)=>`<div class="mq"><h4 class="qt"><b>Câu ${n+1}.</b> ${esc(q.q)} ${mk(mcOK[n])}</h4><div class="opts">${q.o.map((o,j)=>`<button class="opt ${j===q.a?"right":j===M.amc[n]?"wrong":""}" disabled><b>${L[j]}</b><span>${esc(o)}</span></button>`).join("")}</div>${M.amc[n]===null?`<small>Em chưa chọn đáp án.</small>`:""}</div>`).join("")}
- <h3 class="sec">Đáp án Phần II</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="rv ${dsOK[j][i]?"":"x"}">${esc(x.t)}<small>Em chọn: ${M.ads[j][i]===null?"chưa chọn":M.ads[j][i]?"Đúng":"Sai"} · Đáp án: <b>${x.a?"Đúng":"Sai"}</b></small></div>`).join("")}</div>`).join("")}
+ <h3 class="sec">Đáp án Phần II</h3>${M.ds.map((c,j)=>`<div class="mq"><p class="ctx"><b>Câu ${j+1}.</b> ${esc(c.c)}</p>${c.s.map((x,i)=>`<div class="rv ${dsOK[j][i]?"":"x"}">${esc(lab(x,i))}<small>Em chọn: ${M.ads[j][i]===null?"chưa chọn":M.ads[j][i]?"Đúng":"Sai"} · Đáp án: <b>${x.a?"Đúng":"Sai"}</b></small></div>`).join("")}</div>`).join("")}
  <h3 class="sec">Đáp án Phần III</h3><div class="mq">${M.fs.map((f,i)=>`<div class="rv ${fOK[i]?"":"x"}">${esc(f.l)}<small>Em nhập: ${esc(fv[i].trim()||"(để trống)")} · Đáp án: <b>${esc(f.sm)}</b></small></div>`).join("")}${M.cz.ans.map((a,b)=>`<div class="rv ${cOK[b]?"":"x"}">Câu 2 – chỗ trống ${b+1}<small>Em điền: ${esc(cv[b].trim()||"(để trống)")} · Đáp án: <b>${esc(a.join(" / "))}</b></small></div>`).join("")}<p class="cloze">${esc(M.cz.x).replace(/\{(\d)\}/g,(_,b)=>`<b>${esc(M.cz.ans[b][0])}</b>`)}</p></div>`}
 function markMini(sel,btn){document.querySelectorAll(sel).forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");count()}
 
+let lastGap=null;
+function fillGap(id,w){let g=lastGap&&lastGap.dataset.id===id&&!lastGap.disabled?lastGap:null;if(!g)g=[...document.querySelectorAll(`.gap[data-id="${id}"]`)].find(x=>!x.disabled&&!x.value.trim());if(!g)return;g.value=w;g.classList.remove("no");const all=[...document.querySelectorAll(`.gap[data-id="${id}"]`)],nx=all.slice(all.indexOf(g)+1).find(x=>!x.disabled&&!x.value.trim());lastGap=nx||g;lastGap.focus()}
 /* ---------- modal & events ---------- */
 const mo=document.getElementById("modal");let mfn=null;
 function modal(msg,yes,fn){document.getElementById("mmsg").textContent=msg;document.getElementById("myes").textContent=yes;mfn=fn;mo.classList.add("on");document.getElementById("myes").focus()}
@@ -494,16 +521,21 @@ document.getElementById("myes").onclick=()=>{mo.classList.remove("on");const f=m
 const START={mcq:startMcq,ds:startDs,tl:startTl,mini:startMini};
 const ACT={
  home:()=>leave(home),part:d=>leave(()=>choose(d.p)),open:d=>leave(()=>{setC(d.p);START[d.p](+d.d)}),
- opt:d=>pickMcq(+d.k),nav:d=>{Q.i=+d.i;renderMcq()},prev:()=>{Q.i--;renderMcq()},next:()=>{if(Q.i<15){Q.i++;renderMcq()}else resMcq();window.scrollTo(0,0)},
+ opt:d=>pickMcq(+d.k),mchk:()=>checkMcq(),dschk:()=>checkDs(),nav:d=>{Q.i=+d.i;renderMcq()},prev:()=>{Q.i--;renderMcq()},next:()=>{if(Q.i<15){Q.i++;renderMcq()}else resMcq();window.scrollTo(0,0)},
  dsp:d=>pickDs(+d.k,d.v==="1"),dsj:d=>{D.j=+d.j;renderDs();window.scrollTo(0,0)},dsres:()=>resDs(),
- chk:d=>checkTask(d.id),
+ chk:d=>checkTask(d.id),chip:d=>fillGap(d.id,d.w),
  mo:(d,b)=>{if(!live)return;M.amc[+d.n]=+d.k;markMini(`#mq-${d.n} .opt`,b)},
  md:(d,b)=>{if(!live)return;M.ads[+d.j][+d.i]=d.v==="1";markMini(`#md-${d.j}-${d.i} .tf`,b)},
  submit:()=>submit(false)};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)ACT[b.dataset.act]?.(b.dataset,b)});
 app.addEventListener("input",e=>{const el=e.target;if(el.dataset.live)liveCell(el);else if(el.dataset.rng&&!el.disabled)liveRange(el);if(el.classList.contains("no"))el.classList.remove("no");if(live)count()});
+app.addEventListener("focusin",e=>{if(e.target.classList.contains("gap"))lastGap=e.target});
+app.addEventListener("dragstart",e=>{const w=e.target.dataset&&e.target.dataset.w;if(w)e.dataTransfer.setData("text/plain",w)});
+app.addEventListener("dragover",e=>{if(e.target.classList&&e.target.classList.contains("gap")&&!e.target.disabled){e.preventDefault();e.target.classList.add("over")}});
+app.addEventListener("dragleave",e=>{if(e.target.classList&&e.target.classList.contains("gap"))e.target.classList.remove("over")});
+app.addEventListener("drop",e=>{const g=e.target;if(g.classList&&g.classList.contains("gap")&&!g.disabled){e.preventDefault();g.classList.remove("over","no");g.value=e.dataTransfer.getData("text/plain");lastGap=g}});
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.id&&e.target.dataset.id!=="m"&&T&&!live){e.preventDefault();checkTask(e.target.dataset.id)}});
-document.addEventListener("keydown",e=>{if(mo.classList.contains("on")){if(e.key==="Escape")document.getElementById("mno").click();return}if(cur==="mcq"&&Q&&document.querySelector(".qcard")&&!/INPUT/.test(e.target.tagName)){const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0)pickMcq(k%4)}});
+document.addEventListener("keydown",e=>{if(mo.classList.contains("on")){if(e.key==="Escape")document.getElementById("mno").click();return}if(cur==="mcq"&&Q&&document.querySelector(".qcard")&&!/INPUT/.test(e.target.tagName)){if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){checkMcq();return}const k="abcd1234".indexOf(e.key.toLowerCase());if(k>=0)pickMcq(k%4)}});
 home();
 }
 </script>

@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 /* Honor board */
 .honor{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,27px);box-shadow:var(--shadow)}
 .honor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.honor-head h2{margin:0;font-size:22px;color:#142b55}.honor-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.honor-head h2{margin:0;font-size:22px;color:#142b55}
 .refresh{border:0;background:#e5efff;color:#1d4ed8;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:800}
 .counters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
 .counter{border-radius:16px;padding:16px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;display:flex;gap:12px;align-items:center}
@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 .viewer-bar strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viewer-bar button{flex:none}
 /* Phones and touch screens */
 @media(max-width:760px){
- .hero p,.section-head p,.choice small,.notice,.lesson-head p,.detail-top p,.honor-head p{font-size:16px}
+ .hero p,.section-head p,.choice small,.notice,.lesson-head p,.detail-top p{font-size:16px}
  .lesson small,.grade .caption,.grade .choose,.brand,.pill,.footer,.counter span{font-size:14px}
  .lesson strong{font-size:16px}
  .topline,.detail-top,.lesson-head,.honor-head{flex-wrap:wrap}
@@ -84,7 +84,6 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 .grade:hover,.grade:focus-visible{box-shadow:0 0 0 1px #38bdf86b,0 8px 25px #2563eb25}
 .honor{border-color:#c4b5fd;box-shadow:0 0 22px #8b5cf61c,var(--shadow)}
 .honor-head h2::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border-radius:50%;background:#7c3aed;box-shadow:0 0 10px #a855f7}
-.honor-head p{max-width:72ch;line-height:1.55}.honor-rules{max-width:72ch;margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55}.honor-rules summary{width:fit-content;cursor:pointer;color:#5b21b6;font-weight:750}.honor-rules p{margin-top:4px}
 .board table{min-width:600px}.board .fastest,.board .points{white-space:nowrap}.board .points{color:#5b21b6}
 @keyframes neon-pulse{0%,100%{opacity:1}45%,62%{opacity:.55}}
 @media(prefers-reduced-motion:no-preference){.hero::before,.hero::after,.honor-head h2::after{animation:neon-pulse 2.2s ease-in-out 2}.hero::after{animation-delay:.3s}}
@@ -124,7 +123,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
  <div class="notice" id="notice">Đang xem nội dung ôn tập của Tin học lớp 6. Hãy chọn KTTX hoặc Cuối kì 1.</div>
 </section>
 <section class="honor" id="honor" aria-labelledby="honorTitle">
- <div class="honor-head"><div><h2 id="honorTitle">🏅 VINH DANH</h2><p>TOP 40 theo điểm tích lũy. Chỉ lượt đạt <strong>trên 60%</strong> (hơn 6/10) mới được tính. Điểm tích lũy không có giới hạn.</p><details class="honor-rules"><summary>Cách tính điểm</summary><p>Mỗi lượt đạt được 10 điểm hoàn thành + 3 × tỉ lệ điểm đạt được (tối đa 3 điểm chính xác). Ví dụ, 8/10 nhận 12,4 điểm trước khi tính thưởng tốc độ.</p><p>Mỗi nhiệm vụ chỉ thưởng theo lượt đạt nhanh nhất: 5 × 60 ÷ (60 + số giây làm bài). Nếu lập kỷ lục mới, phần thưởng tăng theo. Bài cũ chưa ghi thời gian không có thưởng tốc độ. Nếu bằng tổng điểm, ưu tiên người có nhiều lượt hoàn thành hơn.</p></details></div><button class="refresh" id="refreshHonor" type="button">↻ Cập nhật</button></div>
+ <div class="honor-head"><h2 id="honorTitle">🏅 VINH DANH</h2><button class="refresh" id="refreshHonor" type="button">↻ Cập nhật</button></div>
  <div class="counters">
   <div class="counter"><span class="ico">👀</span><div><b id="visitCount">–</b><span>Lượt truy cập</span></div></div>
   <div class="counter"><span class="ico">🧑‍🎓</span><div><b id="participantCount">–</b><span>Học sinh tham gia</span></div></div>

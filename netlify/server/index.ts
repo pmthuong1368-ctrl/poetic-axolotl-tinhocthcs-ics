@@ -27,6 +27,11 @@ const ACTIVITIES = new Set([
 
 const COMPLETION_THRESHOLD = 6;
 
+// Bảng vinh danh: chỉ đổi cách HIỂN THỊ, dữ liệu đã lưu giữ nguyên.
+// Muốn quay lại cách cũ: đặt HONOR_DIVISOR = 1 và HONOR_TOP = 40.
+const HONOR_DIVISOR = 2;
+const HONOR_TOP = 20;
+
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store" } });
 
@@ -62,16 +67,22 @@ async function leaderboard() {
              SUM(10 + ROUND(3 * grade / 10, 2)) AS points
       FROM qualified
       GROUP BY student_id, activity
+    ), ranked AS (
+      SELECT s.id, s.full_name, s.class_name, s.created_at,
+             SUM(result.attempts) AS attempts,
+             MIN(result.fastest_ms) AS fastest_ms,
+             SUM(result.points + COALESCE(ROUND(300000::numeric / (60000 + result.fastest_ms::numeric), 2), 0)) AS total
+      FROM activity_totals result
+      JOIN ${students} s ON s.id = result.student_id
+      GROUP BY s.id, s.full_name, s.class_name, s.created_at
     )
-    SELECT s.full_name AS "fullName", s.class_name AS "className",
-           SUM(result.attempts) AS "attempts",
-           MIN(result.fastest_ms) AS "fastestMs",
-           SUM(result.points + COALESCE(ROUND(300000::numeric / (60000 + result.fastest_ms::numeric), 2), 0)) AS "total"
-    FROM activity_totals result
-    JOIN ${students} s ON s.id = result.student_id
-    GROUP BY s.id, s.full_name, s.class_name, s.created_at
-    ORDER BY "total" DESC, "attempts" DESC, s.created_at ASC, s.id ASC
-    LIMIT 40
+    SELECT full_name AS "fullName", class_name AS "className",
+           CEIL(attempts / ${HONOR_DIVISOR}::numeric) AS "attempts",
+           fastest_ms AS "fastestMs",
+           ROUND(total / ${HONOR_DIVISOR}::numeric, 2) AS "total"
+    FROM ranked
+    ORDER BY ranked.total DESC, ranked.attempts DESC, created_at ASC, id ASC
+    LIMIT ${HONOR_TOP}
   `);
   return ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as unknown[];
 }

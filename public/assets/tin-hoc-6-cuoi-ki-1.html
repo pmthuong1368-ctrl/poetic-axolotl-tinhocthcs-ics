@@ -212,24 +212,26 @@ h2{font-size:24px;letter-spacing:-.4px;color:#1c3d76}
 @media(max-width:680px){.hero-copy{min-height:unset}.hero-art{width:120px;height:145px;transform:scale(.78);transform-origin:center right;margin-left:-20px}.hero-copy h1{font-size:clamp(34px,9vw,48px)}.hero-chips{gap:6px}.hero-chips span{font-size:10px;padding:6px 8px}.hero-bottomline{font-size:11px}.mode{min-height:85px}.mode.active:before{top:7px;right:7px;font-size:8px}}
 @media(max-width:420px){.hero-art{display:none}.hero-copy{min-height:unset}.hero-copy h1{margin-top:22px}.hero-bottomline{margin-top:12px}}
 
+@media(min-width:681px){.mode-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
+<style>.mode.mode-new,.mode.mode-new.active{overflow:visible;border:3px solid #d90429}.mode.mode-new:after{display:none}.new-tag{position:absolute;top:-13px;left:16px;background:#d90429;color:#fff;font-size:13px;padding:2px 12px;border-radius:99px}</style>
+<style>@media(min-width:681px){.mode-grid{grid-template-columns:repeat(2,1fr)}}.mode:nth-child(1){background:linear-gradient(145deg,#fff,#edfbf6)}</style>
 </head>
 <body>
 <header class="final-hero"><div class="wrap hero-inner">
  <div class="eyebrow"><span class="eyebrow-dot"></span> ICS DIGITAL LEARNING <span class="hero-tag">TIN HỌC 6</span></div>
  <div class="hero-copy"><div><h1>CHINH PHỤC<br><em>CUỐI KÌ 1</em></h1><p>Ôn tập thông minh · Luyện tập tương tác · Tự tin bứt phá</p>
- <div class="hero-chips"><span>✦ Tự luận</span><span>✦ Trắc nghiệm</span><span>✦ Thi thử 35 phút</span></div></div>
+ <div class="hero-chips"><span>✦ Thi thử 35 phút</span></div></div>
  <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-screen">💻<span>01</span></div><b class="float-icon float-a">⌨️</b><b class="float-icon float-b">🧠</b><b class="float-icon float-c">🏆</b></div></div>
  <div class="hero-bottomline"><span>🚀 Sẵn sàng khám phá?</span><span>Chọn một chế độ bên dưới để bắt đầu hành trình</span></div>
  </div></header>
 <main>
   <div class="mode-grid">
-    <button class="mode active" data-panel="essay"><span class="ico">✍️</span><span class="meta"><strong>TỰ LUẬN</strong></span></button>
-    <button class="mode" data-panel="mcq"><span class="ico">☑️</span><span class="meta"><strong>TRẮC NGHIỆM</strong></span></button>
-    <button class="mode" data-panel="test"><span class="ico">⏱️</span><span class="meta"><strong>THI THỬ · MINITEST</strong></span></button>
+    <button class="mode active" data-panel="test"><span class="ico">⏱️</span><span class="meta"><strong>THI THỬ · MINITEST</strong></span></button>
+    <button class="mode mode-new" data-panel="mix"><b class="new-tag">NEW</b><span class="ico">🌟</span><span class="meta"><strong>ÔN TẬP TỔNG HỢP</strong></span></button>
   </div>
 
-  <section id="essay" class="panel active">
+  <section id="essay" class="panel">
     <div class="subnav"><button class="tab active" data-lesson="e1">Đề 1</button><button class="tab" data-lesson="e2">Đề 2</button></div>
     <div id="e1" class="lesson active">
       <h2>Tự luận – Đề 1</h2><p class="desc">Hoàn thành từng hoạt động. Nhấn “Kiểm tra” để nhận phản hồi.</p>
@@ -345,7 +347,116 @@ h2{font-size:24px;letter-spacing:-.4px;color:#1c3d76}
     <div id="m2" style="display:none"><h2>Trắc nghiệm – Đề 2</h2><p class="desc">Chọn câu bất kỳ ở bảng số câu bên trái. Câu trả lời đúng sẽ được đánh dấu màu xám.</p><div id="mcq2-questions"></div></div>
   </section>
 
-  <section id="test" class="panel">
+  <section id="mix" class="panel" style="border:3px solid #d90429">
+    <iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;vi&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Minitest Tin học 6&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;background:#64707d;font:18px/1.5 &quot;Times New Roman&quot;,serif;color:#111}
+main{max-width:800px;margin:24px auto;background:#fff;padding:48px 64px;box-shadow:0 4px 24px #0006}
+header{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:bold}h1{text-align:center;margin:18px 0}h2{font-size:19px}
+.q{margin:14px 0}label{display:block;cursor:pointer;padding:2px 6px}label:hover{background:#eef3fb}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 8px}td label{text-align:center}
+input[type=text],textarea{font:inherit;border:0;border-bottom:1px dotted #000}textarea{width:100%;height:110px;border:1px dashed #555}
+button{font:inherit;padding:6px 22px;margin:8px 8px 0 0;border:2px solid #1d3f8f;background:#fff;color:#1d3f8f;cursor:pointer}
+.red{color:#b00020;font-weight:bold}.ex{border-left:4px solid #b00020;padding:4px 12px;margin:8px 0;color:#7a0016}
+#time{position:fixed;top:10px;right:16px;background:#fff;padding:6px 14px;font-size:24px}
+@media(max-width:700px){main{padding:20px;margin:0}}
+&lt;/style&gt;
+&lt;div id=&quot;time&quot; class=&quot;red&quot; hidden&gt;&lt;/div&gt;&lt;main&gt;&lt;header&gt;&lt;div&gt;TRƯỜNG TH VÀ THCS&lt;br&gt;KIẾN TẠO&lt;/div&gt;&lt;div&gt;ĐỀ LUYỆN TẬP&lt;br&gt;Môn: Tin học – Khối 6&lt;/div&gt;&lt;/header&gt;
+&lt;h1&gt;MINITEST&lt;/h1&gt;&lt;p&gt;Họ và tên: &lt;input type=&quot;text&quot; id=&quot;name&quot;&gt; Lớp: &lt;input type=&quot;text&quot; size=&quot;5&quot;&gt;&lt;/p&gt;&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;&lt;/main&gt;
+&lt;script&gt;
+const M=`Thẻ nhớ đang lưu ảnh chuyến tham quan được gọi là gì?|Vật mang tin|Thông tin|Dữ liệu|Văn bản|Thẻ nhớ là phương tiện chứa dữ liệu nên là vật mang tin.
+Thấy đèn giao thông màu đỏ, em dừng xe lại. Điều này cho thấy thông tin giúp em|đưa ra quyết định đúng|tăng dung lượng nhớ|tạo ra vật mang tin|kết nối mạng|Thông tin &quot;đèn đỏ&quot; giúp em quyết định dừng lại.
+Em chép bài trên bảng vào vở để xem lại. Đó là hoạt động|Lưu trữ thông tin|Truyền thông tin|Xoá thông tin|Tìm kiếm thông tin|Ghi vào vở để giữ lại dùng sau là lưu trữ.
+Em gọi điện báo cho bạn lịch học ngày mai. Đó là hoạt động|Truyền thông tin|Lưu trữ thông tin|Thu nhận dữ liệu của em|Mã hoá ảnh|Thông tin được chuyển từ em sang bạn.
+Bộ phận nào giúp máy tính thu nhận thông tin?|Bàn phím|Màn hình|Loa|Máy in|Bàn phím đưa dữ liệu vào máy; ba thiết bị còn lại đưa thông tin ra.
+2 KB bằng bao nhiêu byte?|2048|2000|1024|16|1 KB = 1024 byte nên 2 KB = 2048 byte.
+3 byte gồm bao nhiêu bit?|24|3|16|32|1 byte = 8 bit nên 3 × 8 = 24.
+Một dãy bit được tạo bởi những kí hiệu nào?|0 và 1|1 và 2|A và B|Từ 0 đến 9|Bit chỉ nhận một trong hai giá trị 0 hoặc 1.
+Thiết bị nào là thiết bị kết nối mạng?|Bộ chuyển mạch|Máy in|Loa|Máy quét|Bộ chuyển mạch nối các thiết bị trong mạng với nhau.
+Thiết bị nào là thiết bị đầu cuối?|Điện thoại thông minh|Dây cáp mạng|Bộ chuyển mạch|Bộ định tuyến|Người dùng trực tiếp làm việc trên điện thoại.
+Mạng Wi-Fi truyền dữ liệu bằng|sóng điện từ|dây đồng|cáp quang|đường ống|Wi-Fi là mạng không dây.
+Internet là|mạng liên kết các mạng máy tính trên toàn thế giới|một phần mềm soạn thảo|mạng riêng của một trường học|một loại máy tính|Internet nối rất nhiều mạng trên khắp thế giới.
+Phát biểu nào đúng về Internet?|Không thuộc sở hữu riêng của ai|Do một người làm chủ|Chỉ dùng được vào ban ngày|Mọi thông tin đều chính xác|Internet là mạng toàn cầu dùng chung.
+Phần mềm dùng để truy cập các trang web là|trình duyệt web|phần mềm vẽ|phần mềm tính toán|phần mềm gõ chữ|Ví dụ: Chrome, Cốc Cốc.
+Để chuyển từ trang web này sang trang khác, em thường nháy chuột vào|liên kết|thanh cuộn|nút thu nhỏ|đồng hồ|Liên kết dẫn tới trang hoặc vị trí khác.
+Từ hoặc cụm từ em nhập vào máy tìm kiếm gọi là|từ khoá|địa chỉ thư|mật khẩu|tên đăng nhập|Máy tìm kiếm dựa vào từ khoá để trả kết quả.`;
+const D=[[&quot;Thông tin và dữ liệu&quot;,[[&quot;Dữ liệu có thể là con số, văn bản, hình ảnh, âm thanh.&quot;,1,&quot;Đó đều là các dạng dữ liệu.&quot;],[&quot;Máy tính hiểu trực tiếp chữ viết mà không cần mã hoá.&quot;,0,&quot;Chữ phải được mã hoá thành dãy bit.&quot;],[&quot;1 MB lớn hơn 1 KB.&quot;,1,&quot;1 MB = 1024 KB.&quot;],[&quot;Bộ não người không tham gia xử lí thông tin.&quot;,0,&quot;Bộ não là nơi xử lí thông tin.&quot;]]],
+[&quot;Mạng máy tính và Internet&quot;,[[&quot;Các máy trong mạng có thể dùng chung máy in.&quot;,1,&quot;Chia sẻ thiết bị là lợi ích của mạng.&quot;],[&quot;Mạng có dây không cần dây cáp.&quot;,0,&quot;Mạng có dây dùng cáp để nối.&quot;],[&quot;Nên đưa mật khẩu cho bạn quen trên mạng.&quot;,0,&quot;Mật khẩu phải giữ bí mật.&quot;],[&quot;Internet giúp em học trực tuyến.&quot;,1,&quot;Có nhiều khoá học trên Internet.&quot;]]],
+[&quot;Trang web và tìm kiếm&quot;,[[&quot;Mỗi trang web có một địa chỉ truy cập.&quot;,1,&quot;Địa chỉ giúp trình duyệt tìm đúng trang.&quot;],[&quot;Website gồm các trang web liên quan dưới cùng một địa chỉ.&quot;,1,&quot;Đó là khái niệm website.&quot;],[&quot;Kết quả đầu tiên khi tìm kiếm luôn chính xác.&quot;,0,&quot;Cần kiểm tra nguồn thông tin.&quot;],[&quot;Google là một trình duyệt web.&quot;,0,&quot;Google là máy tìm kiếm; Chrome là trình duyệt.&quot;]]]];
+const E=[[&quot;Máy tính và các thiết bị số có những điểm mạnh nào? Em hãy kể 3 điểm mạnh và nêu tên một thiết bị số.&quot;,4,[[&quot;nhanh&quot;,&quot;tocdocao&quot;],[&quot;chinhxac&quot;],[&quot;luutru&quot;,&quot;dungluonglon&quot;],[&quot;tudong&quot;],[&quot;lientuc&quot;,&quot;khongmetmoi&quot;,&quot;benbi&quot;],[&quot;ketnoi&quot;,&quot;truyen&quot;,&quot;chiase&quot;]],&quot;Đặc điểm: tính toán nhanh, chính xác, lưu trữ lớn, làm việc tự động, liên tục, kết nối được với nhau. Ví dụ: điện thoại thông minh, máy tính bảng, máy ảnh số.&quot;,null,[&quot;dienthoai&quot;,&quot;smartphone&quot;,&quot;maytinhbang&quot;,&quot;maytinhxachtay&quot;,&quot;maytinhdeban&quot;,&quot;laptop&quot;,&quot;mayanhso&quot;,&quot;tivi&quot;,&quot;donghothongminh&quot;,&quot;robot&quot;,&quot;mayin&quot;]],
+[&quot;Mỗi đoạn video của lớp em nặng khoảng 16 MB. Một USB 8 GB lưu được tối đa bao nhiêu đoạn video như thế? (1 GB = 1024 MB)&quot;,2,[],&quot;8 × 1024 = 8192 MB; 8192 : 16 = 512 đoạn video.&quot;],
+[&quot;Em muốn dùng Google để tìm hiểu về “Lễ hội truyền thống Việt Nam”. Em sẽ thực hiện lần lượt những thao tác nào?&quot;,4,[[&quot;trinhduyet&quot;,&quot;chrome&quot;,&quot;coccoc&quot;,&quot;firefox&quot;],[&quot;googlecom&quot;,&quot;truycap&quot;,&quot;trangchugoogle&quot;,&quot;vaogoogle&quot;,&quot;mogoogle&quot;,&quot;vaotranggoogle&quot;],[&quot;nhap&quot;,&quot;gotukhoa&quot;,&quot;golehoi&quot;,&quot;goditich&quot;,&quot;enter&quot;],[&quot;chonketqua&quot;,&quot;nhaychuot&quot;,&quot;lienket&quot;,&quot;chontrang&quot;,&quot;nhayvao&quot;,&quot;xemketqua&quot;,&quot;bamvao&quot;]],&quot;Bước 1: Mở trình duyệt web. Bước 2: Truy cập google.com. Bước 3: Nhập từ khoá “Lễ hội truyền thống Việt Nam” rồi nhấn Enter. Bước 4: Nháy chuột vào kết quả phù hợp.&quot;]];
+const $=s=&gt;document.querySelector(s),app=$(&#x27;#app&#x27;),mix=a=&gt;a.map(v=&gt;[Math.random(),v]).sort((x,y)=&gt;x[0]-y[0]).map(v=&gt;v[1]);
+const norm=s=&gt;s.toLowerCase().normalize(&#x27;NFD&#x27;).replace(/[\u0300-\u036f]/g,&#x27;&#x27;).replace(/đ/g,&#x27;d&#x27;).replace(/[^a-z0-9]/g,&#x27;&#x27;);
+const M2=`Số liệu ghi trong sổ theo dõi chiều cao của lớp là|dữ liệu|vật mang tin|thiết bị số|mạng máy tính|Các con số được ghi lại là dữ liệu; quyển sổ mới là vật mang tin.
+Vật nào sau đây là vật mang tin?|Đĩa CD|Tiếng trống trường|Nhiệt độ|Mùi thơm|Đĩa CD dùng để chứa dữ liệu.
+Em nhẩm tính tiền khi mua vở là hoạt động|xử lí thông tin|lưu trữ thông tin|truyền thông tin|thu nhận thông tin|Tính toán là biến đổi thông tin.
+Trong máy tính, bộ phận đưa thông tin ra cho người dùng xem là|màn hình|bàn phím|chuột|micro|Màn hình là thiết bị ra.
+Đơn vị nào nhỏ hơn 1 MB?|KB|GB|TB|PB|KB &lt; MB &lt; GB &lt; TB &lt; PB.
+3 GB bằng bao nhiêu MB?|3072|3000|1024|2048|3 × 1024 = 3072.
+Số hoá dữ liệu là chuyển dữ liệu thành|dãy bit|chữ viết tay|âm thanh|giấy in|Máy tính xử lí dữ liệu dạng dãy bit.
+Lợi ích của mạng máy tính là|trao đổi và dùng chung dữ liệu|làm máy tính nhẹ hơn|không cần dùng điện|không bao giờ bị virus|Mạng giúp chia sẻ dữ liệu và thiết bị.
+Thiết bị phát Wi-Fi trong nhà thuộc nhóm|thiết bị kết nối|thiết bị đầu cuối|phần mềm mạng|vật mang tin|Nó nối các thiết bị với mạng.
+Mạng có dây thường dùng gì để truyền dữ liệu?|Cáp mạng|Sóng âm|Ánh nắng|Giấy|Các thiết bị được nối bằng cáp.
+Việc nào nên làm khi dùng Internet?|Kiểm tra nguồn tin trước khi chia sẻ|Mở mọi liên kết lạ|Đăng địa chỉ nhà|Tin mọi quảng cáo|Cần dùng Internet an toàn, có trách nhiệm.
+Internet cung cấp dịch vụ nào sau đây?|Thư điện tử|Nấu cơm|Giặt quần áo|Tưới cây bằng tay|Thư điện tử là dịch vụ phổ biến trên Internet.
+Mỗi website có một địa chỉ truy cập, đó cũng là địa chỉ của|trang chủ|máy in|mật khẩu|tệp ảnh|Truy cập website sẽ mở trang chủ.
+Đâu là tên một trình duyệt web?|Mozilla Firefox|Microsoft Word|Paint|Windows|Firefox dùng để truy cập trang web.
+Đâu là một máy tìm kiếm?|Bing|PowerPoint|Excel|Scratch|Bing tìm thông tin theo từ khoá.
+Đặt từ khoá trong dấu ngoặc kép giúp|tìm đúng cả cụm từ|xoá kết quả|phóng to chữ|tắt mạng|Kết quả chứa đúng cụm từ, phạm vi hẹp hơn.`;
+const D2=[[&quot;Lưu trữ và xử lí thông tin&quot;,[[&quot;Âm thanh ghi trong điện thoại là dữ liệu.&quot;,1,&quot;Đó là dữ liệu dạng âm thanh.&quot;],[&quot;1 KB bằng 8 byte.&quot;,0,&quot;1 KB = 1024 byte.&quot;],[&quot;Máy tính giúp xử lí thông tin nhanh hơn.&quot;,1,&quot;Máy tính tính toán rất nhanh.&quot;],[&quot;Thẻ nhớ 2 GB chứa được nhiều hơn ổ đĩa 1 TB.&quot;,0,&quot;1 TB = 1024 GB.&quot;]]],
+[&quot;Kết nối mạng&quot;,[[&quot;Mạng gồm ít nhất hai thiết bị được kết nối.&quot;,1,&quot;Kết nối để truyền thông tin.&quot;],[&quot;Điện thoại không thể kết nối Internet.&quot;,0,&quot;Có thể dùng Wi-Fi hoặc dữ liệu di động.&quot;],[&quot;Phần mềm mạng giúp các thiết bị trao đổi dữ liệu.&quot;,1,&quot;Đây là một thành phần của mạng.&quot;],[&quot;Thông tin trên Internet luôn đúng.&quot;,0,&quot;Có cả thông tin sai.&quot;]]],
+[&quot;World Wide Web&quot;,[[&quot;Liên kết giúp chuyển đến trang khác.&quot;,1,&quot;Đó là chức năng của liên kết.&quot;],[&quot;Website chỉ được chứa chữ.&quot;,0,&quot;Có cả ảnh, âm thanh, video.&quot;],[&quot;Cần trình duyệt để xem trang web.&quot;,1,&quot;Trình duyệt hiển thị trang web.&quot;],[&quot;Từ khoá càng chung chung thì kết quả càng sát.&quot;,0,&quot;Từ khoá cụ thể cho kết quả sát hơn.&quot;]]]];
+const E2=[[&quot;Hãy trình bày 3 ưu điểm của máy tính và thiết bị số khi giúp con người làm việc. Lấy một ví dụ về thiết bị số.&quot;,...E[0].slice(1)],
+[&quot;Một bản thiết kế poster có dung lượng khoảng 32 MB. Ổ nhớ 4 GB chứa được nhiều nhất bao nhiêu bản như vậy? (1 GB = 1024 MB)&quot;,2,[],&quot;4 × 1024 = 4096 MB; 4096 : 32 = 128 bản.&quot;,{rows:[[&quot;Đổi 4 GB ra MB&quot;,&quot;×&quot;,4,1024,&quot;MB&quot;],[&quot;Số bản chứa được&quot;,&quot;:&quot;,4096,32,&quot;bản&quot;]]}],
+[&quot;Bạn An cần tìm thông tin về “Di tích lịch sử Việt Nam” bằng máy tìm kiếm Google. Em hãy hướng dẫn bạn từng bước.&quot;,E[2][1],E[2][2],E[2][3].replace(&#x27;Lễ hội truyền thống&#x27;,&#x27;Di tích lịch sử&#x27;)]];
+const make=(M,D,E,p)=&gt;[...M.split(&#x27;\n&#x27;).map((l,i)=&gt;{const a=l.split(&#x27;|&#x27;);return{id:p+&#x27;m&#x27;+i,t:0,q:a[0],o:a.slice(1,5),ex:a[5],max:.25}}),...D.map((d,i)=&gt;({id:p+&#x27;d&#x27;+i,t:1,q:&#x27;Xét các phát biểu về: &#x27;+d[0],s:d[1],max:1})),...E.map((e,i)=&gt;({id:p+&#x27;e&#x27;+i,t:2,q:e[0],n:e[1],k:e[2],ex:e[3],c:e[4],v:e[5],max:1}))];
+E[1][4]={rows:[[&quot;Đổi 8 GB ra MB&quot;,&quot;×&quot;,8,1024,&quot;MB&quot;],[&quot;Số video lưu được&quot;,&quot;:&quot;,8192,16,&quot;đoạn&quot;]]};
+const bank=make(M,D,E,&#x27;&#x27;),set2=make(M2,D2,E2,&#x27;b&#x27;),all=[...bank,...set2];
+const T=[&#x27;PHẦN I. Trắc nghiệm nhiều lựa chọn (4 điểm)&#x27;,&#x27;PHẦN II. Trắc nghiệm đúng – sai (3 điểm)&#x27;,&#x27;PHẦN III. Tự luận (3 điểm)&#x27;];
+const paper=(src=bank)=&gt;[0,1,2].flatMap(t=&gt;mix(src.filter(x=&gt;x.t==t)));
+function show(x,n){let h=`&lt;div class=&quot;q&quot; id=&quot;${x.id}&quot;&gt;&lt;b&gt;Câu ${n}.&lt;/b&gt; ${x.q}`;
+if(x.t==0)h+=mix(x.o).map((o,i)=&gt;`&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;${x.id}&quot; value=&quot;${x.o.indexOf(o)}&quot;&gt; ${&#x27;ABCD&#x27;[i]}. ${o}&lt;/label&gt;`).join(&#x27;&#x27;);
+else if(x.t==1){x.r=mix(x.s);h+=&#x27;&lt;table&gt;&lt;tr&gt;&lt;th&gt;Phát biểu&lt;th&gt;Đúng&lt;th&gt;Sai&lt;/tr&gt;&#x27;+x.r.map((s,i)=&gt;`&lt;tr&gt;&lt;td&gt;${&#x27;abcd&#x27;[i]}) ${s[0]}`+[1,0].map(v=&gt;`&lt;td&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;${x.id+i}&quot; value=&quot;${v}&quot;&gt;&lt;/label&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/table&gt;&#x27;}
+else if(x.c){const b=&#x27;&lt;input type=&quot;text&quot; class=&quot;n&quot; inputmode=&quot;numeric&quot; size=&quot;5&quot;&gt;&#x27;;h+=x.c.rows.map(r=&gt;`&lt;p class=&quot;calc&quot; data-op=&quot;${r[1]}&quot;&gt;${r[0]}: ${b} ${r[1]} ${b} = &lt;output&gt;……&lt;/output&gt; ${r[4]||&#x27;MB&#x27;}&lt;/p&gt;`).join(&#x27;&#x27;)+(x.c.sel?&#x27;&lt;p&gt;Kết luận: USB &lt;select&gt;&lt;option value=&quot;&quot;&gt;(chọn)&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;đủ chứa&lt;/option&gt;&lt;option value=&quot;0&quot;&gt;không đủ chứa&lt;/option&gt;&lt;/select&gt;&lt;/p&gt;&#x27;:&#x27;&#x27;)}
+else h+=&#x27;&lt;textarea placeholder=&quot;Em gõ câu trả lời vào đây&quot;&gt;&lt;/textarea&gt;&#x27;;
+return h+&#x27;&lt;div class=&quot;res&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#x27;}
+function grade(x){const v=n=&gt;$(`input[name=&quot;${n}&quot;]:checked`)?.value;
+if(x.t==0)return v(x.id)==&#x27;0&#x27;?.25:0;
+if(x.t==1)return x.r.filter((s,i)=&gt;v(x.id+i)==String(s[1])).length*.25;
+if(x.c){const q=$(&#x27;#&#x27;+x.id),rows=[...q.querySelectorAll(&#x27;.calc&#x27;)];x.hit=x.c.rows.filter((w,i)=&gt;{let v=[...rows[i].querySelectorAll(&#x27;input&#x27;)].map(e=&gt;num(e.value)),t=[w[2],w[3]];if(w[1]==&#x27;×&#x27;){v.sort((a,b)=&gt;a-b);t.sort((a,b)=&gt;a-b)}return String(v)==String(t)}).length+(x.c.sel&amp;&amp;q.querySelector(&#x27;select&#x27;).value==&#x27;0&#x27;?1:0);return x.hit/x.n}
+const a=norm($(&#x27;#&#x27;+x.id+&#x27; textarea&#x27;).value);x.hit=Math.min(x.v?x.n-1:x.n,x.k.filter(g=&gt;g.some(k=&gt;has(a,k))).length)+(x.v&amp;&amp;x.v.some(k=&gt;has(a,k))?1:0);return x.hit/x.n}
+const near=(a,b)=&gt;{let i=0;while(i&lt;a.length&amp;&amp;a[i]==b[i])i++;return[[1,1],[1,0],[0,1]].some(([p,q])=&gt;a.slice(i+p)==b.slice(i+q))};
+function has(a,k){for(let i=0;i&lt;a.length;i++){const hit=a.startsWith(k,i)||k.length&gt;=8&amp;&amp;[-1,0,1].some(d=&gt;near(a.substr(i,k.length+d),k));if(hit&amp;&amp;!/(khong|chua|chang)$/.test(a.slice(0,i)))return true}return false}
+const num=v=&gt;Number(v.replace(/[.\s]/g,&#x27;&#x27;));
+app.addEventListener(&#x27;input&#x27;,e=&gt;{const r=e.target.closest(&#x27;.calc&#x27;);if(!r)return;const v=[...r.querySelectorAll(&#x27;input&#x27;)].map(i=&gt;i.value.trim());r.querySelector(&#x27;output&#x27;).textContent=v.every(Boolean)&amp;&amp;!v.some(n=&gt;isNaN(num(n)))?(r.dataset.op==&#x27;×&#x27;?num(v[0])*num(v[1]):r.dataset.op==&#x27;:&#x27;?+(num(v[0])/num(v[1])).toFixed(2):num(v[0])-num(v[1])):&#x27;……&#x27;});
+const explain=x=&gt;`&lt;div class=&quot;ex&quot;&gt;${x.t==0?&#x27;&lt;b&gt;Đáp án: &#x27;+x.o[0]+&#x27;.&lt;/b&gt; &#x27;+x.ex:x.t==1?x.r.map((s,i)=&gt;`${&#x27;abcd&#x27;[i]}) &lt;b&gt;${s[1]?&#x27;Đúng&#x27;:&#x27;Sai&#x27;}&lt;/b&gt;: ${s[2]}`).join(&#x27;&lt;br&gt;&#x27;):x.ex}&lt;/div&gt;`;
+let wrong=[];try{wrong=JSON.parse(localStorage.mt6||&#x27;[]&#x27;)}catch(e){}
+const save=()=&gt;{try{localStorage.mt6=JSON.stringify(wrong)}catch(e){}};
+function btn(text,fn,box=app){const b=document.createElement(&#x27;button&#x27;);b.textContent=text;b.onclick=()=&gt;fn(b);box.append(b);return b}
+let timer;
+function home(){clearInterval(timer);$(&#x27;#time&#x27;).hidden=true;app.innerHTML=`&lt;p&gt;Chọn cách luyện tập. Số câu sai cần ôn: &lt;b&gt;${wrong.length}&lt;/b&gt;&lt;/p&gt;`;btn(&#x27;Dễ: làm từng câu&#x27;,easy);btn(&#x27;Khó: thi 20 phút&#x27;,()=&gt;{app.innerHTML=&#x27;&lt;p&gt;Chọn đề thi (thời gian 20 phút):&lt;/p&gt;&#x27;;btn(&#x27;Đề số 1&#x27;,()=&gt;hard(1));btn(&#x27;Đề số 2&#x27;,()=&gt;hard(2));btn(&#x27;Ngẫu nhiên&#x27;,()=&gt;hard(Math.random()&lt;.5?1:2));btn(&#x27;Quay lại&#x27;,home)})}
+function easy(){const list=paper(),old=mix(all.filter(x=&gt;wrong.includes(x.id)));let i=0,score=0,review=false,q=list;
+(function next(){if(i&gt;=q.length){const w=all.filter(x=&gt;wrong.includes(x.id));
+if(!review&amp;&amp;w.length){review=true;q=old.length?[...old,...w.filter(x=&gt;!old.includes(x))]:mix(w);i=0;app.innerHTML=`&lt;h2&gt;Vòng ôn lại ${q.length} câu đã từng sai&lt;/h2&gt;`;btn(&#x27;Bắt đầu ôn&#x27;,next);return}
+app.innerHTML=`&lt;h2 class=&quot;red&quot;&gt;Hoàn thành! Điểm đúng ngay lần đầu: ${+score.toFixed(2)}/10&lt;/h2&gt;`;btn(&#x27;Về trang đầu&#x27;,home);return}
+const x=q[i];let tries=0;app.innerHTML=`&lt;h2&gt;${review?&#x27;Ôn câu sai&#x27;:T[x.t]} (${i+1}/${q.length})&lt;/h2&gt;`+show(x,i+1);
+btn(&#x27;Nộp câu này&#x27;,b=&gt;{const p=grade(x),r=$(&#x27;#&#x27;+x.id+&#x27; .res&#x27;);if(!tries&amp;&amp;!review)score+=p;tries++;
+if(p&gt;=x.max){if(review&amp;&amp;tries==1)wrong=wrong.filter(k=&gt;k!=x.id);save();r.innerHTML=&#x27;&lt;p class=&quot;red&quot;&gt;Chính xác!&lt;/p&gt;&#x27;+explain(x);b.remove();btn(&#x27;Câu tiếp theo&#x27;,()=&gt;{i++;next()})}
+else{if(!wrong.includes(x.id)){wrong.push(x.id);save()}const F=()=&gt;[...$(&#x27;#&#x27;+x.id).querySelectorAll(&#x27;textarea,.n,select,output&#x27;)],old=x.t==2?F().map(e=&gt;e.value):[];$(&#x27;#&#x27;+x.id).outerHTML=show(x,i+1);if(x.t==2)F().forEach((e,i)=&gt;e.value=old[i]);
+$(&#x27;#&#x27;+x.id+&#x27; .res&#x27;).innerHTML=`&lt;p class=&quot;red&quot;&gt;Chưa đúng, em làm lại nhé.${x.t==2?` Đã đạt ${x.hit}/${x.n} ý.`:&#x27;&#x27;}&lt;/p&gt;`+(x.t==2&amp;&amp;tries&gt;=3?explain(x):&#x27;&#x27;);app.append(b)}})})()}
+function hard(de){const list=paper(de==1?bank:set2);app.innerHTML=`&lt;h2&gt;Đề số ${de}&lt;/h2&gt;`+list.map((x,i)=&gt;(i==0||list[i-1].t!=x.t?`&lt;h2&gt;${T[x.t]}&lt;/h2&gt;`:&#x27;&#x27;)+show(x,i+1)).join(&#x27;&#x27;);
+const end=Date.now()+12e5,clock=$(&#x27;#time&#x27;);clock.hidden=false;
+const finish=()=&gt;{clearInterval(timer);let s=0;list.forEach(x=&gt;{const p=grade(x);s+=p;if(p&lt;x.max&amp;&amp;!wrong.includes(x.id))wrong.push(x.id);$(&#x27;#&#x27;+x.id+&#x27; .res&#x27;).innerHTML=`&lt;p class=&quot;red&quot;&gt;${+p.toFixed(2)}/${x.max} điểm&lt;/p&gt;`+explain(x)});save();
+app.querySelectorAll(&#x27;input,textarea,select&#x27;).forEach(e=&gt;e.disabled=true);sub.remove();app.insertAdjacentHTML(&#x27;afterbegin&#x27;,`&lt;h2 class=&quot;red&quot;&gt;Điểm: ${+s.toFixed(2)}/10&lt;/h2&gt;`);btn(&#x27;Về trang đầu&#x27;,home);scrollTo(0,0)};
+let armed;const sub=btn(&#x27;Nộp bài&#x27;,b=&gt;{if(armed)finish();else{armed=1;b.textContent=&#x27;Bấm lần nữa để chắc chắn nộp&#x27;}});
+const tick=()=&gt;{const s=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=Math.floor(s/60)+&#x27;:&#x27;+String(s%60).padStart(2,&#x27;0&#x27;);if(!s)finish()};tick();timer=setInterval(tick,500);scrollTo(0,0)}
+home();
+&lt;/script&gt;&lt;/html&gt;
+" title="Ôn tập tổng hợp Tin học 6" style="width:100%;height:80vh;border:0;border-radius:10px"></iframe>
+  </section>
+
+  <section id="test" class="panel active">
   <h2>Thi thử – 2 mã đề</h2>
   <p class="desc">Mỗi đề có 35 phút làm bài, gồm 3 phần. Thời gian chỉ bắt đầu sau khi nhấn nút “Bắt đầu làm bài”.</p>
   <div class="subnav exam-tabs">

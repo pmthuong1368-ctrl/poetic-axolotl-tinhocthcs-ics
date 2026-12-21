@@ -59,6 +59,13 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
 .board td.rank{font-weight:900;color:#1d4ed8;width:56px}.board td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}.board th.num{text-align:right}
 .board tr.me td{background:#fff7d6!important}
 .board .empty{text-align:center;color:var(--muted);padding:26px 12px}
+.honor-sub{margin:0 0 10px;font-size:16px;color:#142b55}
+.classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.classes li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;border:1px solid #dbeafe;border-radius:14px;padding:10px 12px;background:#f8fbff}
+.classes .r{font-weight:900;color:var(--muted);text-align:center;font-size:15px}.classes .m{font-size:22px}
+.classes b{font-size:19px;color:#1d4ed8}.classes .n{text-align:right;font-weight:800;font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}.classes small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.classes li.me{background:#fff7d6;border-color:#f2d675}
+@media(max-width:820px){.classes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(30px);background:#142b55;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 12px 30px #0004;opacity:0;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .viewer-bar strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.viewer-bar button{flex:none}
@@ -128,6 +135,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
   <div class="counter"><span class="ico">👀</span><div><b id="visitCount">–</b><span>Lượt truy cập</span></div></div>
   <div class="counter"><span class="ico">🧑‍🎓</span><div><b id="participantCount">–</b><span>Học sinh tham gia</span></div></div>
  </div>
+ <div id="classBox" hidden><h3 class="honor-sub">🏫 VINH DANH LỚP HỌC</h3><ol class="classes" id="classBody"></ol><h3 class="honor-sub">🧑‍🎓 VINH DANH CÁ NHÂN</h3></div>
  <div class="board" role="region" aria-labelledby="honorTitle" tabindex="0"><table><thead><tr><th>HẠNG</th><th>HỌ VÀ TÊN</th><th>LỚP</th><th class="num">LƯỢT HOÀN THÀNH</th><th class="num">NHANH NHẤT</th><th class="num">ĐIỂM TÍCH LŨY</th></tr></thead><tbody id="honorBody"><tr><td class="empty" colspan="6">Đang tải bảng vinh danh…</td></tr></tbody></table></div>
 </section>
 <footer class="footer"><span>© TIN HỌC – KHỐI THCS</span><span>Thiết kế dạng cổng truy cập • Hỗ trợ offline và online</span></footer>
@@ -143,7 +151,7 @@ button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24
   <h2 id="signinTitle">NHẬP THÔNG TIN</h2>
   <p>Em hãy nhập họ tên và lớp trước khi làm bài. Điểm các bài ôn tập sẽ được ghi vào bảng VINH DANH.</p>
   <label class="field"><span>Họ và tên</span><input id="studentName" name="fullName" autocomplete="name" maxlength="80" placeholder="Ví dụ: Nguyễn Văn An" required></label>
-  <label class="field"><span>Lớp</span><input id="studentClass" name="className" maxlength="12" placeholder="Ví dụ: 6A1" autocapitalize="characters" required></label>
+  <label class="field"><span>Lớp</span><input id="studentClass" name="className" maxlength="12" placeholder="Ví dụ: 6.1" autocapitalize="characters" required></label>
   <label class="confirm"><input type="checkbox" id="studentConfirm"><span>Em xác nhận thông tin trên là đúng và là của chính em.</span></label>
   <div class="signin-error" id="signinError" role="alert"></div>
   <button class="btn primary" type="submit" id="signinSubmit">Vào học →</button>
@@ -293,7 +301,7 @@ questFrame.addEventListener('load',injectFrame);
 const scoreActivities={
  bai3:['tin6-bai3'],bai4:['tin6-bai4'],final6:['tin6-cuoi-ki-1-de1','tin6-cuoi-ki-1-de2'],
  chuong4:['tin7-chuong4'],bangtinh:['tin7-bang-tinh'],
- final7:['tin7-cuoi-ki-1','tin7-cuoi-ki-1-de1','tin7-cuoi-ki-1-de2','tin7-cuoi-ki-1-de3'],
+ final7:['tin7-cuoi-ki-1','tin7-cuoi-ki-1-de1','tin7-cuoi-ki-1-de2','tin7-cuoi-ki-1-de3','tin7-minitest-de1','tin7-minitest-de2','tin7-minitest-de3','tin7-minitest-de4'],
  final8:['tin8-cuoi-ki-1','tin8-cuoi-ki-1-de1','tin8-cuoi-ki-1-de2','tin8-cuoi-ki-1-de3'],
  final9:['tin9-cuoi-ki-1','tin9-cuoi-ki-1-de1','tin9-cuoi-ki-1-de2','tin9-cuoi-ki-1-de3']
 };
@@ -331,7 +339,7 @@ document.getElementById('signinForm').addEventListener('submit',async e=>{
  const fullName=document.getElementById('studentName').value.replace(/\s+/g,' ').trim();
  const className=document.getElementById('studentClass').value.replace(/\s+/g,'').toUpperCase();
  if(fullName.length<2){err.textContent='Em hãy nhập đầy đủ họ và tên.';return}
- if(!/^[6-9][A-Z0-9.\-]{0,10}$/.test(className)){err.textContent='Lớp chưa hợp lệ (ví dụ: 6A1, 7B).';return}
+ if(!/^[6-9][A-Z0-9.\-]{0,10}$/.test(className)){err.textContent='Lớp chưa hợp lệ (ví dụ: 6.1, 7.2).';return}
  if(!document.getElementById('studentConfirm').checked){err.textContent='Em hãy đánh dấu xác nhận thông tin.';return}
  err.textContent='';
  const btn=document.getElementById('signinSubmit');btn.disabled=true;btn.textContent='Đang lưu…';
@@ -363,7 +371,8 @@ async function submitScore(activity,score,durationMs){
   if(result.completed){
    toast('🏅 Đã tính lượt hoàn thành và cập nhật điểm tích lũy!');
    loadHonor();
-  }else toast('Đã lưu bài. Cần đạt trên 6/10 để được tính lượt hoàn thành.');
+  }else if(result.limited)toast(`Đã lưu bài. Hôm nay em đã đủ ${result.limit} lượt tính vinh danh cho đề này, hãy thử đề khác nhé!`);
+  else toast('Đã lưu bài. Cần đạt trên 6/10 để được tính lượt hoàn thành.');
  }
  catch(e){toast('Chưa ghi được điểm: '+e.message)}
 }
@@ -381,6 +390,10 @@ async function loadHonor(){
   const d=await api('/api/honor');
   document.getElementById('visitCount').textContent=fmt(d.visits);
   document.getElementById('participantCount').textContent=fmt(d.participants);
+  const lop=s=>String(s).replace(/[^0-9a-z]/gi,''),cls=d.classes||[];
+  document.getElementById('classBox').hidden=!cls.length;
+  document.getElementById('classBody').innerHTML=cls.map((c,i)=>{const m=c.attempts>0&&['🥇','🥈','🥉'][i];
+   return `<li class="${student&&lop(student.className)===lop(c.className)?'me':''}"><span class="r ${m?'m':''}">${m||i+1}</span><b>${escHtml(c.className)}</b><span class="n">${fmt(c.attempts)}<small>lượt</small></span></li>`}).join('');
   if(!d.top||!d.top.length){body.innerHTML='<tr><td class="empty" colspan="6">Chưa có lượt đạt trên 60%. Hãy là người đầu tiên được vinh danh! 🌟</td></tr>';return}
   const medal=['🥇','🥈','🥉'];
   body.innerHTML=d.top.map((r,i)=>{

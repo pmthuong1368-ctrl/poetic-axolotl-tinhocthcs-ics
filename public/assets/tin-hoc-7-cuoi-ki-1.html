@@ -41,12 +41,32 @@ button,input{font:inherit;color:inherit}
 .card:hover{transform:translateY(-3px);box-shadow:0 9px 0 color-mix(in srgb,var(--c) 70%,#000)}
 .card:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
 .card:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.card.has-new{position:relative}
+.tag-new{position:absolute;top:-12px;right:-8px;background:#e11d2e;color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;line-height:1;padding:8px 13px;border-radius:999px;border:3px solid var(--bg)}
+.cards.khoa{margin-top:26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card.locked{position:relative;overflow:hidden;cursor:not-allowed;background:color-mix(in srgb,var(--c) 38%,#6b7285);box-shadow:0 6px 0 #474d5e}
+.card.locked:hover,.card.locked:active{transform:none;box-shadow:0 6px 0 #474d5e}
+.card.locked>:not(.xich,.bang){opacity:.55}
+.card.locked .xich{grid-area:auto;position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0006)}
+.bang{position:absolute;left:50%;top:50%;transform:translate(-50%,16px) rotate(-5deg);background:#e11d2e;color:#fff;border:3px solid #fff;outline:3px solid #20242f;border-radius:8px;padding:7px 18px;font-weight:800;font-size:21px;line-height:1.2;letter-spacing:.05em;white-space:nowrap;box-shadow:0 5px 10px #0007}
 .card small{font-weight:600;opacity:.9;font-size:15px}
 .card h2{margin:0;font-size:30px;line-height:1.1;font-weight:800}
 .card p{margin:4px 0 0;font-size:15.5px;opacity:.95}
 .card svg{grid-row:1/4;grid-column:2;width:92px;height:92px;align-self:start}
 .card .go{grid-column:1/3;justify-self:start;align-self:end;background:#fff;color:var(--c);font-weight:800;border-radius:999px;padding:9px 18px;margin-top:10px}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.card{min-height:0;grid-template-columns:minmax(0,1fr) 70px}.card svg{width:70px;height:70px}.card h2{font-size:26px}}
+/* Khung chọn thu nhỏ */
+.cards{gap:14px;max-width:820px}
+.card{border-radius:16px;padding:14px 16px;grid-template-columns:minmax(0,1fr) 56px;gap:2px 12px;min-height:0;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.card small{font-size:13px}.card h2{font-size:21px}.card p{font-size:14px;line-height:1.4;margin-top:2px}
+.card svg{width:56px;height:56px}
+.card .go{font-size:14px;padding:5px 14px;margin-top:8px}
+.tag-new{font-size:12px;padding:6px 10px;top:-11px}
+.cards.khoa{margin-top:20px}
+.card.locked{min-height:132px;grid-template-columns:minmax(0,1fr) 44px;align-content:start}
+.card.locked>svg:not(.xich){width:44px;height:44px}
+.bang{font-size:16px;padding:4px 12px;border-width:2px;outline-width:2px}
+@media(max-width:700px){.cards.khoa{gap:10px}.card.locked{padding:10px;min-height:120px;grid-template-columns:1fr}.card.locked p,.card.locked>svg:not(.xich){display:none}.card.locked h2{font-size:15px}.bang{font-size:13px;padding:3px 7px;transform:translate(-50%,8px) rotate(-5deg)}}
 .foot{margin-top:28px;color:var(--mute);font-size:14px}
 </style>
 <main id="app"></main>
@@ -405,15 +425,20 @@ function go(fn){clearInterval(timer);timer=null;window.scrollTo(0,0);fn()}
 function leave(fn){if(live)modal("Em đang làm bài. Thoát ra sẽ mất toàn bộ bài làm này.","Thoát",()=>{live=false;go(fn)});else go(fn)}
 function setC(p){document.documentElement.style.setProperty("--c",PART[p]?PART[p].c:"#2f5bff");band.classList.toggle("slim",!!p);cur=p||""}
 function top(p,title,right){return`<div class="top"><button class="back" data-act="home">← Trang chủ</button><button class="back" data-act="part" data-p="${p}">${PART[p].t}</button><h2>${esc(title)}</h2>${right?`<span class="chip" id="chip">${right}</span>`:""}</div>`}
+/* Các phần đang khoá: mcq = Phần 1, ds = Phần 2, tl = Phần 3, mini = Phần 4. Xoá mã khỏi danh sách để mở lại. */
+const KHOA=["mcq","ds","tl"];
+const XICH=(()=>{const day=g=>{let a="",b="";for(let x=-225;x<=225;x+=30){a+=`<path d="M${x+9} 0h12" stroke="#20242f" stroke-width="11"/><path d="M${x+9} 0h12" stroke="#aeb6c6" stroke-width="6"/>`;b+=`<rect x="${x-13}" y="-8" width="26" height="16" rx="8" stroke="#20242f" stroke-width="8"/><rect x="${x-13}" y="-8" width="26" height="16" rx="8" stroke="#d3d9e4" stroke-width="4"/>`}return`<g transform="translate(150 110) rotate(${g})" fill="none" stroke-linecap="round">${a}${b}</g>`};
+return`<svg class="xich" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${day(34)}${day(-34)}<g stroke="#20242f" stroke-width="3"><path d="M137 82V68a13 13 0 0 1 26 0v14" fill="none" stroke-width="11"/><path d="M137 82V68a13 13 0 0 1 26 0v14" fill="none" stroke="#d3d9e4" stroke-width="5"/><rect x="126" y="78" width="48" height="38" rx="7" fill="#f2b705"/></g></svg>`})();
 const ICON={
+minitest:`<svg viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="51" rx="8" fill="#fff"/><rect x="22" y="4" width="20" height="11" rx="5" fill="#ffd84d"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 27l4 4 7-8M17 44l4 4 7-8" stroke="#6d3df5" stroke-width="4"/><path d="M35 28h12M35 45h12" stroke="#d6c8ff" stroke-width="5"/></g></svg>`,
 mcq:`<svg viewBox="0 0 64 64"><rect x="8" y="5" width="48" height="54" rx="9" fill="#fff"/><g stroke="#2f5bff" stroke-width="3.5" fill="none"><circle cx="20" cy="19" r="5"/><circle cx="20" cy="32" r="5" fill="#2f5bff"/><circle cx="20" cy="45" r="5"/></g><path d="M31 19h15M31 32h17M31 45h11" stroke="#c7d3ff" stroke-width="5" stroke-linecap="round"/></svg>`,
 ds:`<svg viewBox="0 0 64 64"><rect x="4" y="9" width="56" height="20" rx="10" fill="#fff"/><path d="M14 19l5 5 9-10" stroke="#0c9a55" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 19h16" stroke="#ffd3b5" stroke-width="5" stroke-linecap="round"/><rect x="4" y="35" width="56" height="20" rx="10" fill="#fff"/><path d="M15 40l10 10M25 40l-10 10" stroke="#e5362f" stroke-width="4" stroke-linecap="round"/><path d="M36 45h12" stroke="#ffd3b5" stroke-width="5" stroke-linecap="round"/></svg>`,
 tl:`<svg viewBox="0 0 64 64"><rect x="5" y="6" width="54" height="52" rx="8" fill="#fff"/><text x="12" y="23" font-size="13" font-weight="800" font-style="italic" fill="#0c9a55" font-family="sans-serif">fx</text><path d="M28 19h24" stroke="#bfe8d2" stroke-width="5" stroke-linecap="round"/><g stroke="#bfe8d2" stroke-width="2"><path d="M5 30h54M5 44h54M23 30v28M41 30v28"/></g><rect x="23" y="30" width="18" height="14" fill="none" stroke="#0c9a55" stroke-width="3.5"/></svg>`,
 mini:`<svg viewBox="0 0 64 64"><rect x="26" y="3" width="12" height="8" rx="3" fill="#fff"/><circle cx="32" cy="37" r="23" fill="#fff"/><circle cx="32" cy="37" r="17" fill="none" stroke="#ffc2d6" stroke-width="4"/><path d="M32 20a17 17 0 0 1 16 11" fill="none" stroke="#e8336f" stroke-width="4" stroke-linecap="round"/><path d="M32 37V25M32 37l8 6" stroke="#141b3d" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="37" r="3.5" fill="#e8336f"/></svg>`};
 function home(){setC("");live=false;
  const D0=[["mcq","3 đề · 16 câu mỗi đề. Chọn sai được làm lại, có gợi ý sát đáp án."],["ds","3 đề · 3 câu × 4 ý. Sai thì xem gợi ý rồi chọn lại."],["tl","Trang tính mô phỏng: gõ công thức, điền từ khoá còn thiếu."],["mini","3 đề tổng hợp, đếm ngược 30 phút. Nộp bài mới hiện đáp án."]];
- app.innerHTML=`<div class="cards">${D0.map(([p,d])=>`<button class="card" style="--c:${PART[p].c}" data-act="part" data-p="${p}"><small>${PART[p].n}</small><h2>${PART[p].t}</h2><p>${d}</p>${ICON[p]}<span class="go">Bắt đầu →</span></button>`).join("")}</div>`}
-function choose(p){setC(p);
+ app.innerHTML=`<div class="cards"><button class="card has-new" style="--c:#6d3df5" data-act="minitest"><span class="tag-new">NEW</span><small>Đề luyện tập</small><h2>MINITEST</h2><p>4 đề. Làm từng câu hoặc thi 20 phút.</p>${ICON.minitest}<span class="go">Bắt đầu →</span></button>${D0.filter(([p])=>!KHOA.includes(p)).map(([p,d])=>`<button class="card" style="--c:${PART[p].c}" data-act="part" data-p="${p}"><small>${PART[p].n}</small><h2>${PART[p].t}</h2><p>${d}</p>${ICON[p]}<span class="go">Bắt đầu →</span></button>`).join("")}</div>${KHOA.length?`<div class="cards khoa">${D0.filter(([p])=>KHOA.includes(p)).map(([p,d])=>`<div class="card locked" style="--c:${PART[p].c}" role="img" aria-label="${PART[p].n}: ${PART[p].t}. Đã khoá, hết hạn"><small>${PART[p].n}</small><h2>${PART[p].t}</h2><p>${d}</p>${ICON[p]}${XICH}<span class="bang">HẾT HẠN</span></div>`).join("")}</div>`:""}`}
+function choose(p){if(KHOA.includes(p))return home();setC(p);
  const how={mcq:["Mỗi câu chọn một đáp án rồi bấm Kiểm tra (hoặc nhấn Enter).","Sai: đáp án đó chuyển đỏ và hiện gợi ý – em chọn lại rồi kiểm tra tiếp đến khi đúng.","Ô số màu xanh: đúng ngay lần đầu; màu vàng: đúng sau khi làm lại.","Mỗi lần làm, thứ tự câu hỏi và đáp án được xáo trộn mới."],ds:["Chọn Đúng hoặc Sai cho từng ý, rồi bấm Kiểm tra.","Ý nào sai sẽ hiện gợi ý; em chọn lại rồi kiểm tra tiếp.","Cuối đề có điểm tính theo lần chọn đầu tiên.","Mỗi lần làm, thứ tự các câu và các ý được xáo trộn mới."],tl:["Ô có dạng công thức: gõ công thức bắt đầu bằng dấu =, kết quả hiện trên trang tính.","Câu lí thuyết: điền từ khoá còn thiếu.","Câu điền khuyết có lựa chọn gợi ý bên cạnh và ngân hàng từ khoá để kéo thả hoặc bấm chọn; ô công thức có nút Xem gợi ý.","Không phân biệt chữ hoa, chữ thường hay khoảng cách. Nhấn Enter để kiểm tra nhanh."],mini:["Mỗi đề gồm 16 câu trắc nghiệm, 3 câu đúng/sai và 6 ô tự luận.","Đồng hồ đếm ngược 30 phút; hết giờ bài tự nộp.","Đáp án chỉ hiện sau khi bấm Nộp bài.","Mỗi lần làm, thứ tự câu hỏi, các ý và đáp án được xáo trộn mới."]}[p];
  const sub=p==="mini"?["Trộn câu từ đề 1, 2, 3","Trộn câu từ đề 2, 3, 1","Trộn câu từ đề 3, 1, 2"]:p==="mcq"?["16 câu","16 câu","16 câu"]:p==="ds"?["3 câu · 12 ý","3 câu · 12 ý","3 câu · 12 ý"]:["3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng","3 câu · trang tính mô phỏng"];
  app.innerHTML=`<div class="top"><button class="back" data-act="home">← Trang chủ</button><h2>${PART[p].n} · ${PART[p].t}</h2></div><div class="howto"><b>Cách làm</b><ul>${how.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="pick">${[0,1,2].map(d=>`<button class="pk" data-act="open" data-p="${p}" data-d="${d}"><b>${p==="mini"?"Mini test":"Đề"} ${d+1}</b><span>${sub[d]}${p==="mini"?" · 30 phút":""}</span><i>Vào làm →</i></button>`).join("")}</div>`}
@@ -520,7 +545,7 @@ document.getElementById("mno").onclick=()=>{mo.classList.remove("on");mfn=null};
 document.getElementById("myes").onclick=()=>{mo.classList.remove("on");const f=mfn;mfn=null;f&&f()};
 const START={mcq:startMcq,ds:startDs,tl:startTl,mini:startMini};
 const ACT={
- home:()=>leave(home),part:d=>leave(()=>choose(d.p)),open:d=>leave(()=>{setC(d.p);START[d.p](+d.d)}),
+ home:()=>leave(home),minitest:()=>{location.href='tin-hoc-7-minitest.html'},part:d=>leave(()=>choose(d.p)),open:d=>leave(()=>{setC(d.p);START[d.p](+d.d)}),
  opt:d=>pickMcq(+d.k),mchk:()=>checkMcq(),dschk:()=>checkDs(),nav:d=>{Q.i=+d.i;renderMcq()},prev:()=>{Q.i--;renderMcq()},next:()=>{if(Q.i<15){Q.i++;renderMcq()}else resMcq();window.scrollTo(0,0)},
  dsp:d=>pickDs(+d.k,d.v==="1"),dsj:d=>{D.j=+d.j;renderDs();window.scrollTo(0,0)},dsres:()=>resDs(),
  chk:d=>checkTask(d.id),chip:d=>fillGap(d.id,d.w),

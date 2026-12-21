@@ -401,5 +401,52 @@ showStudent();
 if(!student)openSignin();
 countVisit();
 </script>
+<script>
+// Hiệu ứng bling theo chuột, áp dụng cả trong các trang con
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function attach(win){
+  let doc;try{doc=win.document}catch(e){return}
+  if(!doc.body||doc.blingOn)return;doc.blingOn=true;
+  let last=0;
+  const spark=(x,y,dx,dy,size)=>{
+    const s=doc.createElement('span');s.textContent='✦';
+    const color=['#ffd54a','#ff5fa2','#5ec8ff','#8b6cff'][Math.random()*4|0];
+    s.style.cssText=`position:fixed;left:${x}px;top:${y}px;font-size:${size}px;color:${color};text-shadow:0 0 8px ${color};pointer-events:none;z-index:2147483647;line-height:1`;
+    doc.body.appendChild(s);
+    s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.2) rotate(180deg)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>s.remove();
+  };
+  doc.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||e.timeStamp-last<45)return;last=e.timeStamp;
+    spark(e.clientX,e.clientY,Math.random()*30-15,Math.random()*30+5,10+Math.random()*10);
+  });
+  doc.addEventListener('pointerdown',e=>{
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;spark(e.clientX,e.clientY,Math.cos(a)*55,Math.sin(a)*55,16)}
+  });
+  const hook=f=>{f.addEventListener('load',()=>attach(f.contentWindow));if(f.contentDocument&&f.contentDocument.readyState==='complete')attach(f.contentWindow)};
+  doc.querySelectorAll('iframe').forEach(hook);
+  doc.addEventListener('load',e=>{if(e.target.tagName==='IFRAME')attach(e.target.contentWindow)},true);
+}
+addEventListener('load',()=>attach(window));
+})();
+</script>
+<div id="online" hidden title="Số người đang online" style="position:fixed;top:12px;right:14px;z-index:50;background:#fff;color:#14532d;font-weight:800;border-radius:99px;padding:6px 14px;box-shadow:0 4px 14px #0003">🟢 <span></span></div>
+<script>
+// Số người đang online
+(()=>{
+const box=document.getElementById('online');
+let id;try{id=localStorage.getItem('ics-online-id')}catch(e){}
+if(!id){id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('ics-online-id',id)}catch(e){}}
+async function ping(){
+  try{
+    const r=await fetch('/api/online',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});
+    const d=await r.json();
+    if(!r.ok||!Number.isInteger(d.online))throw 0;
+    box.querySelector('span').textContent=d.online;box.hidden=false;
+  }catch(e){box.hidden=true}
+}
+ping();setInterval(ping,60000);
+})();
+</script>
 </body>
 </html>

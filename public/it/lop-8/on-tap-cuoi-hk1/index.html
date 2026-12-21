@@ -24,6 +24,18 @@ h2{font-size:22px;margin:18px 0 8px}
 .cell:hover,.cell:focus-visible{outline:3px solid var(--hi);outline-offset:-3px;background:var(--hd)}
 .cell b{font-size:19px;display:block;margin-bottom:4px}.cell span{color:var(--mut);font-size:14px}
 .ad{font-family:Consolas,Menlo,monospace;background:var(--pri);color:#fff;border-radius:4px;padding:1px 7px;font-size:13px;margin-right:8px}
+.cell .ad{color:#fff}
+.home2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.home2 .cell{grid-column:span 2;position:relative;border:2px solid var(--line);border-radius:12px;min-height:134px}
+.home2 .open{grid-column:span 3;border-color:var(--pri)}
+.home2 .new{color:#4a3500;background:linear-gradient(135deg,#fffbe0,#ffe98a);border:3px solid #ffc400;box-shadow:0 0 0 4px #ffe98a80,0 6px 18px #ffc40066}
+.home2 .new:hover,.home2 .new:focus-visible{background:#fff3b0}.home2 .new span:not(.ad,.tn){color:#6b5200}
+.tn{position:absolute;top:-13px;right:-9px;background:#e11d2e;border:3px solid var(--bg);border-radius:99px;padding:5px 11px;font-weight:800;letter-spacing:.06em;line-height:1}.home2 .cell .tn{color:#fff;font-size:12px}
+.home2 .lock,.home2 .lock:hover{overflow:hidden;cursor:not-allowed;background:#8d998f;border-color:#5b665e;outline:0}
+.lock>:not(.xich,.bang){opacity:.5}.home2 .lock b,.home2 .lock span:not(.bang){color:#fff}
+.xich{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 3px #0006)}
+.cell .bang{position:absolute;left:50%;top:50%;transform:translate(-50%,16px) rotate(-5deg);background:#e11d2e;color:#fff;border:2px solid #fff;outline:2px solid #20242f;border-radius:8px;padding:4px 12px;font-weight:800;font-size:16px;line-height:1.2;letter-spacing:.05em;white-space:nowrap;box-shadow:0 5px 10px #0007}
+@media(max-width:640px){.home2{gap:12px}.home2 .open{grid-column:1/-1;min-height:0}.home2 .lock{padding:10px;min-height:120px}.lock .ad,.lock b+span{display:none}.home2 .lock b{font-size:14px}.cell .bang{font-size:13px;padding:3px 7px;transform:translate(-50%,8px) rotate(-5deg)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}
 .btn:hover{background:var(--priD)}.btn.ghost{background:var(--hd);color:var(--ink);border:1px solid var(--line)}
@@ -103,10 +115,16 @@ function end(path,title,ok,tot,miss,again){const c=el("div","card");
  const r=el("div","row"),a=el("button","btn","Làm lại đề này"),b=el("button","btn ghost","Về trang chủ");a.onclick=again;b.onclick=home;r.append(a,b);c.append(r);show(path,c)}
 // ---------- trang chủ ----------
 const PARTS=[["A1","Phần 1: Trắc nghiệm","3 đề, mỗi đề 16 câu. Chọn sai sẽ có gợi ý rồi làm lại."],["B1","Phần 2: Đúng – sai","3 đề, mỗi đề 3 câu 12 ý. Sai sẽ được gợi ý và chọn lại."],["C1","Phần 3: Tự luận","Xem bảng tính mô phỏng, điền công thức và điền từ khóa."],["D1","Phần 4: Minitest","30 phút đếm ngược. Nộp bài rồi mới xem đáp án."]];
-function home(){const g=el("div","grid");
- PARTS.forEach((p,i)=>{const b=el("button","cell",`<b><span class="ad">${p[0]}</span>${p[1]}</b><span>${p[2]}</span>`);b.onclick=()=>pick(i);g.append(b)});
+// Các phần đang khoá: 0 = Phần 1, 1 = Phần 2, 2 = Phần 3, 3 = Phần 4. Xoá số khỏi danh sách để mở lại.
+const KHOA=[0,1,2];
+const XICH=(()=>{const day=g=>{let a="",b="";for(let x=-225;x<=225;x+=30){a+=`<path d="M${x+9} 0h12" stroke="#20242f" stroke-width="11"/><path d="M${x+9} 0h12" stroke="#aeb6c6" stroke-width="6"/>`;b+=`<rect x="${x-13}" y="-8" width="26" height="16" rx="8" stroke="#20242f" stroke-width="8"/><rect x="${x-13}" y="-8" width="26" height="16" rx="8" stroke="#d3d9e4" stroke-width="4"/>`}return`<g transform="translate(150 110) rotate(${g})" fill="none" stroke-linecap="round">${a}${b}</g>`};
+return`<svg class="xich" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${day(34)}${day(-34)}<g stroke="#20242f" stroke-width="3"><path d="M137 82V68a13 13 0 0 1 26 0v14" fill="none" stroke-width="11"/><path d="M137 82V68a13 13 0 0 1 26 0v14" fill="none" stroke="#d3d9e4" stroke-width="5"/><rect x="126" y="78" width="48" height="38" rx="7" fill="#f2b705"/></g></svg>`})();
+function home(){const g=el("div","home2");
+ const nw=el("button","cell open new",`<span class="tn">NEW</span><b>MINITEST</b><span>2 đề mới, mỗi đề 21 câu. Làm từng câu hoặc thi 20 phút.</span>`);nw.onclick=()=>{location.href="../../../assets/tin-hoc-8-minitest.html"};g.append(nw);
+ PARTS.forEach((p,i)=>{if(KHOA.includes(i))return;const b=el("button","cell open",`<b><span class="ad">${p[0]}</span>${p[1]}</b><span>${p[2]}</span>`);b.onclick=()=>pick(i);g.append(b)});
+ KHOA.forEach(i=>{const p=PARTS[i],b=el("div","cell lock",`<b><span class="ad">${p[0]}</span>${p[1]}</b><span>${p[2]}</span>${XICH}<span class="bang">HẾT HẠN</span>`);b.setAttribute("role","img");b.setAttribute("aria-label",p[1]+". Đã khoá, hết hạn");g.append(b)});
  show("Trang chủ",el("h1","","Ôn tập Tin học 8"),el("p","lead","Ôn thi cuối học kì I: lược sử máy tính, thông tin trong môi trường số, đạo đức và pháp luật, bảng tính, sắp xếp – lọc dữ liệu và biểu đồ. Chọn một ô để bắt đầu."),g)}
-function pick(p){const c=el("div","grid"),n=p==3?["Minitest 1","Minitest 2","Minitest 3"]:["Đề 1","Đề 2","Đề 3"];
+function pick(p){if(KHOA.includes(p))return home();const c=el("div","grid"),n=p==3?["Minitest 1","Minitest 2","Minitest 3"]:["Đề 1","Đề 2","Đề 3"];
  n.forEach((t,i)=>{const b=el("button","cell",`<b>${t}</b><span>${p==3?"12 trắc nghiệm, 2 câu đúng – sai, 2 công thức · 30 phút":"Chưa làm"}</span>`);b.onclick=()=>[mcq,ds,essay,mini][p](i);c.append(b)});
  show(PARTS[p][1],el("h1","",PARTS[p][1]),el("p","lead",PARTS[p][2]),c)}
 // ---------- Phần 1 ----------

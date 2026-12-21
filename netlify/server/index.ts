@@ -15,10 +15,16 @@ const ACTIVITIES = new Set([
   "tin7-cuoi-ki-1-de1",
   "tin7-cuoi-ki-1-de2",
   "tin7-cuoi-ki-1-de3",
+  "tin7-minitest-de1",
+  "tin7-minitest-de2",
+  "tin7-minitest-de3",
+  "tin7-minitest-de4",
   "tin8-cuoi-ki-1",
   "tin8-cuoi-ki-1-de1",
   "tin8-cuoi-ki-1-de2",
   "tin8-cuoi-ki-1-de3",
+  "tin8-minitest-de1",
+  "tin8-minitest-de2",
   "tin9-cuoi-ki-1",
   "tin9-cuoi-ki-1-de1",
   "tin9-cuoi-ki-1-de2",
@@ -31,6 +37,11 @@ const COMPLETION_THRESHOLD = 6;
 // Muốn quay lại cách cũ: đặt HONOR_DIVISOR = 1 và HONOR_TOP = 40.
 const HONOR_DIVISOR = 2;
 const HONOR_TOP = 10;
+// Mỗi em chỉ được tính tối đa bấy nhiêu lượt cho mỗi đề trong một ngày (giờ Việt Nam).
+// Bài làm thêm vẫn được lưu. Muốn bỏ giới hạn: đặt số thật lớn, ví dụ 100000.
+const DAILY_LIMIT = 5;
+// Các lớp trong bảng vinh danh lớp học.
+const HONOR_CLASSES = ["6.1", "6.2", "7.1", "7.2", "8.1", "8.2", "9.1", "9.2"];
 
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -56,13 +67,26 @@ async function stats() {
   return { visits: visitRow?.value ?? 0, participants: count };
 }
 
+const vnDay = (t: unknown) => sql`((${t} AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Ho_Chi_Minh')::date`;
+
+// Các lượt được tính: trên ngưỡng điểm và nằm trong giới hạn mỗi ngày (lấy các lượt sớm nhất).
+const countedAttempts = () => sql`
+  SELECT student_id, activity, duration_ms, grade
+  FROM (
+    SELECT student_id, activity, duration_ms, ROUND(score::numeric, 2) AS grade,
+           ROW_NUMBER() OVER (
+             PARTITION BY student_id, activity, ${vnDay(sql`created_at`)}
+             ORDER BY created_at, id
+           ) AS nth
+    FROM ${scores}
+    WHERE ROUND(score::numeric, 2) > ${COMPLETION_THRESHOLD}
+  ) ordered
+  WHERE nth <= ${DAILY_LIMIT}
+`;
+
 async function leaderboard() {
   const result = await db.execute(sql`
-    WITH qualified AS (
-      SELECT student_id, activity, duration_ms, ROUND(score::numeric, 2) AS grade
-      FROM ${scores}
-      WHERE ROUND(score::numeric, 2) > ${COMPLETION_THRESHOLD}
-    ), activity_totals AS (
+    WITH qualified AS (${countedAttempts()}), activity_totals AS (
       SELECT student_id, activity, COUNT(*) AS attempts, MIN(duration_ms) AS fastest_ms,
              SUM(10 + ROUND(3 * grade / 10, 2)) AS points
       FROM qualified
@@ -85,6 +109,22 @@ async function leaderboard() {
     LIMIT ${HONOR_TOP}
   `);
   return ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as unknown[];
+}
+
+// Tổng số lượt hoàn thành của từng lớp (cùng cách tính lượt với bảng cá nhân).
+// Bỏ qua dấu khi so tên lớp, nên "7.2", "7-2" và "72" là một lớp.
+async function classBoard() {
+  const result = await db.execute(sql`
+    SELECT regexp_replace(s.class_name, '[^0-9A-Za-z]', '', 'g') AS "key",
+           CEIL(COUNT(*) / ${HONOR_DIVISOR}::numeric)::int AS "attempts"
+    FROM (${countedAttempts()}) r
+    JOIN ${students} s ON s.id = r.student_id
+    GROUP BY 1
+  `);
+  const rows = ((result as { rows?: unknown[] }).rows ?? (result as unknown[])) as { key: string; attempts: number }[];
+  const byKey = new Map(rows.map((r) => [r.key, Number(r.attempts)]));
+  return HONOR_CLASSES.map((className) => ({ className, attempts: byKey.get(className.replace(".", "")) ?? 0 }))
+    .sort((a, b) => b.attempts - a.attempts);
 }
 
 export default async (req: Request) => {
@@ -151,12 +191,20 @@ export default async (req: Request) => {
       if (!exists) return json({ error: "Không tìm thấy học sinh." }, 404);
       const grade = Math.round(score * 100) / 100;
       await db.insert(scores).values({ studentId, activity, score: grade, durationMs });
-      return json({ ok: true, completed: grade > COMPLETION_THRESHOLD });
+      if (grade <= COMPLETION_THRESHOLD) return json({ ok: true, completed: false });
+      const [{ count }] = await db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(scores)
+        .where(sql`${scores.studentId} = ${studentId} AND ${scores.activity} = ${activity}
+          AND ROUND(${scores.score}::numeric, 2) > ${COMPLETION_THRESHOLD}
+          AND ${vnDay(scores.createdAt)} = (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date`);
+      const limited = count > DAILY_LIMIT;
+      return json({ ok: true, completed: !limited, limited, limit: DAILY_LIMIT });
     }
 
     if (path === "/api/honor" && req.method === "GET") {
-      const [s, top] = await Promise.all([stats(), leaderboard()]);
-      return json({ ...s, top });
+      const [s, top, classes] = await Promise.all([stats(), leaderboard(), classBoard()]);
+      return json({ ...s, top, classes });
     }
 
     return json({ error: "Not found" }, 404);

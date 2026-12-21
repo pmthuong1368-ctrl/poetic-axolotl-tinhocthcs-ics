@@ -144,9 +144,11 @@ let wrong=[];try{wrong=JSON.parse(localStorage.mt7moi||'[]')}catch(e){}
 const save=()=>{try{localStorage.mt7moi=JSON.stringify(wrong)}catch(e){}};
 function btn(text,fn,box=app){const b=document.createElement('button');b.textContent=text;b.onclick=()=>fn(b);box.append(b);return b}
 let timer;
+// Gửi kết quả về cổng để tính vào bảng vinh danh
+const guiDiem=(de,diem,batDau)=>{if(window.parent!==window)window.parent.postMessage({type:'ics-score',activity:'tin7-minitest-de'+de,score:Math.round(diem*100)/100,durationMs:Math.max(1,Math.round(performance.now()-batDau))},location.origin)};
 function home(){clearInterval(timer);$('#time').hidden=true;app.innerHTML=`<p>Chọn cách luyện tập. Số câu sai cần ôn: <b>${wrong.length}</b></p>`;const chon=(ten,lam)=>()=>{app.innerHTML=`<p>${ten}. Em chọn đề:</p>`;DE.forEach((_,i)=>btn('Đề số '+(i+1),()=>lam(i+1)));btn('Ngẫu nhiên',()=>lam(1+Math.floor(Math.random()*DE.length)));btn('Quay lại',home)};btn('Dễ: làm từng câu',chon('Làm từng câu',easy));btn('Khó: thi 20 phút',chon('Thi 20 phút',hard));btn('← Ôn tập cuối kì I',()=>{location.href='tin-hoc-7-cuoi-ki-1.html'}).className='back'}
-function easy(de){const list=paper(DE[de-1]),old=mix(all.filter(x=>wrong.includes(x.id)));let i=0,score=0,review=false,q=list;
-(function next(){if(i>=q.length){const w=all.filter(x=>wrong.includes(x.id));
+function easy(de){const list=paper(DE[de-1]),old=mix(all.filter(x=>wrong.includes(x.id)));let i=0,score=0,review=false,q=list,daGui=false;const batDau=performance.now();
+(function next(){if(i>=q.length){if(!daGui){daGui=true;guiDiem(de,score,batDau)}const w=all.filter(x=>wrong.includes(x.id));
 if(!review&&w.length){review=true;q=old.length?[...old,...w.filter(x=>!old.includes(x))]:mix(w);i=0;app.innerHTML=`<h2>Vòng ôn lại ${q.length} câu đã từng sai</h2>`;btn('Bắt đầu ôn',next);btn('← Trở về trang chính',home).className='back';return}
 app.innerHTML=`<h2 class="total">Hoàn thành! Điểm đúng ngay lần đầu: ${+score.toFixed(2)}/10</h2>`;btn('Về trang đầu',home);return}
 const x=q[i];let tries=0;app.innerHTML=`<h2>${review?'Ôn câu sai':T[x.t]} (${i+1}/${q.length})</h2>`+show(x,i+1);
@@ -156,8 +158,8 @@ if(p>=x.max){if(review&&tries==1)wrong=wrong.filter(k=>k!=x.id);save();$('#'+x.i
 else{if(!wrong.includes(x.id)){wrong.push(x.id);save()}const F=()=>[...$('#'+x.id).querySelectorAll('textarea,.n,select,output')],old=x.t==2?F().map(e=>e.value):[];$('#'+x.id).outerHTML=show(x,i+1);if(x.t==2)F().forEach((e,i)=>e.value=old[i]);
 $('#'+x.id+' .res').innerHTML=`<p class="red">Chưa đúng, em làm lại nhé.${x.t==2?` Đã đạt ${x.hit}/${x.n} ý.`:''}</p>`+(x.t==2&&tries>=3?explain(x):'');app.append(b)}})})()}
 function hard(de){const list=paper(DE[de-1]);app.innerHTML=`<h2>Đề số ${de}</h2>`+list.map((x,i)=>(i==0||list[i-1].t!=x.t?`<h2>${T[x.t]}</h2>`:'')+show(x,i+1)).join('');
-const end=Date.now()+12e5,clock=$('#time');clock.hidden=false;
-const finish=()=>{clearInterval(timer);let s=0;list.forEach(x=>{const p=grade(x);s+=p;if(p<x.max&&!wrong.includes(x.id))wrong.push(x.id);if(p>=x.max)$('#'+x.id).classList.add('full');$('#'+x.id+' .res').innerHTML=`<p class="red">${+p.toFixed(2)}/${x.max} điểm</p>`+explain(x)});save();
+const batDau=performance.now(),end=Date.now()+12e5,clock=$('#time');clock.hidden=false;
+const finish=()=>{clearInterval(timer);let s=0;list.forEach(x=>{const p=grade(x);s+=p;if(p<x.max&&!wrong.includes(x.id))wrong.push(x.id);if(p>=x.max)$('#'+x.id).classList.add('full');$('#'+x.id+' .res').innerHTML=`<p class="red">${+p.toFixed(2)}/${x.max} điểm</p>`+explain(x)});save();guiDiem(de,s,batDau);
 app.querySelectorAll('input,textarea,select').forEach(e=>e.disabled=true);sub.remove();app.insertAdjacentHTML('afterbegin',`<h2 class="total">Điểm: ${+s.toFixed(2)}/10</h2>`);btn('Về trang đầu',home);scrollTo(0,0)};
 let armed;const sub=btn('Nộp bài',b=>{if(armed)finish();else{armed=1;b.textContent='Bấm lần nữa để chắc chắn nộp'}});
 const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)finish()};tick();timer=setInterval(tick,500);scrollTo(0,0)}

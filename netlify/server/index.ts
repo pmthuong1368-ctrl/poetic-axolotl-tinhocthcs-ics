@@ -89,6 +89,23 @@ export default async (req: Request) => {
       return json(await stats());
     }
 
+    if (path === "/api/online" && req.method === "POST") {
+      // Mỗi máy đang mở web gửi tín hiệu mỗi phút; quá 150 giây không gửi thì không tính nữa.
+      const id = clean((await readJson(req)).id, 40);
+      if (!/^[a-z0-9-]{8,40}$/i.test(id)) return json({ error: "Dữ liệu không hợp lệ." }, 400);
+      const now = Math.floor(Date.now() / 1000);
+      await db
+        .insert(counters)
+        .values({ key: `online:${id}`, value: now })
+        .onConflictDoUpdate({ target: counters.key, set: { value: now } });
+      await db.delete(counters).where(sql`${counters.key} like 'online:%' and ${counters.value} < ${now - 150}`);
+      const [{ count }] = await db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(counters)
+        .where(sql`${counters.key} like 'online:%'`);
+      return json({ online: count });
+    }
+
     if (path === "/api/checkin" && req.method === "POST") {
       const body = await readJson(req);
       const fullName = clean(body.fullName, 80);

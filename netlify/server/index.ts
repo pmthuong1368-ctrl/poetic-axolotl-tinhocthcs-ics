@@ -30,7 +30,7 @@ const COMPLETION_THRESHOLD = 6;
 // Bảng vinh danh: chỉ đổi cách HIỂN THỊ, dữ liệu đã lưu giữ nguyên.
 // Muốn quay lại cách cũ: đặt HONOR_DIVISOR = 1 và HONOR_TOP = 40.
 const HONOR_DIVISOR = 2;
-const HONOR_TOP = 20;
+const HONOR_TOP = 10;
 
 const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "cache-control": "no-store" } });
